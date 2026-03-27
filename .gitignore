@@ -1,0 +1,24 @@
+# Visuels generes (trop lourds pour git)
+generated/
+
+# Variables d'environnement
+.env
+.env.local
+.env.production
+
+# Secrets et credentials
+*.json.key
+credentials.json
+service-account.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
