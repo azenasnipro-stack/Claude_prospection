@@ -7,10 +7,11 @@
 - [ ] Onboarding complete
 - [ ] Identite configuree (persona.md, icp.md, brand.md, offer.md)
 - [ ] CRM Airtable cree
-- [ ] Google Ads connecte
-- [ ] Meta Ads connecte
+- [ ] Google Ads connecte (optionnel)
+- [ ] Meta Ads connecte (optionnel)
 - [ ] Brief creatif defini
-- [ ] FAL_API_KEY configuree
+- [ ] OPENROUTER_API_KEY configuree (recommande - visuels et videos IA)
+- [ ] gws configure (optionnel - cold email via Gmail)
 
 ## Fichiers memoire actifs
 

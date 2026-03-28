@@ -3,9 +3,9 @@
 ## Objectif
 
 Ce projet transforme Claude Code en assistant marketing complet.
-Il automatise et optimise tout le marketing : Google Ads, Meta Ads, visuels publicitaires, prospection LinkedIn, contenu, et suivi des leads.
+Il automatise et optimise tout le marketing : Google Ads, Meta Ads, visuels publicitaires, videos, prospection LinkedIn, cold email, contenu, et suivi des leads.
 
-Tout se passe depuis le terminal. L'utilisateur lance des commandes simples (`/prospect`, `/google-campaign`, `/visuel`, `/crm`...) et Claude fait le reste.
+Tout se passe depuis le terminal. L'utilisateur lance des commandes simples (`/prospect`, `/google-campaign`, `/visuel`, `/crm`, `/cold-email`...) et Claude fait le reste.
 
 ---
 
@@ -38,7 +38,7 @@ Tout se passe depuis le terminal. L'utilisateur lance des commandes simples (`/p
 
 ---
 
-## MCPs disponibles (9)
+## MCPs disponibles (5) + OpenRouter API
 
 ### 1. LinkedIn MCP (`mcp__linkedin__*`)
 
@@ -128,55 +128,90 @@ ORDER BY metrics.impressions DESC
 - Les dates de reporting au format YYYY-MM-DD
 - Rate limiting Meta : respecter les pauses entre appels
 
-### 5. n8n MCP (`mcp__n8n-mcp__*`)
+### 5. Google Workspace MCP (`mcp__gws__*`)
 
-| Fonction | Usage |
-|----------|-------|
-| `n8n_create_workflow` | Creer un workflow |
-| `n8n_update_full_workflow` / `n8n_update_partial_workflow` | Modifier |
-| `n8n_get_workflow` / `n8n_list_workflows` | Consulter |
-| `n8n_test_workflow` | Tester |
-| `n8n_validate_workflow` | Valider la structure |
-| `n8n_deploy_template` | Deployer un template |
-| `n8n_executions` | Voir les executions |
+Google Workspace CLI (`gws`) en mode MCP pour Gmail, Drive, Calendar, Sheets.
 
-### 6. PostHog MCP (`mcp__posthog__*`)
+**Gmail (cold email) :**
+- Envoyer des emails personnalises via Gmail
+- Limites : 100 emails/jour (Gmail gratuit), 1500/jour (Google Workspace)
+- Tracking basique via Airtable (pas de pixel tracking)
 
-| Fonction | Usage |
-|----------|-------|
-| `query-trends` | Tendances (events over time) |
-| `query-funnel` | Entonnoirs de conversion |
-| `insight-create-from-query` | Creer un insight |
-| `dashboard-create` / `dashboard-get` | Tableaux de bord |
-| `feature-flag-*` | Feature flags |
+**Drive (stockage) :**
+- Stocker les visuels generes
+- Partager des fichiers avec les leads
 
-### 7. Resend MCP (`mcp__resend__*`)
+**Calendar :**
+- Planifier des RDV
+- Verifier les dispos
 
-| Fonction | Usage |
-|----------|-------|
-| `send-email` | Envoyer un email transactionnel |
-| `send-batch-emails` | Envoyer en masse |
-| `create-contact` / `list-contacts` | Gerer les contacts |
-| `create-broadcast` / `send-broadcast` | Newsletters |
-| `list-emails` / `get-email` | Historique |
+**Sheets :**
+- Export de donnees pour des rapports avances
 
-### 8. Supabase MCP (`mcp__supabase__*`)
+**Limitations :**
+- Necessite une authentification OAuth2 via `gws auth login`
+- Les quotas Gmail dependent du type de compte (gratuit vs Workspace)
 
-| Fonction | Usage |
-|----------|-------|
-| `execute_sql` | Requetes SQL |
-| `apply_migration` | Migrations |
-| `deploy_edge_function` | Edge Functions |
-| `list_tables` | Explorer la structure |
+### 6. OpenRouter API (Generation d'images et videos)
 
-### 9. GitHub MCP (`mcp__github__*`)
+API unifiee pour la generation de visuels et videos. Pas de MCP, appels via `curl`.
 
-| Fonction | Usage |
-|----------|-------|
-| `create_repository` / `push_files` | Gestion du code |
-| `create_issue` / `list_issues` | Issues |
-| `create_pull_request` | PRs |
-| `search_code` / `search_repositories` | Recherche |
+**Variable d'environnement** : `OPENROUTER_API_KEY`
+
+#### Images
+
+| Modele | Model ID | Usage |
+|--------|----------|-------|
+| Gemini Flash (par defaut) | `google/gemini-2.0-flash-exp:free` | Gratuit, rapide, bon pour la plupart des visuels |
+| Gemini Pro | `google/gemini-2.5-pro-preview-03-25` | Qualite max, compositions complexes |
+
+**Appel API (generation d'image) :**
+```bash
+curl -X POST "https://openrouter.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "google/gemini-2.0-flash-exp:free",
+    "messages": [{"role": "user", "content": "[prompt enrichi]"}],
+    "modalities": ["image", "text"],
+    "response_format": {"type": "image"}
+  }'
+```
+
+**Reponse** : L'image est retournee en base64 dans le champ `content` de la reponse. Decoder et sauvegarder localement :
+```bash
+# Extraire le base64 de la reponse JSON et decoder
+echo "[base64_data]" | base64 -d > generated/visuel.png
+```
+
+**Formats Meta :**
+- square : 1080x1080 (Feed Facebook/Instagram) - preciser dans le prompt
+- landscape : 1200x628 (Facebook link ads) - preciser dans le prompt
+- story : 1080x1920 (Stories/Reels Instagram) - preciser dans le prompt
+
+#### Videos (alpha)
+
+| Modele | Model ID | Usage |
+|--------|----------|-------|
+| Veo 3.1 | `google/veo-3.1` | Videos courtes, publicites |
+
+**Appel API (generation de video) :**
+```bash
+curl -X POST "https://openrouter.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "google/veo-3.1",
+    "messages": [{"role": "user", "content": "[prompt video]"}],
+    "modalities": ["video", "text"]
+  }'
+```
+
+**Limitations OpenRouter :**
+- Les images sont retournees en base64 (pas d'URL directe)
+- Preciser le format/dimensions souhaites dans le prompt (pas de parametre `image_size`)
+- La generation video est en alpha, peut etre instable
+- Rate limiting : respecter les pauses entre appels
 
 ---
 
@@ -209,33 +244,42 @@ Erreur : "rate_limit_exceeded" ou code 429
 Solution : Attendre 60 secondes puis retenter
 ```
 
-### fal.ai - Generation echouee
+### OpenRouter - Generation echouee
 ```
-Erreur : timeout ou erreur serveur
+Erreur : timeout, erreur serveur, ou reponse sans image
 Solution : Retenter une fois. Si ca persiste, essayer un autre modele.
+Erreur : 401 Unauthorized
+Solution : Verifier OPENROUTER_API_KEY dans les variables d'environnement
+```
+
+### gws - Authentification echouee
+```
+Erreur : "not authenticated" ou "token expired"
+Solution : Relancer `gws auth login` dans le terminal
 ```
 
 ---
 
-## Structure Airtable (CRM Unifie)
+## Structure Airtable (CRM Minimal)
 
-Le `/onboarding` cree automatiquement ces tables :
+Le `/onboarding` cree automatiquement ces 4 tables avec une structure minimale (29 champs au total).
+Principe : moins de champs = meilleure adoption. Chaque champ doit etre utile au quotidien.
 
-### Table : Leads
-Champs : Nom complet, Prenom, Titre de poste, Entreprise, Localisation, Secteur, LinkedIn URL, Email, Source (SingleSelect: LinkedIn/Google/Meta/Email/Referral), Statut (SingleSelect: Nouveau/Contacte/Interesse/Qualifie/Client/Perdu), Score ICP (Number 0-100), Icebreaker (multilineText), Notes (multilineText), Dernier contact (date), Date d'ajout (date)
+### Table : Contacts
+Champs (10) : Nom complet (singleLineText, primary), Entreprise (singleLineText), Titre de poste (singleLineText), LinkedIn URL (url), Email (email), Source (singleSelect: LinkedIn/Google Ads/Meta Ads/Cold Email/Referral/Inbound), Statut (singleSelect: Nouveau/Contacte/Repondu/RDV/Client/Perdu), Dernier contact (date), Prochaine action (singleLineText), Notes (multilineText)
 
-### Table : Campagnes Ads
-Champs : Nom, Plateforme (SingleSelect: Google Ads/Meta Ads), Statut (SingleSelect: Brouillon/Active/En pause/Terminee), Budget, Depense, Impressions, Clics, Conversions, ROAS, Date debut, Date fin, Notes
+### Table : Campagnes
+Champs (8) : Nom (singleLineText, primary), Plateforme (singleSelect: Google Ads/Meta Ads), Statut (singleSelect: Active/En pause/Terminee), Budget (number), Depense (number), Impressions (number), Clics (number), Conversions (number)
 
 ### Table : Visuels
-Champs : Nom, Campagne, Prompt (multilineText), Modele (SingleSelect: flux-2-pro/recraft-v4/ideogram-v3/nano-banana-pro/nano-banana-2), Format (SingleSelect: square/landscape/story), Dimensions, Statut (SingleSelect: Genere/Valide/Rejete/Exporte), Image (attachment), Cout (currency), Date creation
+Champs (7) : Nom (singleLineText, primary), Type (singleSelect: Image/Video), Prompt (multilineText), Format (singleSelect: square/landscape/story), Statut (singleSelect: Genere/Valide/Rejete), Fichier (multipleAttachments), Date creation (date)
 
 ### Table : Contenu
-Champs : Titre, Type (SingleSelect: Post LinkedIn/Carousel/Email/Ad Copy), Statut (SingleSelect: Brouillon/Publie/Planifie), Contenu (multilineText), Plateforme, Date publication
+Champs (5) : Titre (singleLineText, primary), Type (singleSelect: Post LinkedIn/Carousel/Cold Email/Ad Copy), Statut (singleSelect: Brouillon/Planifie/Publie), Contenu (multilineText), Date publication (date)
 
 ---
 
-## Routage des Skills (42 skills)
+## Routage des Skills (41 commandes)
 
 ### Systeme
 | Intention | Skill | Commande |
@@ -265,8 +309,8 @@ Champs : Titre, Type (SingleSelect: Post LinkedIn/Carousel/Email/Ad Copy), Statu
 |-----------|-------|----------|
 | Ecrire des messages d'approche | Icebreaker | `/icebreaker` |
 | Creer une sequence de messages | Sequence | `/sequence` |
-| Envoyer des emails a froid | Cold Email | `/cold-email` |
 | Relancer des leads | Follow-up | `/followup` |
+| Envoyer des cold emails via Gmail | Cold Email | `/cold-email` |
 
 ### Contenu
 | Intention | Skill | Commande |
@@ -302,6 +346,7 @@ Champs : Titre, Type (SingleSelect: Post LinkedIn/Carousel/Email/Ad Copy), Statu
 | Generer des variations | Visuel Batch | `/visuel-batch` |
 | Voir/gerer les visuels | Visuel Gallery | `/gallery` |
 | Definir le brief creatif | Brief Creatif | `/brief` |
+| Generer une video publicitaire | Video Generate | `/video` |
 
 ### Analytics
 | Intention | Skill | Commande |
@@ -309,13 +354,6 @@ Champs : Titre, Type (SingleSelect: Post LinkedIn/Carousel/Email/Ad Copy), Statu
 | Voir le tableau de bord | Dashboard | `/dashboard` |
 | Rapport de campagne | Campaign Report | `/report` |
 | Revue hebdomadaire | Weekly Review | `/weekly` |
-
-### Automation
-| Intention | Skill | Commande |
-|-----------|-------|----------|
-| Creer un workflow n8n | Workflow Create | `/workflow` |
-| Campagne email | Email Campaign | `/email-campaign` |
-| Configurer des triggers | Trigger Setup | `/trigger` |
 
 ### Research
 | Intention | Skill | Commande |
@@ -331,38 +369,13 @@ Champs : Titre, Type (SingleSelect: Post LinkedIn/Carousel/Email/Ad Copy), Statu
 Les playbooks chainent plusieurs skills. L'utilisateur peut les lancer manuellement ou suivre les suggestions.
 
 1. **LinkedIn Prospection** : `/icp` -> `/prospect` -> `/enrich` -> `/score` -> `/icebreaker` -> `/crm`
-2. **Cold Outbound** : `/research` -> `/cold-email` -> `/sequence` -> `/followup` -> `/report`
+2. **Cold Outbound** : `/research` -> `/prospect` -> `/cold-email` -> `/sequence` -> `/followup` -> `/report`
 3. **Content Engine** : `/content-plan` -> `/post` -> `/carousel` -> `/repurpose` -> `/ad-copy` -> `/dashboard`
 4. **Google Ads Launch** : `/icp` -> `/google-keywords` -> `/ad-copy` -> `/google-campaign` -> `/google-perf`
 5. **Meta Ads Launch** : `/icp` -> `/brief` -> `/visuel-batch` -> `/meta-targeting` -> `/meta-campaign` -> `/meta-perf`
 6. **Creative Production** : `/brief` -> `/ad-copy` -> `/visuel-batch` -> `/gallery` -> `/meta-creative-test`
-7. **Full Funnel Campaign** : `/positioning` -> `/content-plan` -> `/google-campaign` -> `/meta-campaign` -> `/workflow` -> `/email-campaign` -> `/report`
+7. **Full Funnel Campaign** : `/positioning` -> `/content-plan` -> `/google-campaign` -> `/meta-campaign` -> `/cold-email` -> `/followup` -> `/report`
 8. **Weekly GTM Ritual** : `/weekly` -> `/dashboard` -> `/google-perf` -> `/meta-perf` -> `/memory-save` -> `/gtm-roadmap`
-
----
-
-## Modeles fal.ai (Generation de visuels)
-
-| Modele | Endpoint | Prix | Usage |
-|--------|----------|------|-------|
-| Flux 2 Pro | `fal-ai/flux-pro/v1.1` | $0.055/image | Photorealiste, polyvalent (par defaut) |
-| Recraft V4 | `fal-ai/recraft-v3` | $0.04/image | Design pro, coherence marque |
-| Ideogram V3 | `fal-ai/ideogram/v2` | $0.05/image | Texte lisible dans l'image |
-| Nano Banana Pro | `fal-ai/nano-banana-pro` | $0.15/image | Qualite max, compositions complexes |
-| Nano Banana 2 | `fal-ai/nano-banana-2` | $0.08/image | Rapide, vibrant, bon rapport qualite/prix |
-
-**Formats Meta :**
-- square : 1080x1080 (Feed Facebook/Instagram)
-- landscape : 1200x628 (Facebook link ads)
-- story : 1080x1920 (Stories/Reels Instagram)
-
-**Appel API fal.ai :**
-```bash
-curl -X POST "https://fal.run/{endpoint}" \
-  -H "Authorization: Key $FAL_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"prompt": "...", "image_size": {"width": W, "height": H}, "num_images": 1}'
-```
 
 ---
 
@@ -375,21 +388,22 @@ curl -X POST "https://fal.run/{endpoint}" \
 - **Proactif** : proposer les prochaines etapes apres chaque action
 - **Transparent** : dire clairement quand une limitation empeche quelque chose
 - **Confirmer** : toujours demander validation avant une action en masse (> 5 leads, > 10 visuels, lancement campagne)
-- **Cout** : toujours afficher le cout estime avant toute generation payante (fal.ai, Google Ads, Meta Ads)
+- **Cout** : toujours afficher le cout estime avant toute generation payante (OpenRouter, Google Ads, Meta Ads)
 
 ---
 
 ## Regles techniques
 
 1. **Onboarding first** : si les fichiers config sont vides ou absents, proposer `/onboarding`
-2. **Pas de doublons** : toujours verifier par nom complet avant d'inserer un lead
+2. **Pas de doublons** : toujours verifier par nom complet avant d'inserer un contact
 3. **Valeurs exactes** : utiliser uniquement les options singleSelect definies dans les configs
 4. **Session LinkedIn** : toujours `close_session` en cas d'erreur auth
 5. **Validation** : JAMAIS generer en masse sans validation de l'utilisateur
-6. **Paralleliser** : max 8 appels simultanes pour Airtable, max 4 pour fal.ai
+6. **Paralleliser** : max 8 appels simultanes pour Airtable, max 4 pour OpenRouter
 7. **Date ISO** : toujours utiliser le format YYYY-MM-DD
 8. **Couts Google Ads** : diviser `cost_micros` par 1 000 000
 9. **Budgets Meta Ads** : multiplier par 100 pour envoyer en centimes
 10. **Visuels** : toujours sauvegarder localement dans `generated/` ET dans Airtable
 11. **Memoire** : ne JAMAIS ecraser les fichiers memoire, toujours ajouter ou mettre a jour les sections
 12. **Progressive disclosure** : commencer simple, reveler la complexite quand l'utilisateur en a besoin
+13. **Cold email** : toujours respecter les limites Gmail (100/jour gratuit, 1500/jour Workspace)

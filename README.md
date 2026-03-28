@@ -16,9 +16,11 @@ Lance des campagnes Google Ads et Meta Ads, cree des visuels publicitaires, pros
 | `/meta-campaign` | Creer une campagne Meta (Facebook/Instagram) |
 | `/visuel` | Generer un visuel publicitaire avec l'IA |
 | `/post` | Ecrire un post LinkedIn optimise |
+| `/cold-email` | Envoyer des cold emails personnalises via Gmail |
+| `/video` | Generer une video publicitaire avec l'IA |
 | `/dashboard` | Voir toutes tes metriques en un coup d'oeil |
 
-Et 33 autres commandes pour couvrir tout ton funnel marketing.
+Et 30 autres commandes pour couvrir tout ton funnel marketing.
 
 ## Installation
 
@@ -57,7 +59,22 @@ Ajouter ton cookie LinkedIn `li_at` dans les variables d'environnement.
 2. Cree un token avec les scopes : `data.records:read`, `data.records:write`, `schema.bases:read`, `schema.bases:write`
 3. Ajoute-le dans tes variables d'environnement : `AIRTABLE_API_KEY`
 
-### Etape 3 : Configurer les MCPs optionnels
+### Etape 3 : Configurer les outils recommandes
+
+**OpenRouter** (visuels et videos IA - gratuit avec Gemini Flash) :
+
+1. Va sur https://openrouter.ai/keys
+2. Cree une cle API
+3. Ajoute `OPENROUTER_API_KEY=[ta cle]` dans tes variables d'environnement
+
+**gws / Gmail** (cold email via Gmail) :
+
+```bash
+npm install -g @anthropic-ai/gws-cli
+gws auth login
+```
+
+### Etape 4 : Configurer les MCPs optionnels
 
 **Google Ads** (pour les campagnes Google) :
 
@@ -83,15 +100,7 @@ Tu auras besoin de :
 
 Guide detaille : lance `/meta-ads-setup` apres l'onboarding.
 
-**Autres MCPs optionnels :**
-
-| MCP | Usage | Quand l'installer |
-|-----|-------|-------------------|
-| n8n | Automatisation de workflows | Quand tu veux automatiser des taches repetitives |
-| Resend | Emails transactionnels | Quand tu veux envoyer des cold emails |
-| PostHog | Analytics avancees | Quand tu veux tracker des metriques detaillees |
-
-### Etape 4 : Lancer l'onboarding
+### Etape 5 : Lancer l'onboarding
 
 ```bash
 claude
@@ -107,7 +116,7 @@ Le wizard va :
 5. Creer ton template de message d'approche
 6. Creer ton CRM Airtable avec 4 tables
 
-## Les 42 commandes
+## Les 41 commandes
 
 ### Systeme
 | Commande | Description |
@@ -136,8 +145,8 @@ Le wizard va :
 | Commande | Description |
 |----------|-------------|
 | `/icebreaker` | Messages d'approche personnalises |
+| `/cold-email` | Cold emails personnalises via Gmail |
 | `/sequence` | Sequences multi-touch |
-| `/cold-email` | Emails a froid via Resend |
 | `/followup` | Relances intelligentes |
 
 ### Contenu
@@ -167,11 +176,12 @@ Le wizard va :
 | `/meta-perf` | Analyser les performances |
 | `/meta-creative-test` | A/B test de visuels |
 
-### Visuels (IA)
+### Visuels et Videos (IA)
 | Commande | Description |
 |----------|-------------|
 | `/visuel` | Generer un visuel publicitaire |
 | `/visuel-batch` | Generer des visuels en lot |
+| `/video` | Generer une video publicitaire (Veo 3.1) |
 | `/gallery` | Gerer les visuels generes |
 | `/brief` | Definir le brief creatif |
 
@@ -181,13 +191,6 @@ Le wizard va :
 | `/dashboard` | Tableau de bord unifie |
 | `/report` | Rapport cross-canal |
 | `/weekly` | Revue hebdomadaire |
-
-### Automatisation
-| Commande | Description |
-|----------|-------------|
-| `/workflow` | Creer des workflows n8n |
-| `/email-campaign` | Campagnes email Resend |
-| `/trigger` | Triggers automatises |
 
 ### Intelligence marche
 | Commande | Description |
@@ -204,7 +207,7 @@ Tu peux enchainer les commandes pour des workflows complets :
 `/icp` → `/prospect` → `/enrich` → `/score` → `/icebreaker` → `/crm`
 
 **Cold Outbound :**
-`/research` → `/cold-email` → `/sequence` → `/followup` → `/report`
+`/research` → `/prospect` → `/icebreaker` → `/cold-email` → `/sequence` → `/followup` → `/report`
 
 **Content Engine :**
 `/content-plan` → `/post` → `/carousel` → `/repurpose` → `/ad-copy` → `/dashboard`
@@ -219,7 +222,7 @@ Tu peux enchainer les commandes pour des workflows complets :
 `/brief` → `/ad-copy` → `/visuel-batch` → `/gallery` → `/meta-creative-test`
 
 **Full Funnel Campaign :**
-`/positioning` → `/content-plan` → `/google-campaign` → `/meta-campaign` → `/workflow` → `/email-campaign` → `/report`
+`/positioning` → `/content-plan` → `/google-campaign` → `/meta-campaign` → `/sequence` → `/followup` → `/report`
 
 **Rituel hebdomadaire :**
 `/weekly` → `/dashboard` → `/google-perf` → `/meta-perf` → `/memory-save` → `/gtm-roadmap`
@@ -231,8 +234,9 @@ Les guides detailles de chaque pipeline sont dans le dossier `playbooks/`.
 ```
 Growth/
 ├── CLAUDE.md                 # Cerveau principal
-├── .mcp.json                 # Config des 9 MCPs
-├── .claude/skills/           # 42 skills (commandes)
+├── .mcp.json                 # Config des 5 MCPs
+├── .claude/commands/         # 41 commandes
+├── .claude/skills/           # Skills backup
 ├── memory/                   # Memoire persistante
 │   ├── brain.md              # Index principal
 │   ├── identity/             # Ton profil, ICP, marque, offre
@@ -261,7 +265,13 @@ Lance `/memory-save` en fin de session pour persister les apprentissages.
 Oui. Les MCPs Google Ads et Meta Ads sont optionnels. Tu peux commencer avec juste LinkedIn + Airtable et ajouter les ads plus tard.
 
 **Q: Combien coutent les visuels IA ?**
-Entre $0.04 et $0.15 par visuel selon le modele. Les modeles disponibles : flux-2-pro ($0.055), recraft-v4 ($0.04), ideogram-v3 ($0.05).
+Gratuit avec Gemini Flash via OpenRouter. Gemini Pro est disponible pour une qualite superieure (payant).
+
+**Q: Je peux envoyer des cold emails ?**
+Oui, via Gmail avec la commande `/cold-email`. Il faut configurer gws (Google Workspace CLI). Limites : 100 emails/jour (Gmail gratuit), 1500/jour (Workspace).
+
+**Q: Je peux generer des videos ?**
+Oui, via la commande `/video` qui utilise Veo 3.1 (alpha) via OpenRouter.
 
 **Q: Je peux utiliser mon Airtable existant ?**
 Oui. L'onboarding peut creer les tables dans une base existante. Il te faudra juste l'ID de la base.

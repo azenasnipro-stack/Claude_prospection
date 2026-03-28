@@ -5,7 +5,7 @@ Pipeline complet pour lancer une campagne multi-canal de A a Z.
 ## Pipeline
 
 ```
-/positioning → /content-plan → /google-campaign → /meta-campaign → /workflow → /email-campaign → /report
+/positioning → /content-plan → /google-campaign → /meta-campaign → /sequence → /followup → /report
 ```
 
 ## Etapes
@@ -48,29 +48,28 @@ Pipeline complet pour lancer une campagne multi-canal de A a Z.
 
 **Output :** Campagne Meta active, audiences, creatives
 
-### 5. Workflow d'automatisation (`/workflow`)
-**Objectif :** Automatiser le nurturing des leads entrants.
+### 5. Sequence de nurturing (`/sequence`)
+**Objectif :** Nurturir les leads entrants via LinkedIn.
 
-Workflows recommandes :
-- **Lead nurturing** : Nouveau lead → email de bienvenue (J0) → contenu valeur (J+3) → offre (J+7)
-- **Alerte lead chaud** : Score > 70 → notification immediate
-- **Sync CRM** : Nouveau lead Google/Meta → creation dans Airtable
+- Sequence de messages pour les leads "Interesse"
+- Messages de preuve sociale et cas clients
+- Message d'offre avec CTA clair
 
-**Output :** 2-3 workflows n8n actifs
+**Output :** Sequence LinkedIn configuree
 
-### 6. Campagne email (`/email-campaign`)
+### 6. Relances (`/followup`)
 **Objectif :** Convertir les leads qualifies.
 
-- Sequence de nurturing pour les leads Airtable "Interesse"
-- Email de cas client / preuve sociale
-- Email d'offre avec CTA clair
+- Identifier les leads chauds sans reponse
+- Relances contextualisees
+- Mise a jour du CRM
 
-**Output :** Sequence email configuree via Resend
+**Output :** Leads relances, CRM a jour
 
 ### 7. Rapport (`/report`)
 **Objectif :** Mesurer l'impact global de la campagne.
 
-- Rapport cross-canal : Google + Meta + Email + CRM
+- Rapport cross-canal : Google + Meta + LinkedIn + CRM
 - ROI global de la campagne
 - Recommandations d'optimisation
 
@@ -84,8 +83,7 @@ Workflows recommandes :
 |-------|---------------|-------|
 | Google Ads | 140-350 EUR | 20-50 EUR/jour |
 | Meta Ads | 105-280 EUR | 15-40 EUR/jour |
-| Visuels fal.ai | 1-5 EUR | Generation initiale |
-| Email (Resend) | 0 EUR | Gratuit jusqu'a 3000 emails/mois |
+| Visuels OpenRouter | 0 EUR (Gemini Flash gratuit) | Generation initiale |
 | **Total semaine 1** | **~250-640 EUR** | Hors creation de contenu |
 
 ## Timeline recommandee
@@ -95,7 +93,7 @@ Workflows recommandes :
 | J0 | `/positioning` + `/content-plan` |
 | J1 | `/google-campaign` + `/meta-campaign` (creation) |
 | J2 | `/visuel-batch` + `/gallery` (visuels Meta) |
-| J3 | `/workflow` (automatisations) + `/email-campaign` |
+| J3 | `/sequence` (nurturing LinkedIn) |
 | J4 | Lancement des campagnes |
 | J7 | Premier `/report` |
 | J14 | `/report` + optimisations |
@@ -119,7 +117,7 @@ Workflows recommandes :
 - **Semaine 2 :** Premiers ajustements basees sur les donnees
 - **Ne JAMAIS lancer Google et Meta avec le meme budget** : commencer par celui qui a le plus de sens pour ton offre (intent = Google, awareness = Meta)
 - **Contenu organique en parallele** : les posts LinkedIn gratuits soutiennent les campagnes payantes
-- **Mesurer le ROAS global** (pas par canal) : un clic Google peut convertir via email
+- **Mesurer le ROAS global** (pas par canal) : un clic Google peut convertir via LinkedIn
 
 ## Prochaines etapes apres le playbook
 

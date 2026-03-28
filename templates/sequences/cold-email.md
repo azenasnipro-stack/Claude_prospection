@@ -1,6 +1,6 @@
-# Templates Sequences - Cold Email (Resend)
+# Templates Sequences - Cold Email (Gmail via gws)
 
-Sequences email pre-faites pour `/cold-email` et `/email-campaign`.
+Sequences email pre-faites pour `/cold-email`.
 
 ---
 

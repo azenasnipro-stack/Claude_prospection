@@ -15,7 +15,7 @@
 ## Pre-requis
 
 - ICP defini (`memory/identity/icp.md`)
-- fal.ai configure (`FAL_API_KEY`)
+- OpenRouter configure (`OPENROUTER_API_KEY`) - gratuit avec Gemini Flash
 - Airtable configure (`memory/operational/config.md`)
 - Meta Ads connecte (si tu veux tester les creatives en live)
 
@@ -35,7 +35,7 @@
 ### 3. Generer les visuels (`/visuel-batch`)
 - Definir le prompt de base (lie a l'offre et l'ICP)
 - Matrice : 2 modeles x 2 formats x 3 variations = 12 visuels
-- Budget type : ~$0.60-$1.50 selon les modeles choisis
+- Gratuit avec Gemini Flash, ou Gemini Pro pour une qualite superieure
 - Enrichissement automatique avec le brief creatif
 
 ### 4. Trier et valider (`/gallery`)
@@ -54,10 +54,10 @@
 
 | Poste | Cout estime |
 |-------|-------------|
-| Generation visuels (12 images) | $0.50-$1.80 |
-| Generation visuels (20 images) | $0.80-$3.00 |
+| Generation visuels (Gemini Flash) | Gratuit |
+| Generation visuels (Gemini Pro) | Variable |
 | Test A/B Meta Ads (5 jours) | 25-50 EUR |
-| **Total production + test** | **~30-55 EUR** |
+| **Total production + test** | **~25-50 EUR** |
 
 ## Timeline
 
@@ -74,10 +74,8 @@
 ## Conseils de production
 
 ### Mix de styles recommande
-- 2 visuels photorealistes (Flux 2 Pro)
-- 1 visuel design/graphique (Recraft V4)
-- 1 visuel avec texte si besoin (Ideogram V3)
-- 1 visuel haute qualite pour la hero image (Nano Banana Pro)
+- 3 visuels Gemini Flash (gratuit, rapide, polyvalent)
+- 2 visuels Gemini Pro (qualite max, compositions complexes)
 
 ### Angles creatifs a tester
 1. **Benefice** : montrer le resultat obtenu
