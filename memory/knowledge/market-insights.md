@@ -1,7 +1,7 @@
-# Insights Marche
+# Insights Marché
 
-> Tendances, signaux, et observations du marche
+> Tendances, signaux, et observations du marché
 
 ## Insights
 
-Aucun insight enregistre. Utilise `/market-scan` ou `/signals` pour en ajouter.
+Aucun insight enregistré. Utilise `/market-scan` ou `/signals` pour en ajouter.

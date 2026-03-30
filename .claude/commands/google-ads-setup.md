@@ -18,7 +18,7 @@ Guide de connexion et configuration de Google Ads.
 Tester : mcp__google-ads__list_accounts()
 
 Si OK -> "Google Ads est connecté ! Je vois [X] compte(s)."
-Si erreur -> Passer a l'etape 2
+Si erreur -> Passer à l'étape 2
 ```
 
 ### Étape 2 : Guide de configuration
@@ -29,13 +29,13 @@ Si erreur -> Passer a l'etape 2
 1. DEVELOPER TOKEN
    -> Va sur https://ads.google.com/aw/apicenter
    -> Copie ton Developer Token
-   -> Si tu n'en as pas, demande l'acces (peut prendre quelques jours)
+   -> Si tu n'en as pas, demande l'accès (peut prendre quelques jours)
 
 2. CLIENT ID (OAuth2)
    -> Va sur https://console.cloud.google.com
-   -> Cree un projet ou utilise un existant
+   -> Crée un projet ou utilise un existant
    -> Active l'API Google Ads
-   -> Cree des identifiants OAuth2 (type 'Application de bureau')
+   -> Crée des identifiants OAuth2 (type 'Application de bureau')
    -> Copie le Client ID
 
 3. CLIENT SECRET
@@ -44,8 +44,8 @@ Si erreur -> Passer a l'etape 2
 
 4. REFRESH TOKEN
    -> Utilise l'outil OAuth Playground de Google
-   -> Ou généré-le via le script d'authentification du MCP
-   -> C'est le token qui permet de se connecter sans re-authentifier
+   -> Ou génère-le via le script d'authentification du MCP
+   -> C'est le token qui permet de se connecter sans ré-authentifier
 
 5. LOGIN CUSTOMER ID
    -> C'est le numéro de ton compte Google Ads (sans tirets)
@@ -57,13 +57,13 @@ Tu as tout ça ? Donne-moi les infos et je configure."
 
 ### Étape 3 : Configurer
 
-Mettre a jour `memory/operational/ads-config.md` section Google Ads :
+Mettre à jour `memory/operational/ads-config.md` section Google Ads :
 
 ```markdown
 ## Google Ads
 - Customer ID : [id]
 - Developer Token : [configure dans .mcp.json]
-- Statut : Connecte
+- Statut : Connecté
 - Date de connexion : [date]
 ```
 
@@ -71,20 +71,20 @@ Mettre a jour `memory/operational/ads-config.md` section Google Ads :
 
 ```
 1. mcp__google-ads__list_accounts()
-   -> Vérifier que le compte apparait
+   -> Vérifier que le compte apparaît
 
 2. mcp__google-ads__get_campaign_performance(customer_id=id, date_range="LAST_7_DAYS")
    -> Vérifier les permissions
 
 3. Afficher le résultat :
-   "Connexion reussie !
+   "Connexion réussie !
 
    Compte : [nom du compte]
    ID : [customer_id]
    Campagnes actives : [nombre]
    Dépense 7 derniers jours : [montant] EUR
 
-   Tu es prêt a utiliser Google Ads !"
+   Tu es prêt à utiliser Google Ads !"
 ```
 
 ### Étape 5 : Prochaines étapes
@@ -100,8 +100,8 @@ Tu peux maintenant :
 
 ## Règles
 
-- TOUJOURS guider pas a pas (l'utilisateur est peut-etre debutant)
+- TOUJOURS guider pas à pas (l'utilisateur est peut-être débutant)
 - NE JAMAIS stocker les credentials dans un fichier visible (config.md)
-- Les credentials doivent etre dans .mcp.json via des variables d'environnement
-- TOUJOURS tester la connexion apres configuration
-- Si le developer token est en mode test, prevenir que les campagnes ne seront pas diffusees
+- Les credentials doivent être dans .mcp.json via des variables d'environnement
+- TOUJOURS tester la connexion après configuration
+- Si le developer token est en mode test, prévenir que les campagnes ne seront pas diffusées

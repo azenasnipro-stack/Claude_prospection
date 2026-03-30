@@ -1,27 +1,26 @@
 # Configuration Ads
 
-> Généré par `/onboarding` ou `/google-ads-setup` / `/meta-ads-setup` - [A CONFIGURER]
+> Généré par `/onboarding` ou `/google-ads-setup` / `/meta-ads-setup` - [À CONFIGURER]
 
 ## Google Ads
 
-- **Customer ID** : [A CONFIGURER]
+- **Customer ID** : [À CONFIGURER]
 - **Compte actif** : Non
 - **Devise** : EUR
 - **Fuseau horaire** : Europe/Paris
 
 ## Meta Ads
 
-- **Ad Account ID** : [A CONFIGURER]
-- **Page Facebook ID** : [A CONFIGURER]
-- **Pixel ID** : [A CONFIGURER]
+- **Ad Account ID** : [À CONFIGURER]
+- **Page Facebook ID** : [À CONFIGURER]
+- **Pixel ID** : [À CONFIGURER]
 - **Compte actif** : Non
 - **Devise** : EUR
 
-## OpenRouter (Visuels et Videos IA)
+## OpenRouter (Visuels IA)
 
-- **API Key** : Stockee en variable d'environnement OPENROUTER_API_KEY
+- **API Key** : Stockée en variable d'environnement OPENROUTER_API_KEY
 - **Endpoint** : openrouter.ai/api/v1/chat/completions
-- **Modèle image par defaut** : google/gemini-2.0-flash-exp:free (gratuit)
-- **Modèle image pro** : google/gemini-2.5-pro-preview-03-25
-- **Modèle video** : google/veo-3.1 (alpha)
-- **Format par defaut** : square
+- **Modèle image par défaut** : google/gemini-3.1-flash-image-preview (rapide, polyvalent)
+- **Modèle image pro** : google/gemini-3.1-flash-image-preview (même modèle, seul disponible actuellement)
+- **Format par défaut** : square

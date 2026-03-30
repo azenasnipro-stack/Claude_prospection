@@ -4,4 +4,4 @@
 
 ## Leçons
 
-Aucune leçon enregistree. Utilise `/memory-save` pour en ajouter.
+Aucune leçon enregistrée. Utilise `/memory-save` pour en ajouter.

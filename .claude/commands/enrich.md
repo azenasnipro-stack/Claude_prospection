@@ -1,14 +1,14 @@
 ---
-description: Enrichir les leads existants avec des donnees LinkedIn détaillées - profil complet, posts récents, infos entreprise. Met a jour le CRM.
+description: Enrichir les leads existants avec des données LinkedIn détaillées - profil complet, posts récents, infos entreprise. Met a jour le CRM.
 ---
 # Enrichissement des Leads
 
-Enrichit les leads du CRM avec des donnees LinkedIn détaillées.
+Enrichit les leads du CRM avec des données LinkedIn détaillées.
 
 ## Quand activer
 
 - L'utilisateur tape `/enrich`
-- L'utilisateur demande de completer les infos d'un ou plusieurs leads
+- L'utilisateur demande de compléter les infos d'un ou plusieurs leads
 
 ## Prérequis
 
@@ -19,16 +19,18 @@ Enrichit les leads du CRM avec des donnees LinkedIn détaillées.
 2. Vérifier qu'il y a des leads dans le CRM
    - mcp__airtable__list_records(baseId, tableId, maxRecords=5)
    - Si aucun lead -> "Ton CRM est vide. Lance /prospect d'abord."
+
+3. Apify MCP (optionnel) - pour enrichissement email et données entreprise avancées
 ```
 
 ## Workflow
 
-### Étape 1 : Selectionner les leads a enrichir
+### Étape 1 : Sélectionner les leads a enrichir
 
 ```
 "Quels leads tu veux enrichir ?
 
-a) Les [X] leads sans donnees détaillées (recommandé)
+a) Les [X] leads sans données détaillées (recommandé)
 b) Les leads 'Nouveau' uniquement
 c) Un lead spécifique (donne-moi le nom)
 d) Tous les leads (attention : prend du temps)
@@ -66,7 +68,7 @@ Extraire :
 - Secteur d'activité
 - Nombre de connexions
 - Headline / bio
-- Experience recente
+- Experience récente
 - Formation
 
 **3b. Profil entreprise :**
@@ -88,8 +90,25 @@ mcp__linkedin__get_company_posts(company_name=entreprise)
 
 Extraire :
 - 3-5 derniers posts
-- Themes recurents
+- Themes récurrents
 - Annonces récentes (levée de fonds, recrutement, lancement produit)
+```
+
+**3d. Données complémentaires via Apify (si connecté) :**
+```
+Email professionnel :
+  mcp__apify__run_actor(actorId="apify/email-finder", input={
+    firstName: "[prenom]", lastName: "[nom]", company: "[entreprise]", domain: "[domaine site]"
+  })
+  -> Récupérer via mcp__apify__get_dataset_items(datasetId)
+
+Données entreprise avancées :
+  mcp__apify__run_actor(actorId="apify/linkedin-company-scraper", input={
+    urls: ["[linkedin_url_entreprise]"]
+  })
+  -> Nombre exact d'employés, croissance, spécialités
+
+Si Apify non connecté : ignorer cette étape (les données LinkedIn suffisent)
 ```
 
 **En cas d'erreur `authentication_failed` :**
@@ -97,7 +116,7 @@ Extraire :
 1. mcp__linkedin__close_session()
 2. Attendre 2 secondes
 3. Retenter
-4. Si echec persistant : noter le lead comme "non enrichi" et continuer
+4. Si échec persistant : noter le lead comme "non enrichi" et continuer
 ```
 
 ### Étape 4 : Générer le résumé enrichi
@@ -111,8 +130,8 @@ RESUME ENRICHI - [Nom complet]
 - Localisation : [ville, pays]
 - Bio : [headline LinkedIn]
 - Contexte : [2-3 phrases résumé des infos clés]
-- Signaux d'achat : [evenements récents pertinents]
-- Points d'accroche : [3 elements pour personnaliser un message]
+- Signaux d'achat : [événements récents pertinents]
+- Points d'accroche : [3 éléments pour personnaliser un message]
 ```
 
 ### Étape 5 : Mettre a jour le CRM
@@ -128,6 +147,7 @@ Pour chaque lead enrichi :
         "Secteur": secteur,
         "Localisation": localisation_precise,
         "LinkedIn URL": url_linkedin,
+        "Email": email_si_trouvé_via_apify,
         "Notes": resume_enrichi + notes_existantes
       }
     }]
@@ -150,7 +170,7 @@ Pour chaque lead enrichi :
 [Z] leads non enrichis (profil introuvable ou erreur)
 
 Prochaines étapes :
-- /score : recalculer les scores ICP avec les nouvelles donnees
+- /score : recalculer les scores ICP avec les nouvelles données
 - /icebreaker : générer des messages personnalisés (les points d'accroche sont prêts)
 - /crm : consulter tes leads enrichis"
 ```
@@ -159,7 +179,7 @@ Prochaines étapes :
 
 - LIMITER a 15 leads par session (rate limiting LinkedIn)
 - TOUJOURS faire close_session en cas d'erreur auth
-- NE PAS ecraser les notes existantes (les ajouter en dessous)
+- NE PAS écraser les notes existantes (les ajouter en dessous)
 - TOUJOURS afficher les résultats a l'utilisateur
-- PRIORISER les leads avec score ICP eleve pour l'enrichissement
+- PRIORISER les leads avec score ICP élevé pour l'enrichissement
 - NOTER les signaux d'achat (changement de poste, levée de fonds, recrutement)

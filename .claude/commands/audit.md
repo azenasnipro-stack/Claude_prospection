@@ -23,7 +23,7 @@ b) Son URL LinkedIn (si tu l'as)
 c) Son site web (optionnel)"
 ```
 
-### Étape 2 : Scraper les donnees
+### Étape 2 : Scraper les données
 
 ```
 1. Profil personnel :
@@ -61,8 +61,8 @@ OFFRE (si visible) :
 
 CONTENU LINKEDIN :
 - Fréquence : ~[X] posts/semaine
-- Types : [posts texte, carrousels, videos, articles...]
-- Themes récurrents : [liste des themes]
+- Types : [posts texte, carrousels, articles...]
+- Thèmes récurrents : [liste des thèmes]
 - Engagement moyen : [likes, commentaires]
 - Post le plus performant : [description + métriques]
 
@@ -71,15 +71,15 @@ FORCES :
 2. [Force 2]
 3. [Force 3]
 
-FAIBLESSES / OPPORTUNITES :
+FAIBLESSES / OPPORTUNITÉS :
 1. [Ce qu'ils ne font pas bien ou pas du tout]
 2. [Angle non couvert]
-3. [Segment non adresse]
+3. [Segment non adressé]
 
 ENSEIGNEMENTS POUR TOI :
 1. [Ce que tu peux apprendre/copier]
 2. [Comment te différencier]
-3. [Opportunite a saisir]"
+3. [Opportunité à saisir]"
 ```
 
 ### Étape 4 : Sauvegarder
@@ -93,7 +93,7 @@ ENSEIGNEMENTS POUR TOI :
 **Cible :** [résumé]
 **Forces :** [liste]
 **Faiblesses :** [liste]
-**Differenciation vs nous :** [comment se différencier]
+**Différenciation vs nous :** [comment se différencier]
 ```
 
 ### Étape 5 : Actions suggérées
@@ -101,19 +101,19 @@ ENSEIGNEMENTS POUR TOI :
 ```
 "Audit sauvegardé !
 
-Basee sur cette analyse, je te recommandé :
-1. [Action concrete 1] -> /[commande]
-2. [Action concrete 2] -> /[commande]
-3. [Action concrete 3] -> /[commande]
+Basé sur cette analyse, je te recommande :
+1. [Action concrète 1] -> /[commande]
+2. [Action concrète 2] -> /[commande]
+3. [Action concrète 3] -> /[commande]
 
-Tu veux analyser un autre concurrent ou passer a l'action ?"
+Tu veux analyser un autre concurrent ou passer à l'action ?"
 ```
 
 ## Règles
 
 - TOUJOURS rester factuel (pas de jugement subjectif)
 - TOUJOURS inclure des enseignements actionnables
-- NE PAS copier le concurrent - s'en inspirer pour se DIFFERENCIER
+- NE PAS copier le concurrent - s'en inspirer pour se DIFFÉRENCIER
 - TOUJOURS sauvegarder l'analyse dans competitors.md
 - Si le profil est introuvable, informer l'utilisateur clairement
-- Limiter a 1-2 audits par session (consommé des recherches LinkedIn)
+- Limiter à 1-2 audits par session (consomme des recherches LinkedIn)

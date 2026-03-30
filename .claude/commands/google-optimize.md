@@ -1,9 +1,9 @@
 ---
-description: Recommandations d'optimisation Google Ads. Enchères, budgets, mots-clés négatifs, qualite des annonces, structure.
+description: Recommandations d'optimisation Google Ads. Enchères, budgets, mots-clés négatifs, qualité des annonces, structure.
 ---
 # Google Optimize - Optimisation Google Ads
 
-Recommandations d'optimisation basées sur les donnees de performance.
+Recommandations d'optimisation basées sur les données de performance.
 
 ## Quand activer
 
@@ -17,17 +17,17 @@ Recommandations d'optimisation basées sur les donnees de performance.
    Si erreur -> "Google Ads n'est pas connecté. Lance /google-ads-setup d'abord."
 
 2. Lire memory/operational/ads-config.md -> Customer ID
-3. Idealement, /google-perf a ete lance recemment (donnees fraiches)
+3. Idéalement, /google-perf a été lancé récemment (données fraîches)
 ```
 
 ## Workflow
 
-### Étape 1 : Collecter les donnees
+### Étape 1 : Collecter les données
 
-Lancer les requetes GAQL pour analyser les 30 derniers jours :
+Lancer les requêtes GAQL pour analyser les 30 derniers jours :
 
 ```
-REQUETE 1 - Performances campagnes :
+REQUÊTE 1 - Performances campagnes :
 SELECT
   campaign.name, campaign.status, campaign.bidding_strategy_type,
   campaign_budget.amount_micros,
@@ -39,7 +39,7 @@ FROM campaign
 WHERE campaign.status = 'ENABLED'
 AND segments.date DURING LAST_30_DAYS
 
-REQUETE 2 - Mots-clés :
+REQUÊTE 2 - Mots-clés :
 SELECT
   ad_group_criterion.keyword.text,
   ad_group_criterion.keyword.match_type,
@@ -52,7 +52,7 @@ AND metrics.impressions > 0
 ORDER BY metrics.cost_micros DESC
 LIMIT 50
 
-REQUETE 3 - Termes de recherche (ce que les gens tapent vraiment) :
+REQUÊTE 3 - Termes de recherche (ce que les gens tapent vraiment) :
 SELECT
   search_term_view.search_term,
   metrics.impressions, metrics.clicks,
@@ -63,7 +63,7 @@ AND metrics.impressions > 10
 ORDER BY metrics.cost_micros DESC
 LIMIT 30
 
-REQUETE 4 - Annonces :
+REQUÊTE 4 - Annonces :
 SELECT
   ad_group_ad.ad.responsive_search_ad.headlines,
   ad_group_ad.ad.responsive_search_ad.descriptions,
@@ -98,17 +98,17 @@ GRILLE DE DIAGNOSTIC :
 3. Search Impression Share
    - > 80% : Bonne couverture
    - 50-80% : Marge de croissance -> augmenter budget ou enchères
-   - < 50% : Sous-exploite -> revoir la stratégie
+   - < 50% : Sous-exploité -> revoir la stratégie
 
 4. Coût par conversion
    - < prix de l'offre / 3 : Rentable
-   - prix / 3 a prix / 2 : Correct
+   - prix / 3 à prix / 2 : Correct
    - > prix / 2 : Trop cher -> optimiser
 
 5. Taux de conversion
    - > 5% : Excellent
    - 2-5% : Normal
-   - < 2% : Landing page a améliorer
+   - < 2% : Landing page à améliorer
 ```
 
 ### Étape 3 : Générer les recommandations
@@ -116,50 +116,50 @@ GRILLE DE DIAGNOSTIC :
 ```
 "=== RECOMMANDATIONS D'OPTIMISATION ===
 
-Basees sur les 30 derniers jours de donnees.
+Basées sur les 30 derniers jours de données.
 
---- PRIORITE HAUTE (faire cette semaine) ---
+--- PRIORITÉ HAUTE (faire cette semaine) ---
 
-1. MOTS-CLES NEGATIFS A AJOUTER :
-   Ces termes de recherche generent du coût sans conversion :
+1. MOTS-CLÉS NÉGATIFS À AJOUTER :
+   Ces termes de recherche génèrent du coût sans conversion :
    - "[terme 1]" -> [X] EUR dépenses, 0 conversion
    - "[terme 2]" -> [X] EUR dépenses, 0 conversion
    - "[terme 3]" -> [X] EUR dépenses, 0 conversion
-   Economies estimees : [X] EUR/mois
+   Économies estimées : [X] EUR/mois
 
-2. MOTS-CLES A PAUSER :
+2. MOTS-CLÉS À PAUSER :
    Quality Score < 4 et pas de conversion :
    - "[mot-clé]" (QS: [X], coût: [X] EUR, 0 conv.)
    - "[mot-clé]" (QS: [X], coût: [X] EUR, 0 conv.)
 
-3. BUDGET A REEQUILIBRER :
+3. BUDGET À RÉÉQUILIBRER :
    - [Campagne A] : augmenter de [X] EUR/jour (meilleur ROAS)
-   - [Campagne B] : reduire de [X] EUR/jour (ROAS faible)
+   - [Campagne B] : réduire de [X] EUR/jour (ROAS faible)
 
---- PRIORITE MOYENNE (faire sous 2 semaines) ---
+--- PRIORITÉ MOYENNE (faire sous 2 semaines) ---
 
-4. ANNONCES A AMELIORER :
+4. ANNONCES À AMÉLIORER :
    - Groupe "[nom]" : CTR [X]% (sous benchmark)
    - Suggestion : ajouter une variante avec [bénéfice/CTA différent]
    -> Lance /ad-copy pour générer de nouvelles variantes
 
-5. MOTS-CLES A AJOUTER :
-   Termes de recherche performants pas encore cibles :
+5. MOTS-CLÉS À AJOUTER :
+   Termes de recherche performants pas encore ciblés :
    - "[terme]" -> [X] clics, [X] conversions, [X]% CTR
    - "[terme]" -> [X] clics, [X] conversions, [X]% CTR
    -> Lance /google-keywords pour les ajouter
 
-6. MATCH TYPE A AJUSTER :
-   - "[mot-clé]" : passer de Broad a Phrase (trop de bruit)
-   - "[mot-clé]" : passer de Exact a Phrase (volume insuffisant)
+6. MATCH TYPE À AJUSTER :
+   - "[mot-clé]" : passer de Broad à Phrase (trop de bruit)
+   - "[mot-clé]" : passer de Exact à Phrase (volume insuffisant)
 
---- PRIORITE BASSE (optimisation continue) ---
+--- PRIORITÉ BASSE (optimisation continue) ---
 
 7. STRUCTURE :
    - [Suggestion de restructuration si groupes trop larges]
 
-8. ENCHERES :
-   - [Ajustements d'enchères par appareil, heure, ou zone geo]
+8. ENCHÈRES :
+   - [Ajustements d'enchères par appareil, heure, ou zone géo]
 
 9. EXTENSIONS :
    - Ajouter des sitelinks si pas encore fait
@@ -174,7 +174,7 @@ Basees sur les 30 derniers jours de donnees.
 CETTE SEMAINE :
 [ ] Ajouter [X] mots-clés négatifs
 [ ] Pauser [X] mots-clés non performants
-[ ] Reequilibrer le budget entre campagnes
+[ ] Rééquilibrer le budget entre campagnes
 
 SEMAINE PROCHAINE :
 [ ] Créer [X] nouvelles variantes d'annonces
@@ -185,14 +185,14 @@ DANS 2 SEMAINES :
 [ ] Vérifier l'impact des changements avec /google-perf
 [ ] Ajuster les enchères selon les résultats
 
-ECONOMIES ESTIMEES : [X] EUR/mois
-AMELIORATION ESTIMEE : +[X]% conversions
+ÉCONOMIES ESTIMÉES : [X] EUR/mois
+AMÉLIORATION ESTIMÉE : +[X]% conversions
 
 Tu veux que j'applique certaines de ces recommandations ?
 a) Ajouter les mots-clés négatifs maintenant
 b) Générer de nouvelles annonces (/ad-copy)
 c) Rechercher de nouveaux mots-clés (/google-keywords)
-d) Tout voir en detail pour une recommandation spécifique"
+d) Tout voir en détail pour une recommandation spécifique"
 ```
 
 ### Étape 5 : Appliquer (si valide)
@@ -201,32 +201,32 @@ Si l'utilisateur valide des actions :
 
 **Mots-clés négatifs :**
 ```
-Requete GAQL pour ajouter des mots-clés négatifs au niveau campagne.
+Requête GAQL pour ajouter des mots-clés négatifs au niveau campagne.
 Note : si le MCP ne supporte pas la mutation, fournir les instructions
 pour les ajouter manuellement dans l'interface Google Ads.
 ```
 
 **Logger les optimisations :**
 ```
-Mettre a jour memory/operational/campaigns-log.md :
+Mettre à jour memory/operational/campaigns-log.md :
 
 ## Optimisation [date]
 - Campagne : [nom]
-- Actions : [liste des actions effectuees]
-- Raison : [basée sur les donnees]
+- Actions : [liste des actions effectuées]
+- Raison : [basée sur les données]
 - Impact attendu : [estimation]
 ```
 
 ### Étape 6 : Suite
 
 ```
-"Optimisations planifiees !
+"Optimisations planifiées !
 
-Rappel : apres chaque changement, attends 3-5 jours avant de re-analyser.
+Rappel : après chaque changement, attends 3-5 jours avant de ré-analyser.
 Google a besoin de temps pour s'adapter.
 
 Prochaines étapes :
-- /google-perf : re-analyser dans 5-7 jours
+- /google-perf : ré-analyser dans 5-7 jours
 - /ad-copy : générer de nouvelles variantes d'annonces
 - /google-keywords : trouver de nouveaux mots-clés
 - /report : rapport complet cross-canal"
@@ -234,13 +234,13 @@ Prochaines étapes :
 
 ## Règles
 
-- TOUJOURS baser les recommandations sur les DONNEES (pas des intuitions)
-- TOUJOURS chiffrer l'impact estime (economies, gain de conversions)
+- TOUJOURS baser les recommandations sur les DONNÉES (pas des intuitions)
+- TOUJOURS chiffrer l'impact estimé (économies, gain de conversions)
 - TOUJOURS prioriser les recommandations (haute/moyenne/basse)
 - TOUJOURS proposer un plan d'action avec timeline
-- NE PAS recommander de changer une campagne lancee depuis moins de 7 jours
-- NE PAS recommander trop de changements a la fois (max 3-5 par semaine)
-- TOUJOURS rappeler le delai de 3-5 jours entre les changements
+- NE PAS recommander de changer une campagne lancée depuis moins de 7 jours
+- NE PAS recommander trop de changements à la fois (max 3-5 par semaine)
+- TOUJOURS rappeler le délai de 3-5 jours entre les changements
 - TOUJOURS logger les optimisations dans campaigns-log.md
 - Les mots-clés négatifs sont le levier d'optimisation le plus rapide
 - Diviser cost_micros par 1 000 000 pour les montants en EUR

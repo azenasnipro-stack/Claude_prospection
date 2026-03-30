@@ -1,9 +1,9 @@
 ---
-description: Générer un plan Go-To-Market sur 90 jours base sur l'ICP, les ressources disponibles, et les objectifs de l'utilisateur.
+description: Générer un plan Go-To-Market sur 90 jours basé sur l'ICP, les ressources disponibles, et les objectifs de l'utilisateur.
 ---
 # Growth Roadmap - Plan 90 Jours
 
-Généré un plan Go-To-Market actionnable sur 90 jours.
+Génère un plan Go-To-Market actionnable sur 90 jours.
 
 ## Quand activer
 
@@ -14,7 +14,7 @@ Généré un plan Go-To-Market actionnable sur 90 jours.
 
 ```
 1. Lire memory/identity/persona.md -> profil utilisateur
-2. Lire memory/identity/persona.md (section Client Ideal) -> client ideal
+2. Lire memory/identity/persona.md (section Client Idéal) -> client idéal
 3. Lire memory/identity/offer.md -> offre et prix
 4. Lire memory/operational/config.md -> MCPs connectés
 5. Lire memory/operational/campaigns-log.md -> historique (optionnel)
@@ -28,7 +28,7 @@ Généré un plan Go-To-Market actionnable sur 90 jours.
 "Pour créer ton plan Growth 90 jours, j'ai besoin de quelques infos :
 
 Question 1 : Quel est ton objectif principal pour les 90 prochains jours ?
-a) Générer mes premiers clients (je demarre)
+a) Générer mes premiers clients (je démarre)
 b) Augmenter mon nombre de leads qualifiés
 c) Lancer mes premières campagnes publicitaires (Google/Meta)
 d) Scaler ce qui marche déjà
@@ -53,7 +53,7 @@ d) > 10h (temps plein)"
 
 ### Étape 2 : Générer le plan
 
-Selon les réponses, générer un plan structure :
+Selon les réponses, générer un plan structuré :
 
 ```
 PLAN Growth 90 JOURS - [Nom/Entreprise]
@@ -77,7 +77,7 @@ Semaine 2 : Premiers contacts
 
 Semaine 3 : Contenu + Relances
 - [ ] Publier 2 posts LinkedIn (/post)
-- [ ] Relancer les leads contactes (/followup)
+- [ ] Relancer les leads contactés (/followup)
 - [ ] Nouvelle session de prospection
 - [ ] Analyser les premiers résultats
 
@@ -107,10 +107,10 @@ Semaine 5 : Lancement Ads
 | Métrique | Mois 1 | Mois 2 | Mois 3 |
 |----------|--------|--------|--------|
 | Leads générés | 150 | 300 | 500 |
-| Leads contactes | 80 | 200 | 350 |
+| Leads contactés | 80 | 200 | 350 |
 | Taux de réponse | 15% | 20% | 25% |
 | RDV obtenus | 5 | 15 | 30 |
-| Clients signes | 1-2 | 3-5 | 5-10 |
+| Clients signés | 1-2 | 3-5 | 5-10 |
 [Adapter selon offre et prix]
 
 === RITUEL HEBDOMADAIRE ===
@@ -153,4 +153,4 @@ Lance la première quand tu es prêt !"
 - TOUJOURS inclure des métriques mesurables
 - NE PAS surcharger (max 4-5 actions par semaine pour < 5h/semaine)
 - TOUJOURS inclure le rituel hebdomadaire (/weekly)
-- Les objectifs doivent etre REALISTES (pas 1000 leads la première semaine)
+- Les objectifs doivent être RÉALISTES (pas 1000 leads la première semaine)

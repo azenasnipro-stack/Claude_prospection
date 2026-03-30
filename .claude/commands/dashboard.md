@@ -1,7 +1,7 @@
 ---
-description: Tableau de bord unifie. Vue d'ensemble des leads, campagnes Google/Meta, visuels, contenu. Métriques clés en un coup d'oeil.
+description: Tableau de bord unifié. Vue d'ensemble des leads, campagnes Google/Meta, visuels, contenu. Métriques clés en un coup d'oeil.
 ---
-# Dashboard - Tableau de bord unifie
+# Dashboard - Tableau de bord unifié
 
 Vue d'ensemble de toutes les métriques marketing en un coup d'oeil.
 
@@ -15,19 +15,19 @@ Vue d'ensemble de toutes les métriques marketing en un coup d'oeil.
 ```
 1. Lire memory/operational/config.md -> Base ID Airtable, Table IDs
 2. Lire memory/operational/ads-config.md -> Google Ads + Meta Ads config
-3. Au moins une source de donnees configuree (Airtable, Google Ads, ou Meta Ads)
+3. Au moins une source de données configurée (Airtable, Google Ads, ou Meta Ads)
 ```
 
 ## Workflow
 
-### Étape 1 : Collecte des donnees
+### Étape 1 : Collecte des données
 
-Récupérer en parallele :
+Récupérer en parallèle :
 
 ```
 1. CONTACTS (Airtable) :
    mcp__airtable__list_records(baseId, tableContactsId)
-   -> Compter par statut : Nouveau, Contacté, Repondu, RDV, Client, Perdu
+   -> Compter par statut : Nouveau, Contacté, Répondu, RDV, Client, Perdu
 
 2. CAMPAGNES ADS (Airtable) :
    mcp__airtable__list_records(baseId, tableCampagnesId)
@@ -35,17 +35,17 @@ Récupérer en parallele :
 
 3. VISUELS (Airtable) :
    mcp__airtable__list_records(baseId, tableVisuelsId)
-   -> Total, valides, rejetes, coût total
+   -> Total, validés, rejetés, coût total
 
 4. CONTENU (Airtable) :
    mcp__airtable__list_records(baseId, tableContenuId)
-   -> Publies, brouillons, planifies
+   -> Publiés, brouillons, planifiés
 
-5. GOOGLE ADS (si configure) :
+5. GOOGLE ADS (si configuré) :
    mcp__google-ads__get_campaign_performance(date_range="LAST_7_DAYS")
    -> Dépense, clics, conversions, ROAS
 
-6. META ADS (si configure) :
+6. META ADS (si configuré) :
    mcp__meta-ads__get_account_insights(date_preset="last_7d")
    -> Dépense, impressions, clics, conversions, ROAS
 ```
@@ -61,7 +61,7 @@ Date : [date] | Période : 7 derniers jours
 |--------|--------|---|
 | Nouveau | [X] | [X]% |
 | Contacté | [X] | [X]% |
-| Repondu | [X] | [X]% |
+| Répondu | [X] | [X]% |
 | RDV | [X] | [X]% |
 | Client | [X] | [X]% |
 | Perdu | [X] | [X]% |
@@ -90,10 +90,10 @@ META ADS (7 jours) :
 | CPM | [X] EUR |
 | ROAS | [X]x |
 
-DEPENSE TOTALE ADS : [X] EUR | ROAS COMBINE : [X]x
+DÉPENSE TOTALE ADS : [X] EUR | ROAS COMBINE : [X]x
 
 --- VISUELS ---
-| Total | Valides | Rejetes | Coût total |
+| Total | Validés | Rejetés | Coût total |
 |-------|---------|---------|------------|
 | [X] | [X] | [X] | $[X] |
 
@@ -105,7 +105,7 @@ DEPENSE TOTALE ADS : [X] EUR | ROAS COMBINE : [X]x
 --- ALERTES ---
 [Si fréquence Meta > 3] : Fatigue publicitaire détectée
 [Si ROAS < 1] : Campagne non rentable
-[Si leads Nouveau > 20] : Leads non traites a contacter
+[Si leads Nouveau > 20] : Leads non traités à contacter
 [Si aucun contenu planifié] : Pipeline contenu vide
 "
 ```
@@ -115,25 +115,25 @@ DEPENSE TOTALE ADS : [X] EUR | ROAS COMBINE : [X]x
 ```
 "Actions recommandées :
 
-[Si leads non traites] -> '/icebreaker' pour contacter les nouveaux leads
+[Si leads non traités] -> '/icebreaker' pour contacter les nouveaux leads
 [Si ROAS bas] -> '/google-optimize' ou '/meta-creative-test' pour améliorer
-[Si visuels rejetes > 50%] -> '/brief' pour revoir le brief créatif
+[Si visuels rejetés > 50%] -> '/brief' pour revoir le brief créatif
 [Si contenu vide] -> '/content-plan' pour planifier du contenu
 
 Analyse plus détaillée ?
-a) /google-perf - Details Google Ads
-b) /meta-perf - Details Meta Ads
-c) /crm - Gerer les leads
+a) /google-perf - Détails Google Ads
+b) /meta-perf - Détails Meta Ads
+c) /crm - Gérer les leads
 d) /report - Rapport complet cross-canal
 e) /weekly - Revue hebdomadaire"
 ```
 
 ## Règles
 
-- TOUJOURS récupérer les donnees en parallele pour la vitesse
-- TOUJOURS afficher les alertes si des seuils sont depasses
-- Si un canal n'est pas configure, l'indiquer (ex: "Google Ads : non configure")
+- TOUJOURS récupérer les données en parallèle pour la vitesse
+- TOUJOURS afficher les alertes si des seuils sont dépassés
+- Si un canal n'est pas configuré, l'indiquer (ex: "Google Ads : non configuré")
 - NE PAS faire d'appels API détaillés (c'est le rôle de /google-perf et /meta-perf)
-- TOUJOURS proposer des actions concretes basées sur les métriques
+- TOUJOURS proposer des actions concrètes basées sur les métriques
 - Les coûts Google Ads sont en micros (diviser par 1 000 000)
 - Les montants Meta Ads sont en centimes (diviser par 100)

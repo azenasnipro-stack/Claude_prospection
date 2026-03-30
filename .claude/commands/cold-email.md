@@ -1,9 +1,9 @@
 ---
-description: Envoyer des cold emails personnalisés via Gmail (gws). Généré le message, personnalisé par lead, envoie via Gmail, et track dans le CRM Airtable.
+description: Envoyer des cold emails personnalisés via Gmail (gws). Génère le message, personnalise par lead, envoie via Gmail, et track dans le CRM Airtable.
 ---
 # Cold Email - Prospection par email via Gmail
 
-Envoie des emails de prospection personnalisés via Gmail en utilisant gws (Google Workspace CLI).
+Envoyer des emails de prospection personnalisés via Gmail en utilisant gws (Google Workspace CLI).
 
 ## Quand activer
 
@@ -15,12 +15,12 @@ Envoie des emails de prospection personnalisés via Gmail en utilisant gws (Goog
 
 ```
 1. Lire memory/identity/persona.md -> prenom, entreprise, lien
-2. Lire memory/identity/persona.md (section Client Ideal) -> cible, problèmes
+2. Lire memory/identity/persona.md (section Client Idéal) -> cible, problèmes
 3. Lire memory/identity/offer.md -> offre, bénéfice
 4. Lire memory/operational/config.md -> Base ID Airtable, Table Contacts ID
 
 5. Vérifier gws : tenter un appel gws basique
-   Si pas configure -> "Configure gws d'abord :
+   Si pas configuré -> "Configure gws d'abord :
    1. npm install -g @anthropic-ai/gws-cli
    2. gws auth login
    3. Relance Claude Code puis retape /cold-email"
@@ -51,14 +51,14 @@ d) Importer une liste d'emails (copie-colle)"
 
 a) Premier contact (cold) - Présentation + valeur + question ouverte
 b) Suivi post-LinkedIn - 'On s'est connectés sur LinkedIn...'
-c) Partage de valeur - Envoyer un contenu utile (article, etude de cas)
+c) Partage de valeur - Envoyer un contenu utile (article, étude de cas)
 d) Invitation événement - Webinar, démo, appel
-e) Custom (ecris ton email, je le personalise pour chaque lead)"
+e) Custom (écris ton email, je le personnalise pour chaque lead)"
 ```
 
 ### Étape 3 : Générer le template
 
-Générer un email base sur les best practices mondiales de cold emailing :
+Générer un email basé sur les best practices mondiales de cold emailing :
 
 ```
 Structure optimale d'un cold email :
@@ -67,13 +67,13 @@ Structure optimale d'un cold email :
    Ex: "Idée pour [entreprise]"
 
 2. Ouverture (1 ligne) : Référence personnalisée au lead
-   - Post LinkedIn recent
-   - Actualite de l'entreprise
+   - Post LinkedIn récent
+   - Actualité de l'entreprise
    - Connexion commune
    - Changement de poste
 
 3. Corps (2-3 lignes max) : Proposition de valeur claire
-   - Problème que tu resous
+   - Problème que tu résous
    - Résultat concret (chiffre si possible)
    - Preuve sociale courte (optionnel)
 
@@ -81,13 +81,13 @@ Structure optimale d'un cold email :
    Ex: "Est-ce que c'est un sujet pour toi en ce moment ?"
    Ex: "Ça vaut le coup d'en discuter 15 min ?"
 
-5. Signature : Prenom, entreprise, lien (pas de logo, pas de banniere)
+5. Signature : Prenom, entreprise, lien (pas de logo, pas de bannière)
 
-6. Lien de desinscription (obligatoire) :
-   Ajouter en fin d'email : "PS: Si ce type de message ne t'interesse pas, dis-le moi et je ne te recontacterai plus."
-   Alternative : "Reponds STOP pour ne plus recevoir mes emails."
+6. Lien de désinscription (obligatoire) :
+   Ajouter en fin d'email : "PS: Si ce type de message ne t'intéresse pas, dis-le moi et je ne te recontacterai plus."
+   Alternative : "Réponds STOP pour ne plus recevoir mes emails."
 
-Total : 50-125 mots max (hors desinscription). Mobile-first.
+Total : 50-125 mots max (hors désinscription). Mobile-first.
 ```
 
 Montrer le template :
@@ -106,20 +106,20 @@ Ce template sera personnalisé pour chaque lead.
 Ça te convient ? (oui / modifier)"
 ```
 
-### Étape 4 : Personnaliser et previsualiser
+### Étape 4 : Personnaliser et prévisualiser
 
 Pour chaque lead, personnaliser le template :
 
 ```
-"Voici les [X] emails prêts a envoyer :
+"Voici les [X] emails prêts à envoyer :
 
 1. [Nom] ([Entreprise]) - [Email]
    Objet : [objet personnalisé]
-   Apercu : [premières lignes...]
+   Aperçu : [premières lignes...]
 
 2. [Nom] ([Entreprise]) - [Email]
    Objet : [objet personnalisé]
-   Apercu : [premières lignes...]
+   Aperçu : [premières lignes...]
 
 [...]
 
@@ -130,7 +130,7 @@ c) Retirer certains leads de la liste
 d) Modifier le template"
 ```
 
-REGLE : Si plus de 5 emails, TOUJOURS montrer un apercu avant envoi.
+RÈGLE : Si plus de 5 emails, TOUJOURS montrer un aperçu avant envoi.
 
 ### Étape 5 : Envoi
 
@@ -144,7 +144,7 @@ REGLE : Si plus de 5 emails, TOUJOURS montrer un apercu avant envoi.
    a. Personnaliser le template avec les variables du lead
    b. Envoyer via gws :
       mcp__gws__gmail_send(to=email, subject=objet, body=corps)
-   c. Mettre a jour le CRM :
+   c. Mettre à jour le CRM :
       mcp__airtable__update_records(baseId, tableContactsId, records: [{
         id: recordId,
         fields: {
@@ -168,17 +168,17 @@ REGLE : Si plus de 5 emails, TOUJOURS montrer un apercu avant envoi.
 "=== COLD EMAIL TERMINÉ ===
 
 Emails envoyés : [X]/[TOTAL]
-Echecs : [X] (si applicable)
+Échecs : [X] (si applicable)
 
-Les leads ont ete mis a jour dans le CRM :
+Les leads ont été mis à jour dans le CRM :
 - Statut : Contacté
 - Prochaine action : Relance J+3
 
 Tu veux :
 a) Planifier la relance J+3 (/followup)
-b) Créer une sequence complete (/sequence)
+b) Créer une séquence complète (/sequence)
 c) Voir le CRM (/crm)
-d) Envoyer a d'autres leads (/cold-email)"
+d) Envoyer à d'autres leads (/cold-email)"
 ```
 
 ## Best practices intégrées
@@ -188,20 +188,20 @@ d) Envoyer a d'autres leads (/cold-email)"
 - **CTA** : Question ouverte > lien calendly (le lien vient dans la réponse)
 - **Timing** : Mardi-jeudi matin (9h-11h) est optimal
 - **Fréquence** : Max 100/jour (Gmail) ou 1500/jour (Workspace)
-- **Pas de spam words** : eviter "gratuit", "offre limitée", "urgent", "garanti"
-- **Signature** : minimaliste, pas de banniere HTML
-- **Relance** : J+3 (premier suivi), J+7 (deuxieme), J+14 (dernier)
+- **Pas de spam words** : éviter "gratuit", "offre limitée", "urgent", "garanti"
+- **Signature** : minimaliste, pas de bannière HTML
+- **Relance** : J+3 (premier suivi), J+7 (deuxième), J+14 (dernier)
 
 ## Règles
 
 - TOUJOURS personnaliser chaque email (pas de mass mailing identique)
-- TOUJOURS montrer un apercu avant envoi si plus de 5 emails
-- TOUJOURS mettre a jour le CRM apres chaque envoi
+- TOUJOURS montrer un aperçu avant envoi si plus de 5 emails
+- TOUJOURS mettre à jour le CRM après chaque envoi
 - TOUJOURS respecter les limites Gmail (100/jour gratuit, 1500/jour Workspace)
 - TOUJOURS espacer les envois (2-5 secondes entre chaque)
-- TOUJOURS proposer la relance apres l'envoi
+- TOUJOURS proposer la relance après l'envoi
 - NE PAS envoyer sans confirmation de l'utilisateur
-- NE PAS envoyer a des leads sans email valide
+- NE PAS envoyer à des leads sans email valide
 - NE PAS utiliser de spam words dans l'objet ou le corps
 - NE PAS dépasser 125 mots par email
-- TOUJOURS inclure un lien de desinscription en fin d'email (obligatoire legalement)
+- TOUJOURS inclure un lien de désinscription en fin d'email (obligatoire légalement)

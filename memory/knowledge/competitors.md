@@ -1,7 +1,7 @@
 # Analyse Concurrentielle
 
-> Infos sur les concurrents et le marche
+> Infos sur les concurrents et le marché
 
-## Concurrents analyses
+## Concurrents analysés
 
-Aucun concurrent analyse. Utilise `/audit` pour en ajouter.
+Aucun concurrent analysé. Utilise `/audit` pour en ajouter.

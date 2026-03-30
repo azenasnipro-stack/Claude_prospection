@@ -1,9 +1,9 @@
 ---
-description: Générer un visuel publicitaire via OpenRouter. Enrichit le prompt avec le brief créatif et sauvegardé dans Airtable + localement.
+description: Générer un visuel publicitaire via OpenRouter. Enrichit le prompt avec le brief créatif et sauvegarde dans Airtable + localement.
 ---
-# Visuel Generate - Generateur de visuels publicitaires
+# Visuel Generate - Générateur de visuels publicitaires
 
-Généré un visuel publicitaire professionnel via OpenRouter (Gemini).
+Générer un visuel publicitaire professionnel via OpenRouter (Gemini).
 
 ## Quand activer
 
@@ -13,8 +13,8 @@ Généré un visuel publicitaire professionnel via OpenRouter (Gemini).
 ## Prérequis
 
 ```
-1. Lire memory/identity/brand.md -> couleurs, style, ton, elements visuels
-   Si vide ou "[A CONFIGURER]" -> "Lance /brief d'abord pour définir ton identité visuelle."
+1. Lire memory/identity/brand.md -> couleurs, style, ton, éléments visuels
+   Si vide ou "[À CONFIGURER]" -> "Lance /brief d'abord pour définir ton identité visuelle."
 
 2. Lire memory/operational/config.md -> Base ID Airtable, Table Visuels ID
 
@@ -30,12 +30,12 @@ Généré un visuel publicitaire professionnel via OpenRouter (Gemini).
 "Quel visuel tu veux générer ?
 
 Option A : Décris ce que tu veux en quelques mots
-           Exemple : 'une personne travaillant sur son laptop dans un cafe lumineux'
+           Exemple : 'une personne travaillant sur son laptop dans un café lumineux'
 
 Option B : Laisse-moi te proposer des idées basées sur ton brief créatif
 
-Option C : Généré un visuel pour une campagne existante
-           (je m'inspiré de l'offre et de l'ICP)"
+Option C : Générer un visuel pour une campagne existante
+           (je m'inspire de l'offre et de l'ICP)"
 ```
 
 Si Option B, générer 3-4 suggestions basées sur `brand.md` + `offer.md` + `icp.md` :
@@ -45,7 +45,7 @@ Si Option B, générer 3-4 suggestions basées sur `brand.md` + `offer.md` + `ic
 1. [Suggestion lifestyle basée sur le public cible]
 2. [Suggestion produit/service basée sur l'offre]
 3. [Suggestion branding basée sur les couleurs et le ton]
-4. [Suggestion emotion basée sur le problème de l'ICP]
+4. [Suggestion émotion basée sur le problème de l'ICP]
 
 Choisis un numéro ou donne-moi ta propre idée."
 ```
@@ -55,15 +55,15 @@ Choisis un numéro ou donne-moi ta propre idée."
 ```
 "Quel modèle ?
 a) Gemini Flash (gratuit) - Rapide, bon pour la plupart des visuels (recommandé)
-b) Gemini Pro - Qualite max, compositions complexes
+b) Gemini Pro - Qualité max, compositions complexes
 
 Quel format ?
-a) Carre 1080x1080 - Feed Facebook/Instagram (recommandé)
+a) Carré 1080x1080 - Feed Facebook/Instagram (recommandé)
 b) Paysage 1200x628 - Facebook link ads / Google Display
 c) Story 1080x1920 - Stories/Reels Instagram"
 ```
 
-Par defaut : Gemini Flash + square.
+Par défaut : Gemini Flash + square.
 
 ### Étape 3 : Enrichissement du prompt
 
@@ -72,14 +72,14 @@ TOUJOURS enrichir le prompt utilisateur avec le brief créatif (brand.md).
 ```
 Prompt enrichi = prompt utilisateur + enrichissement automatique
 
-Enrichissement a ajouter :
+Enrichissement à ajouter :
 - Style : "{style} photography/illustration"
 - Ton : "{ton} aesthetic"
 - Couleurs : "featuring {couleurs} color palette"
-- Qualite : "professional commercial quality, suitable for social media advertising"
+- Qualité : "professional commercial quality, suitable for social media advertising"
 - Format : "aspect ratio [format] at [dimensions]"
-- Elements obligatoires depuis brand.md
-- Negative prompt implicite : exclure les elements "à éviter" du brief
+- Éléments obligatoires depuis brand.md
+- Negative prompt implicite : exclure les éléments "à éviter" du brief
 
 Exemple :
 - User : "une femme entrepreneur dans un bureau moderne"
@@ -99,14 +99,14 @@ Montrer le prompt enrichi :
 ---
 
 Modèle : [nom] | Format : [format]
-On généré ? (oui / modifier)"
+On génère ? (oui / modifier)"
 ```
 
 ### Étape 4 : Génération
 
 ```
-1. Determiner la campagne :
-   - Si specifiee par l'utilisateur : utiliser celle-la
+1. Déterminer la campagne :
+   - Si spécifiée par l'utilisateur : utiliser celle-là
    - Sinon : "Sans campagne" ou demander
 
 2. Appeler OpenRouter :
@@ -114,37 +114,60 @@ On généré ? (oui / modifier)"
      -H "Authorization: Bearer $OPENROUTER_API_KEY" \
      -H "Content-Type: application/json" \
      -d '{
-       "model": "google/gemini-2.0-flash-exp:free",
-       "messages": [{"rôle": "user", "content": "[prompt enrichi]"}],
-       "modalities": ["image", "text"],
-       "response_format": {"type": "image"}
+       "model": "google/gemini-3.1-flash-image-preview",
+       "messages": [{"role": "user", "content": "[prompt enrichi]"}],
+       "modalities": ["text", "image"]
      }'
 
-3. Extraire l'image base64 de la réponse
+   IMPORTANT :
+   - Le modèle DOIT être "google/gemini-3.1-flash-image-preview" (les anciens modèles ne fonctionnent plus)
+   - L'ordre des modalities DOIT être ["text", "image"] (pas ["image", "text"])
+   - NE PAS ajouter "response_format" (pas supporté pour la génération d'image)
+
+3. Extraire l'image de la réponse :
+   L'image est retournée dans `message.images[0]["image_url"]["url"]` sous forme de data URI :
+   `data:image/jpeg;base64,[BASE64_DATA]`
+   - Extraire la partie base64 APRÈS la virgule
+   - Décoder : echo "[BASE64_DATA]" | base64 -d > "chemin/fichier.png"
 
 4. Sauvegarder localement :
    - Dossier : generated/{campagne}/{format}/
    - Nom : {modèle}_{format}_{timestamp}.png
-   - Decoder le base64 : echo "[base64]" | base64 -d > "chemin/fichier.png"
 
-5. Sauvegarder dans Airtable (table Visuels) :
+5. Sauvegarder dans Airtable (table Visuels) - EN 3 ÉTAPES :
+
+   a) Créer le record avec les champs texte :
    mcp__airtable__create_record(
      baseId, tableId,
      fields: {
        "Nom": "{modèle}_{format}_{date}",
        "Type": "Image",
        "Prompt": prompt_enrichi,
-       "Format": format_utilise,
+       "Format": format_utilisé,
        "Statut": "Généré",
        "Date création": date_jour
      }
    )
+   -> Récupérer le recordId retourné
 
-   Puis uploader le fichier :
-   mcp__airtable__upload_attachment(baseId, tableId, recordId, fieldName="Fichier", filePath="chemin/fichier.png")
+   b) Uploader l'image sur un hébergeur public pour obtenir une URL :
+   curl -X POST "https://freeimage.host/api/1/upload" \
+     -F "key=6d207e02198a847aa98d0a2a901485a5" \
+     -F "source=@chemin/fichier.png" \
+     -F "format=json"
+   -> Récupérer l'URL de l'image dans la réponse JSON (champ image.url)
+
+   c) Attacher le fichier au record Airtable via l'URL publique :
+   mcp__airtable__update_records(baseId, tableId, [
+     {"id": recordId, "fields": {"Fichier": [{"url": "URL_PUBLIQUE", "filename": "nom.png"}]}}
+   ])
+
+   NOTE: mcp__airtable__upload_attachment ne fonctionne PAS pour les images > 1Mo
+   (la taille base64 dépasse la limite des paramètres MCP). Toujours utiliser
+   la méthode URL publique ci-dessus.
 ```
 
-### Étape 5 : Apercu et décision
+### Étape 5 : Aperçu et décision
 
 ```
 "Voici ton visuel :
@@ -155,7 +178,7 @@ Modèle : [modèle] | Format : [format]
 Fichier : generated/[campagne]/[format]/[nom].png
 
 Qu'est-ce que tu veux faire ?
-a) Valider (statut -> Valide)
+a) Valider (statut -> Validé)
 b) Rejeter et régénérer (même prompt, nouveau résultat)
 c) Modifier le prompt et régénérer
 d) Générer des variations (/visuel-batch)
@@ -166,15 +189,14 @@ e) Utiliser dans une campagne (/meta-campaign ou /google-campaign)"
 
 | Modèle | Model ID | Usage |
 |--------|----------|-------|
-| Gemini Flash | `google/gemini-2.0-flash-exp:free` | Rapide, gratuit, polyvalent |
-| Gemini Pro | `google/gemini-2.5-pro-preview-03-25` | Qualite max, compositions complexes |
+| Gemini Flash | `google/gemini-3.1-flash-image-preview` | Rapide, polyvalent (par défaut) |
 
 ## Règles
 
 - TOUJOURS enrichir le prompt avec le brief créatif (brand.md)
-- TOUJOURS inclure le format/dimensions souhaites dans le prompt (pas de parametre image_size avec OpenRouter)
+- TOUJOURS inclure le format/dimensions souhaités dans le prompt (pas de paramètre image_size avec OpenRouter)
 - TOUJOURS sauvegarder localement dans generated/ ET dans Airtable
-- TOUJOURS montrer l'apercu apres génération
+- TOUJOURS montrer l'aperçu après génération
 - Nommer les fichiers : `{modèle}_{format}_{timestamp}.png`
 - Utiliser les valeurs EXACTES des singleSelect d'Airtable
 - NE PAS générer sans confirmation de l'utilisateur

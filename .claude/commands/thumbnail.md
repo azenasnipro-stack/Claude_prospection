@@ -1,112 +1,112 @@
 ---
-description: Creer une miniature YouTube avec Canva. Genere un design 1920x1080 dans le style du projet existant via le MCP Canva, avec titre accrocheur et couleurs de marque.
+description: Créer une miniature YouTube avec Canva. Génère un design 1920x1080 dans le style du projet existant via le MCP Canva, avec titre accrocheur et couleurs de marque.
 ---
-# Thumbnail - Generateur de miniatures YouTube via Canva
+# Thumbnail - Générateur de miniatures YouTube via Canva
 
-Creer des miniatures YouTube professionnelles directement depuis Claude Code en utilisant le MCP Canva.
+Créer des miniatures YouTube professionnelles directement depuis Claude Code en utilisant le MCP Canva.
 
 ## Quand activer
 
 - L'utilisateur tape `/thumbnail`
-- L'utilisateur demande de creer une miniature YouTube
-- L'utilisateur veut generer un visuel pour une video YouTube
+- L'utilisateur demande de créer une miniature YouTube
+- L'utilisateur veut générer un visuel pour une vidéo YouTube
 
-## Prerequis
+## Prérequis
 
 ```
 1. Lire memory/identity/brand.md -> couleurs, style, ton
-   Si vide ou "[A CONFIGURER]" -> "Lance /brief d'abord pour definir ton identite visuelle."
+   Si vide ou "[À CONFIGURER]" -> "Lance /brief d'abord pour définir ton identité visuelle."
 
-2. Lire memory/operational/config.md -> verifier si Canva est configure
+2. Lire memory/operational/config.md -> vérifier si Canva est configuré
 
-3. Verifier que le MCP Canva est connecte :
+3. Vérifier que le MCP Canva est connecté :
    - Tester un appel simple (search-designs ou generate-design)
-   - Si erreur auth -> "Connecte-toi a Canva via https://www.canva.com/ai-connector/ puis relance."
+   - Si erreur auth -> "Connecte-toi à Canva via https://www.canva.com/ai-connector/ puis relance."
 ```
 
-## Projet Canva de reference
+## Projet Canva de référence
 
-Le projet principal de miniatures YouTube existe deja dans Canva :
+Le projet principal de miniatures YouTube existe déjà dans Canva :
 
 - **Design ID** : `DAG3_Hdg1GM`
 - **Titre** : "MINIATURE YOUTUBE"
 - **Pages** : 49 miniatures existantes
 - **Dimensions** : 1920 x 1080 pixels (16:9)
-- **Lien edition** : https://www.canva.com/d/SHNGDiCZutoBWBS
+- **Lien édition** : https://www.canva.com/d/SHNGDiCZutoBWBS
 
-Utiliser `get-design-content` et `get-design-pages` sur ce projet pour s'inspirer du style existant AVANT de generer.
+Utiliser `get-design-content` et `get-design-pages` sur ce projet pour s'inspirer du style existant AVANT de générer.
 
 ## Style des miniatures (analyse du projet existant)
 
-### Structure recurrente
-- **Mot-cle d'action en haut** : verbe ou label en majuscules ("TRANSFORME", "CONNECTE", "MINI-FORMATION", "Q&A")
-- **Sujet principal en gros** : le theme central en police bold tres visible (ex: "Claude Code", "Micro-SaaS", "Cursor")
+### Structure récurrente
+- **Mot-clé d'action en haut** : verbe ou label en majuscules ("TRANSFORME", "CONNECTE", "MINI-FORMATION", "Q&A")
+- **Sujet principal en gros** : le thème central en police bold très visible (ex: "Claude Code", "Micro-SaaS", "Cursor")
 - **Chiffre accrocheur** : souvent un chiffre gros et mis en avant ("7 Micro-SaaS", "5 Astuces")
-- **Complement en dessous** : sous-titre ou contexte ("en machine a leads", "a lancer en 2026", "en Vibe Coding")
-- **Symbole "+"** : utilise comme element graphique decoratif recurrent
+- **Complément en dessous** : sous-titre ou contexte ("en machine à leads", "à lancer en 2026", "en Vibe Coding")
+- **Symbole "+"** : utilisé comme élément graphique décoratif récurrent
 
-### Themes recurrents
+### Thèmes récurrents
 - Micro-SaaS, Vibe Coding, IA, Claude Code, LinkedIn, outils dev, automatisation
 
 ### Format titre type
 ```
 [ACTION/LABEL en majuscules]
 [Sujet principal en gros]
-[Complement/benefice]
+[Complément/bénéfice]
 ```
 
-Exemples reels :
-- "TRANSFORME | Claude Code | en machine a leads"
+Exemples réels :
+- "TRANSFORME | Claude Code | en machine à leads"
 - "MINI-FORMATION | SaaS IA | en Vibe Coding"
-- "7 | Micro-SaaS | a lancer en 2026"
-- "5 | Astuces | pour maitriser Cursor"
+- "7 | Micro-SaaS | à lancer en 2026"
+- "5 | Astuces | pour maîtriser Cursor"
 - "CONNECTE | Google | CLI Claude Code"
 
 ## Format miniature YouTube
 
-- **Dimensions** : 1920 x 1080 pixels (ratio 16:9) - MEME FORMAT que le projet existant
+- **Dimensions** : 1920 x 1080 pixels (ratio 16:9) - MÊME FORMAT que le projet existant
 - **Taille max** : 2 Mo
 - **Formats export** : PNG
-- **Zone de securite** : eviter le texte dans le coin inferieur droit (timestamp video)
+- **Zone de sécurité** : éviter le texte dans le coin inférieur droit (timestamp video)
 
 ## Workflow
 
-### Etape 1 : Briefing de la miniature
+### Étape 1 : Briefing de la miniature
 
 ```
-"Quelle miniature tu veux creer ?
+"Quelle miniature tu veux créer ?
 
 Donne-moi :
-a) Le titre/sujet de ta video
-b) L'emotion principale (curiosite, choc, joie, urgence, mystere...)
-c) Le texte a afficher (structure: ACTION + SUJET + COMPLEMENT)
+a) Le titre/sujet de ta vidéo
+b) L'émotion principale (curiosité, choc, joie, urgence, mystère...)
+c) Le texte à afficher (structure: ACTION + SUJET + COMPLEMENT)
 
 Optionnel :
-d) Une photo/image de reference a integrer
+d) Une photo/image de référence à intégrer
 e) Un style particulier (ou on garde ton style habituel)
 
-Exemple : 'Video sur Claude Code pour le marketing - emotion: curiosite - texte: TRANSFORME / Claude Code / en machine a leads'"
+Exemple : 'Vidéo sur Claude Code pour le marketing - émotion: curiosité - texte: TRANSFORME / Claude Code / en machine à leads'"
 ```
 
-### Etape 2 : Analyse du style existant
+### Étape 2 : Analyse du style existant
 
 AVANT de proposer des concepts :
 
 ```
-1. Consulter les dernieres miniatures du projet de reference :
+1. Consulter les dernières miniatures du projet de référence :
    mcp__claude_ai_Canva__get-design-pages(design_id="DAG3_Hdg1GM", limit=5)
    mcp__claude_ai_Canva__get-design-content(design_id="DAG3_Hdg1GM", pages=[dernières pages])
 
-2. Identifier les elements visuels recurrents :
+2. Identifier les éléments visuels récurrents :
    - Palette de couleurs dominante
    - Style typographique
-   - Disposition des elements
-   - Elements graphiques ("+", icones, formes)
+   - Disposition des éléments
+   - Éléments graphiques ("+", icônes, formes)
 ```
 
-### Etape 3 : Proposition de concept
+### Étape 3 : Proposition de concept
 
-Generer 2-3 concepts de miniature inspires du style existant :
+Générer 2-3 concepts de miniature inspirés du style existant :
 
 ```
 "En m'inspirant de tes miniatures actuelles, voici mes propositions :
@@ -114,8 +114,8 @@ Generer 2-3 concepts de miniature inspires du style existant :
 CONCEPT 1 - [Nom]
 - Label : [MOT ACTION en majuscules]
 - Texte principal : [sujet en gros]
-- Sous-texte : [complement]
-- Style : [coherent avec le projet existant]
+- Sous-texte : [complément]
+- Style : [cohérent avec le projet existant]
 
 CONCEPT 2 - [Nom]
 - ...
@@ -123,39 +123,39 @@ CONCEPT 2 - [Nom]
 CONCEPT 3 - [Nom]
 - ...
 
-Quel concept te plait ? (1/2/3 ou donne-moi une autre idee)"
+Quel concept te plaît ? (1/2/3 ou donne-moi une autre idée)"
 ```
 
-### Etape 4 : Generation via Canva MCP
+### Étape 4 : Génération via Canva MCP
 
-Une fois le concept valide :
+Une fois le concept validé :
 
 ```
-1. Generer le design avec le MCP Canva :
+1. Générer le design avec le MCP Canva :
 
    mcp__claude_ai_Canva__generate-design(
      query: "YouTube thumbnail 1920x1080, style matching existing project:
        - [Label action en majuscules] en haut
-       - [Sujet principal] en tres gros, police bold
-       - [Complement] en dessous
-       - Elements graphiques: symbole +, formes geometriques
+       - [Sujet principal] en très gros, police bold
+       - [Complément] en dessous
+       - Éléments graphiques: symbole +, formes géométriques
        - Couleurs de marque (depuis brand.md)
        - Style professionnel tech/SaaS
-       - Fond sombre ou gradie avec contraste fort sur le texte
-       - Pas de texte en bas a droite"
+       - Fond sombre ou gradié avec contraste fort sur le texte
+       - Pas de texte en bas à droite"
    )
 
-2. Convertir en design editable :
+2. Convertir en design éditable :
    mcp__claude_ai_Canva__create-design-from-candidate(jobId, candidateId)
 
-3. Si des modifications sont necessaires :
+3. Si des modifications sont nécessaires :
    a) mcp__claude_ai_Canva__start-editing-transaction(designId)
    b) mcp__claude_ai_Canva__perform-editing-operations(transactionId, operations)
       - replace_text : modifier les textes
    c) mcp__claude_ai_Canva__commit-editing-transaction(transactionId)
 ```
 
-### Etape 5 : Ajustements
+### Étape 5 : Ajustements
 
 ```
 "Voici ta miniature :
@@ -168,15 +168,15 @@ Qu'est-ce que tu veux faire ?
 a) Valider et exporter en PNG
 b) Modifier le texte
 c) Changer les couleurs
-d) Refaire completement
-e) Generer des variations (A/B test)
-f) Editer directement dans Canva (lien)"
+d) Refaire complètement
+e) Générer des variations (A/B test)
+f) Éditer directement dans Canva (lien)"
 ```
 
-### Etape 6 : Export et sauvegarde
+### Étape 6 : Export et sauvegarde
 
 ```
-1. Exporter en PNG haute qualite :
+1. Exporter en PNG haute qualité :
    mcp__claude_ai_Canva__export-design(designId, format: "png")
 
 2. Sauvegarder localement :
@@ -187,12 +187,12 @@ f) Editer directement dans Canva (lien)"
    mcp__airtable__create_record(
      baseId, tableId,
      fields: {
-       "Nom": "Thumbnail - {titre video}",
+       "Nom": "Thumbnail - {titre vidéo}",
        "Type": "Image",
        "Prompt": concept_description,
        "Format": "landscape",
-       "Statut": "Genere",
-       "Date creation": date_jour
+       "Statut": "Généré",
+       "Date création": date_jour
      }
    )
 
@@ -202,43 +202,43 @@ f) Editer directement dans Canva (lien)"
    - Ranger : mcp__claude_ai_Canva__move-item-to-folder(itemId, folderId)
 ```
 
-### Etape 7 : Variations A/B (optionnel)
+### Étape 7 : Variations A/B (optionnel)
 
 Si l'utilisateur veut tester plusieurs versions :
 
 ```
-"Je vais creer [N] variations en gardant ton style :
+"Je vais créer [N] variations en gardant ton style :
 
-Variation A : [description - ex: label different, meme structure]
-Variation B : [description - ex: couleurs inversees]
+Variation A : [description - ex: label différent, même structure]
+Variation B : [description - ex: couleurs inversées]
 Variation C : [description - ex: chiffre mis en avant]
 
-Chaque variation garde la meme structure mais change :
+Chaque variation garde la même structure mais change :
 - Le label d'action
 - Les couleurs dominantes
 - La mise en avant (chiffre vs texte)
 
-On genere les [N] variations ?"
+On génère les [N] variations ?"
 ```
 
 Pour chaque variation :
-1. mcp__claude_ai_Canva__generate-design avec un prompt adapte
+1. mcp__claude_ai_Canva__generate-design avec un prompt adapté
 2. mcp__claude_ai_Canva__create-design-from-candidate
 3. mcp__claude_ai_Canva__export-design en PNG
 4. Sauvegarder localement et dans Airtable
 
-## Regles
+## Règles
 
-- TOUJOURS utiliser le format 1920x1080 (meme format que le projet existant)
-- TOUJOURS consulter le projet de reference (DAG3_Hdg1GM) pour s'inspirer du style
+- TOUJOURS utiliser le format 1920x1080 (même format que le projet existant)
+- TOUJOURS consulter le projet de référence (DAG3_Hdg1GM) pour s'inspirer du style
 - TOUJOURS suivre la structure : ACTION + SUJET + COMPLEMENT
 - TOUJOURS enrichir le design avec les couleurs de brand.md
-- TOUJOURS proposer 2-3 concepts avant de generer
-- TOUJOURS exporter en PNG (meilleure qualite pour YouTube)
+- TOUJOURS proposer 2-3 concepts avant de générer
+- TOUJOURS exporter en PNG (meilleure qualité pour YouTube)
 - TOUJOURS sauvegarder localement dans generated/thumbnails/ ET dans Airtable
-- TOUJOURS organiser dans un dossier Canva dedie
-- NE PAS mettre de texte en bas a droite de l'image (zone timestamp)
-- NE PAS depasser la structure 3 niveaux de texte (action/sujet/complement)
-- NE PAS generer sans validation du concept par l'utilisateur
-- LIMITER a 3 couleurs max par miniature
-- Si l'utilisateur fournit une photo, utiliser mcp__claude_ai_Canva__upload-asset-from-url pour l'integrer
+- TOUJOURS organiser dans un dossier Canva dédié
+- NE PAS mettre de texte en bas à droite de l'image (zone timestamp)
+- NE PAS dépasser la structure 3 niveaux de texte (action/sujet/complément)
+- NE PAS générer sans validation du concept par l'utilisateur
+- LIMITER à 3 couleurs max par miniature
+- Si l'utilisateur fournit une photo, utiliser mcp__claude_ai_Canva__upload-asset-from-url pour l'intégrer

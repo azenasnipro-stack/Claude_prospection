@@ -1,14 +1,14 @@
 ---
-description: A/B test de créatives Meta Ads. Générer visuels, deployer les variantes, mesurer les performances, identifier le gagnant.
+description: A/B test de créatives Meta Ads. Générer visuels, déployer les variantes, mesurer les performances, identifier le gagnant.
 ---
-# Meta Creative Test - A/B Test de Creatives
+# Meta Creative Test - A/B Test de Créatives
 
-Tester systematiquement différentes créatives pour trouver les gagnantes.
+Tester systématiquement différentes créatives pour trouver les gagnantes.
 
 ## Quand activer
 
 - L'utilisateur tape `/meta-creative-test`
-- L'utilisateur veut tester différentes publicites Meta
+- L'utilisateur veut tester différentes publicités Meta
 
 ## Prérequis
 
@@ -31,7 +31,7 @@ Tester systematiquement différentes créatives pour trouver les gagnantes.
 Qu'est-ce que tu veux tester ?
 a) VISUELS : même texte, différentes images
 b) TEXTES : même image, différents textes
-c) FORMATS : image vs carousel vs video
+c) FORMATS : image vs carousel
 d) ANGLES : différents messages (bénéfice vs problème vs social proof)
 e) TOUT : test complet (je généré les variantes)"
 ```
@@ -42,9 +42,9 @@ e) TOUT : test complet (je généré les variantes)"
 ```
 "Je vais générer 3-5 variantes visuelles. Même texte, images différentes.
 
-VARIANTE A : [Style photorealiste - situation professionnelle]
+VARIANTE A : [Style photoréaliste - situation professionnelle]
 VARIANTE B : [Style graphique - couleurs vives + texte overlay]
-VARIANTE C : [Style minimaliste - fond uni + element central]
+VARIANTE C : [Style minimaliste - fond uni + élément central]
 VARIANTE D : [Style lifestyle - utilisation du produit/service]
 VARIANTE E : [Style social proof - avec témoignage/chiffre]
 
@@ -63,18 +63,18 @@ Headline: "[Résultat concret]"
 
 VARIANTE B (Problème-solution) :
 Primary: "[Question sur la douleur + solution]"
-Headline: "[Comment resoudre]"
+Headline: "[Comment résoudre]"
 
 VARIANTE C (Social proof) :
 Primary: "[Chiffre ou témoignage + résultat]"
-Headline: "[Credibilite]"
+Headline: "[Crédibilité]"
 
 VARIANTE D (Urgence/FOMO) :
-Primary: "[Offre limitée ou rarete]"
+Primary: "[Offre limitée ou rareté]"
 Headline: "[CTA avec deadline]"
 
 VARIANTE E (Story) :
-Primary: "[Mini histoire : avant/apres]"
+Primary: "[Mini histoire : avant/après]"
 Headline: "[Transformation]"
 "
 ```
@@ -85,7 +85,6 @@ Headline: "[Transformation]"
 
 VARIANTE A : Image statique (1080x1080)
 VARIANTE B : Carousel (3-5 slides)
-VARIANTE C : Video courte (si disponible)
 
 Chaque format avec le même texte publicitaire."
 ```
@@ -102,16 +101,16 @@ Pour chaque variante visuelle :
 4. Logger dans Airtable table Visuels
 
 "Visuels générés :
-- Variante A : [apercu] -> generated/[campagne]/test-A.png
-- Variante B : [apercu] -> generated/[campagne]/test-B.png
-- Variante C : [apercu] -> generated/[campagne]/test-C.png
+- Variante A : [aperçu] -> generated/[campagne]/test-A.png
+- Variante B : [aperçu] -> generated/[campagne]/test-B.png
+- Variante C : [aperçu] -> generated/[campagne]/test-C.png
 
 Coût : Gratuit (Gemini Flash)
 
 Tu valides ces visuels pour le test ?"
 ```
 
-### Étape 4 : Deployer le test
+### Étape 4 : Déployer le test
 
 ```
 Structure du test :
@@ -126,25 +125,25 @@ ANNONCES :
 - Creative Test C : [description] -> ACTIVE
 
 IMPORTANT :
-- Même audience pour toutes les variantes (sinon le test est biaise)
-- Budget egal pour chaque variante
+- Même audience pour toutes les variantes (sinon le test est biaisé)
+- Budget égal pour chaque variante
 - Minimum 3-5 jours de test
 - Minimum 1000 impressions par variante pour des résultats significatifs
 
-Deploiement :
+Déploiement :
 1. Créer les ad créatives via mcp__meta-ads__create_ad_creative()
 2. Créer les ads via mcp__meta-ads__create_ad()
 3. Toutes dans le même ad set
 
-"Test deploye ! Ne touche a rien pendant 5 jours minimum."
+"Test déployé ! Ne touche a rien pendant 5 jours minimum."
 ```
 
-### Étape 5 : Analyser les résultats (apres 5+ jours)
+### Étape 5 : Analyser les résultats (après 5+ jours)
 
 ```
 mcp__meta-ads__get_ad_insights() pour chaque variante
 
-"=== RESULTATS DU TEST CREATIVE ===
+"=== RÉSULTATS DU TEST CREATIVE ===
 
 Période : [dates] | Durée : [X] jours
 
@@ -189,8 +188,8 @@ Tu veux lancer un nouveau cycle de test ?"
 
 ```
 1. Mettre a jour Airtable (table Visuels) :
-   - Variante gagnante : Statut = "Valide"
-   - Variantes perdantes : Statut = "Rejete"
+   - Variante gagnante : Statut = "Validé"
+   - Variantes perdantes : Statut = "Rejeté"
 
 2. Sauvegarder l'apprentissage dans memory/knowledge/lessons.md :
    "## Test Creative [date]
@@ -222,4 +221,4 @@ Prochaines étapes :
 - NE PAS tirer de conclusions avec moins de 500 impressions/variante
 - TOUJOURS confirmer la génération des visuels avant de générer
 - TOUJOURS demander validation des visuels avant déploiement
-- Maximum 5 variantes par test (au-dela, le budget est trop dilue)
+- Maximum 5 variantes par test (au-dela, le budget est trop dilué)

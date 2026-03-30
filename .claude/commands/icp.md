@@ -1,9 +1,9 @@
 ---
-description: Définir ou affiner le profil client ideal (ICP) avec des donnees LinkedIn. Généré les mots-clés de recherche et les critères de scoring.
+description: Définir ou affiner le profil client idéal (ICP) avec des données LinkedIn. Génère les mots-clés de recherche et les critères de scoring.
 ---
-# ICP - Profil Client Ideal
+# ICP - Profil Client Idéal
 
-Définir ou affiner le profil client ideal avec des donnees concretes.
+Définir ou affiner le profil client idéal avec des données concrètes.
 
 ## Quand activer
 
@@ -13,7 +13,7 @@ Définir ou affiner le profil client ideal avec des donnees concretes.
 ## Prérequis
 
 ```
-1. Lire memory/identity/persona.md (section Client Ideal) -> ICP existant ou [A CONFIGURER]
+1. Lire memory/identity/persona.md (section Client Idéal) -> ICP existant ou [À CONFIGURER]
 2. Lire memory/identity/persona.md -> offre de l'utilisateur
 3. Lire memory/identity/offer.md -> proposition de valeur
 ```
@@ -30,10 +30,10 @@ Définir ou affiner le profil client ideal avec des donnees concretes.
 - Taille : [taille]
 
 Tu veux :
-a) Affiner avec les donnees de prospection (quels leads ont le mieux repondu ?)
+a) Affiner avec les données de prospection (quels leads ont le mieux répondu ?)
 b) Ajouter un nouveau segment
 c) Modifier les critères existants
-d) Repartir de zero"
+d) Repartir de zéro"
 ```
 
 **Si a)** : Analyser les leads du CRM par statut et score pour identifier les patterns gagnants.
@@ -43,34 +43,34 @@ d) Repartir de zero"
 Poser les questions UNE PAR UNE :
 
 ```
-Question 1 : "Qui est ton client ideal ? Donne-moi le titre de poste.
+Question 1 : "Qui est ton client idéal ? Donne-moi le titre de poste.
              Tu peux en donner plusieurs.
              Exemples : CEO, Founder, Directeur Commercial, Coach, Consultant..."
 ```
 
 ```
-Question 2 : "Dans quel(s) secteur(s) travaillent tes clients ideaux ?
+Question 2 : "Dans quel(s) secteur(s) travaillent tes clients idéaux ?
              - Tech / SaaS
              - Conseil
              - Marketing / Communication
              - Finance / Assurance
              - Immobilier
-             - Sante
+             - Santé
              - E-commerce
              - Formation / Coaching
              - Industrie
              - RH / Recrutement
-             - Autre (preciser)"
+             - Autre (préciser)"
 ```
 
 ```
-Question 3 : "Ou se trouvent tes clients ideaux ?
+Question 3 : "Où se trouvent tes clients idéaux ?
              Exemples : France, Belgique, Paris, Europe francophone..."
 ```
 
 ```
 Question 4 : "Quelle taille d'entreprise tu cibles ?
-             a) Solopreneurs / independants (1-10)
+             a) Solopreneurs / indépendants (1-10)
              b) Petites entreprises (11-50)
              c) Moyennes entreprises (51-200)
              d) Grandes entreprises (201+)
@@ -78,12 +78,12 @@ Question 4 : "Quelle taille d'entreprise tu cibles ?
 ```
 
 ```
-Question 5 : "Décris ton client ideal en 2-3 phrases.
+Question 5 : "Décris ton client idéal en 2-3 phrases.
              Qu'est-ce qui fait que quelqu'un est un BON lead pour toi ?"
 ```
 
 ```
-Question 6 : "Y a-t-il des types de personnes a NE PAS contacter ?
+Question 6 : "Y a-t-il des types de personnes à NE PAS contacter ?
              (concurrents, certains secteurs, profils inactifs...)"
 ```
 
@@ -92,13 +92,13 @@ Question 6 : "Y a-t-il des types de personnes a NE PAS contacter ?
 AUTOMATIQUEMENT générer 8-10 variantes de mots-clés LinkedIn :
 
 ```
-Basees sur les titres de poste :
-- Titre exact en francais
+Basées sur les titres de poste :
+- Titre exact en français
 - Titre exact en anglais
 - Titre + qualificatif (founder, managing, senior...)
 - Titre + secteur
 - Titre alternatif/synonyme
-- Titre abrege
+- Titre abrégé
 
 Exemples pour "CEO" :
 1. "CEO"
@@ -123,18 +123,18 @@ SECTEURS :
 [liste des secteurs]
 
 LOCALISATION :
-[zones geographiques]
+[zones géographiques]
 
 TAILLE D'ENTREPRISE :
 [tranches]
 
 DESCRIPTION :
-[description du client ideal]
+[description du client idéal]
 
 EXCLUSIONS :
 [critères d'exclusion]
 
-MOTS-CLES DE RECHERCHE LINKEDIN :
+MOTS-CLÉS DE RECHERCHE LINKEDIN :
 1. [mot-clé 1]
 2. [mot-clé 2]
 ...
@@ -142,7 +142,7 @@ MOTS-CLES DE RECHERCHE LINKEDIN :
 Tu valides ?"
 ```
 
-Écrire dans `memory/identity/persona.md (section Client Ideal)`.
+Écrire dans `memory/identity/persona.md (section Client Idéal)`.
 
 ### Proposer la suite
 
@@ -158,5 +158,5 @@ Tu valides ?"
 - TOUJOURS poser les questions UNE PAR UNE
 - TOUJOURS générer les variantes de mots-clés automatiquement
 - TOUJOURS inclure des critères d'exclusion
-- Si l'utilisateur n'est pas sur de son ICP, proposer de commencer large et affiner apres une première session de prospection
-- Mettre a jour persona.md (section Client Ideal) a chaque modification
+- Si l'utilisateur n'est pas sûr de son ICP, proposer de commencer large et affiner après une première session de prospection
+- Mettre à jour persona.md (section Client Idéal) à chaque modification

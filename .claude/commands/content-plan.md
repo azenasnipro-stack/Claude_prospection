@@ -1,9 +1,9 @@
 ---
-description: Planifier un calendrier editorial sur 1 a 4 semaines. Mix de formats, themes basés sur les piliers de valeur, cadence adaptee au temps disponible.
+description: Planifier un calendrier éditorial sur 1 a 4 semaines. Mix de formats, thèmes basés sur les piliers de valeur, cadence adaptée au temps disponible.
 ---
 # Content Plan - Calendrier Editorial
 
-Planifier un calendrier editorial structure.
+Planifier un calendrier éditorial structure.
 
 ## Quand activer
 
@@ -15,7 +15,7 @@ Planifier un calendrier editorial structure.
 ```
 1. Lire memory/identity/persona.md -> ton, expertise
 2. Lire memory/identity/offer.md -> piliers de valeur, positionnement
-3. Lire memory/identity/persona.md (section Client Ideal) -> audience cible, problèmes
+3. Lire memory/identity/persona.md (section Client Idéal) -> audience cible, problèmes
 ```
 
 ## Workflow
@@ -39,7 +39,7 @@ Question 3 : Quels formats tu veux utiliser ?
 a) Posts texte uniquement
 b) Posts + carrousels
 c) Posts + carrousels + articles
-d) Tout (posts, carrousels, videos scripts, articles)"
+d) Tout (posts, carrousels, articles)"
 ```
 
 ### Étape 2 : Définir les piliers de contenu
@@ -50,16 +50,16 @@ Si offer.md a des piliers de valeur, les utiliser. Sinon :
 "Tout bon contenu tourne autour de 3-4 piliers. Voici ce que je te propose :
 
 Pilier 1 : [Expertise principale] (40% du contenu)
-   -> Eduquer sur ton domaine, montrer ta compétence
+   -> Éduquer sur ton domaine, montrer ta compétence
 
-Pilier 2 : [Coulisses / Authenticite] (25% du contenu)
+Pilier 2 : [Coulisses / Authenticité] (25% du contenu)
    -> Partager ton parcours, tes leçons, tes échecs
 
 Pilier 3 : [Social proof / Résultats] (20% du contenu)
-   -> Etudes de cas, témoignages, avant/apres
+   -> Études de cas, témoignages, avant/après
 
 Pilier 4 : [Engagement / Interaction] (15% du contenu)
-   -> Questions, sondages, debats, tendances
+   -> Questions, sondages, débats, tendances
 
 Ça te convient ? Tu veux ajuster ?"
 ```

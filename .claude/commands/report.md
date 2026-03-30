@@ -15,7 +15,7 @@ Rapport détaillé combinant toutes les sources : LinkedIn, Google Ads, Meta Ads
 ```
 1. Lire memory/operational/config.md -> Base ID Airtable, Table IDs
 2. Lire memory/operational/ads-config.md -> Config ads
-3. Au moins 2 semaines de donnees pour un rapport significatif
+3. Au moins 2 semaines de données pour un rapport significatif
 ```
 
 ## Workflow
@@ -36,7 +36,7 @@ f) Personnalise (donne-moi les dates)"
 
 ### Étape 2 : Collecte exhaustive
 
-Récupérer en parallele toutes les donnees :
+Récupérer en parallèle toutes les données :
 
 ```
 1. CRM / CONTACTS :
@@ -65,7 +65,7 @@ Récupérer en parallele toutes les donnees :
 
 6. CONTENU :
    mcp__airtable__list_records(baseId, tableContenuId)
-   - Contenus publies sur la période
+   - Contenus publiés sur la période
 ```
 
 ### Étape 3 : Rapport
@@ -76,12 +76,12 @@ Récupérer en parallele toutes les donnees :
    Période : [dates]
 ====================================
 
---- 1. RESUME EXECUTIF ---
+--- 1. RÉSUMÉ EXÉCUTIF ---
 
 Dépense totale : [X] EUR
 Leads générés : [X]
 Coût par lead moyen : [X] EUR
-Clients gagnes : [X]
+Clients gagnés : [X]
 ROAS global : [X]x
 
 TENDANCE : [En hausse / Stable / En baisse] vs période précédente
@@ -98,7 +98,7 @@ TENDANCE : [En hausse / Stable / En baisse] vs période précédente
 | TOTAL | [X] EUR | [X] | [X] EUR | [X] | [X]x |
 
 MEILLEUR CANAL : [canal] (meilleur ROAS ou coût/lead)
-A AMELIORER : [canal] (pire performance)
+À AMÉLIORER : [canal] (pire performance)
 
 --- 3. GOOGLE ADS DETAIL ---
 
@@ -123,7 +123,7 @@ Benchmarks : CTR > 1% | CPC < 2 EUR | CPM < 15 EUR
 |-------|--------|-------------|
 | Nouveau | [X] | - |
 | Contacté | [X] | [X]% |
-| Repondu | [X] | [X]% |
+| Répondu | [X] | [X]% |
 | RDV | [X] | [X]% |
 | Client | [X] | [X]% |
 | Perdu | [X] | [X]% |
@@ -134,9 +134,9 @@ Taux de conversion global : [X]%
 --- 6. PRODUCTION CREATIVE ---
 
 Visuels générés : [X]
-Visuels valides : [X] ([X]%)
+Visuels validés : [X] ([X]%)
 Coût génération : $[X]
-Contenus publies : [X]
+Contenus publiés : [X]
 
 --- 7. EMAIL ---
 
@@ -147,15 +147,15 @@ Réponses : [X]
 
 --- 8. RECOMMANDATIONS ---
 
-PRIORITE HAUTE :
-1. [Action prioritaire basée sur les donnees]
+PRIORITÉ HAUTE :
+1. [Action prioritaire basée sur les données]
 
-PRIORITE MOYENNE :
+PRIORITÉ MOYENNE :
 2. [Action secondaire]
 3. [Action tertiaire]
 
-PRIORITE BASSE :
-4. [Optimisation a faire quand le temps le permet]
+PRIORITÉ BASSE :
+4. [Optimisation à faire quand le temps le permet]
 
 --- 9. OBJECTIFS PROCHAINE PERIODE ---
 
@@ -172,7 +172,7 @@ PRIORITE BASSE :
 ### Étape 4 : Sauvegarder
 
 ```
-1. Logger dans Airtable (table Campagnes Ads) : mettre a jour les métriques
+1. Logger dans Airtable (table Campagnes Ads) : mettre à jour les métriques
 
 2. Sauvegarder les apprentissages clés dans memory/knowledge/lessons.md :
    "## Rapport [date]
@@ -185,7 +185,7 @@ PRIORITE BASSE :
    Tu veux :
    a) Optimiser Google Ads -> /google-optimize
    b) Tester de nouvelles créatives Meta -> /meta-creative-test
-   c) Contacter les leads non traites -> /icebreaker
+   c) Contacter les leads non traités -> /icebreaker
    d) Planifier du contenu -> /content-plan
    e) Sauvegarder les apprentissages -> /memory-save"
 ```
@@ -196,8 +196,8 @@ PRIORITE BASSE :
 - TOUJOURS comparer aux benchmarks pour contextualiser
 - TOUJOURS proposer des recommandations actionnables
 - TOUJOURS identifier le meilleur ET le pire canal
-- Si un canal n'est pas configure, l'indiquer clairement
+- Si un canal n'est pas configuré, l'indiquer clairement
 - Les coûts Google Ads en micros (diviser par 1 000 000)
 - Les montants Meta en centimes (diviser par 100)
-- NE PAS générer un rapport sans au moins 7 jours de donnees
+- NE PAS générer un rapport sans au moins 7 jours de données
 - TOUJOURS sauvegarder les insights clés dans lessons.md

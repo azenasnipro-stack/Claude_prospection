@@ -1,29 +1,29 @@
-# Mon Profil & Client Ideal
+# Mon Profil & Client Idéal
 
-> Généré par `/onboarding` - [A CONFIGURER]
+> Généré par `/onboarding` - À configurer
 
 ## Identité
 
-- **Nom** : [A CONFIGURER]
-- **Entreprise** : [A CONFIGURER]
-- **Offre** : [A CONFIGURER]
-- **Lien** : [A CONFIGURER]
-- **Style de communication** : [A CONFIGURER]
+- **Nom** : [À CONFIGURER]
+- **Entreprise** : [À CONFIGURER]
+- **Offre** : [À CONFIGURER]
+- **Lien** : [À CONFIGURER]
+- **Style de communication** : Tutoiement professionnel, ton amical et pédagogique
 
-## Client Ideal (ICP)
+## Client Idéal (ICP)
 
 ### Cible
 
-- **Titres de poste** : [A CONFIGURER]
-- **Secteurs** : [A CONFIGURER]
-- **Localisation** : [A CONFIGURER]
-- **Taille entreprise** : [A CONFIGURER]
+- **Titres de poste** : [À CONFIGURER via /onboarding ou /icp]
+- **Secteurs** : [À CONFIGURER]
+- **Localisation** : [À CONFIGURER]
+- **Taille entreprise** : [À CONFIGURER]
 
 ### Critères de qualification
 
-- **Bon lead** : [A CONFIGURER]
-- **À éviter** : [A CONFIGURER]
+- **Bon lead** : [À CONFIGURER - décrire ton client idéal]
+- **À éviter** : [À CONFIGURER - profils non pertinents]
 
 ### Mots-clés de recherche LinkedIn
 
-[A CONFIGURER - généré automatiquement par /onboarding]
+1. [À CONFIGURER via /icp]

@@ -1,7 +1,7 @@
-# Frameworks et Methodologies
+# Frameworks et Méthodologies
 
 > Frameworks marketing et growth utilisés
 
 ## Frameworks actifs
 
-Aucun framework enregistre. Le brain les accumulera au fil des sessions.
+Aucun framework enregistré. Le brain les accumulera au fil des sessions.

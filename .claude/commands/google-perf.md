@@ -33,7 +33,7 @@ b) 14 derniers jours
 c) 30 derniers jours (recommandé)
 d) Ce mois-ci
 e) Mois dernier
-f) Personnalise (donne-moi les dates)"
+f) Personnalisé (donne-moi les dates)"
 ```
 
 Mapper vers les segments GAQL :
@@ -47,7 +47,7 @@ Mapper vers les segments GAQL :
 ### Étape 2 : Vue d'ensemble du compte
 
 ```
-Requete GAQL :
+Requête GAQL :
 
 SELECT
   metrics.impressions,
@@ -79,7 +79,7 @@ Période : [dates]
 | Coût/conversion | [X] EUR |
 | ROAS | [X]x |
 
-Budget dépense : [X] EUR sur [X] EUR prévu ([X]%)"
+Budget dépensé : [X] EUR sur [X] EUR prévu ([X]%)"
 ```
 
 **Rappel** : diviser `cost_micros` par 1 000 000 pour obtenir le montant en EUR.
@@ -87,7 +87,7 @@ Budget dépense : [X] EUR sur [X] EUR prévu ([X]%)"
 ### Étape 3 : Performance par campagne
 
 ```
-Requete GAQL :
+Requête GAQL :
 
 SELECT
   campaign.name,
@@ -117,13 +117,13 @@ Afficher :
 | [camp 2] | [X] | [X] | [X]% | [X] EUR | [X] EUR | [X] | [X] EUR |
 
 MEILLEURE CAMPAGNE : [nom] (meilleur CTR ou meilleur coût/conversion)
-A SURVEILLER : [nom] (CTR < 2% ou coût/conversion trop eleve)"
+À SURVEILLER : [nom] (CTR < 2% ou coût/conversion trop élevé)"
 ```
 
 ### Étape 4 : Performance par groupe d'annonces
 
 ```
-Requete GAQL :
+Requête GAQL :
 
 SELECT
   ad_group.name,
@@ -144,7 +144,7 @@ ORDER BY metrics.cost_micros DESC
 ### Étape 5 : Performance par mot-clé (top 20)
 
 ```
-Requete GAQL :
+Requête GAQL :
 
 SELECT
   keyword_view.resource_name,
@@ -166,21 +166,21 @@ LIMIT 20
 Afficher :
 
 ```
-"=== TOP MOTS-CLES ===
+"=== TOP MOTS-CLÉS ===
 
 TOP PERFORMERS (meilleur CTR + conversions) :
 1. "[mot-clé]" - CTR [X]%, [X] conversions, CPC [X] EUR
 2. "[mot-clé]" - CTR [X]%, [X] conversions, CPC [X] EUR
 
-GASPILLEURS (coût eleve, pas de conversion) :
-1. "[mot-clé]" - [X] EUR dépenses, 0 conversion -> A PAUSER ou ajouter en negatif
-2. "[mot-clé]" - [X] EUR dépenses, 0 conversion -> A PAUSER ou ajouter en negatif"
+GASPILLEURS (coût élevé, pas de conversion) :
+1. "[mot-clé]" - [X] EUR dépenses, 0 conversion -> À PAUSER ou ajouter en négatif
+2. "[mot-clé]" - [X] EUR dépenses, 0 conversion -> À PAUSER ou ajouter en négatif"
 ```
 
 ### Étape 6 : Performance par annonce
 
 ```
-Requete GAQL :
+Requête GAQL :
 
 SELECT
   ad_group_ad.ad.responsive_search_ad.headlines,
@@ -202,33 +202,33 @@ LIMIT 10
 ```
 "=== DIAGNOSTIC ===
 
-SANTE GLOBALE : [Bonne / Moyenne / A améliorer]
+SANTÉ GLOBALE : [Bonne / Moyenne / À améliorer]
 
 POINTS FORTS :
 - [Ce qui marche bien]
 
-POINTS A AMELIORER :
+POINTS À AMÉLIORER :
 - [Ce qui ne marche pas]
 
-ACTIONS RECOMMANDEES :
+ACTIONS RECOMMANDÉES :
 1. [Action prioritaire 1]
 2. [Action prioritaire 2]
 3. [Action prioritaire 3]
 
-BENCHMARKS DE REFERENCE :
+BENCHMARKS DE RÉFÉRENCE :
 | Métrique | Ton résultat | Benchmark moyen |
 |----------|-------------|-----------------|
 | CTR Search | [X]% | 3-5% |
-| CPC | [X] EUR | Depends du secteur |
+| CPC | [X] EUR | Dépend du secteur |
 | Taux conversion | [X]% | 2-5% |
-| Coût/conversion | [X] EUR | Depends de l'offre |
+| Coût/conversion | [X] EUR | Dépend de l'offre |
 
 Tu veux optimiser tes campagnes ? Lance /google-optimize"
 ```
 
 ### Étape 8 : Logger dans Airtable
 
-Si une table Campagnes Ads existe, mettre a jour les métriques :
+Si une table Campagnes Ads existe, mettre à jour les métriques :
 
 ```
 mcp__airtable__update_records(
@@ -254,8 +254,8 @@ mcp__airtable__update_records(
 Prochaines étapes :
 - /google-optimize : obtenir des recommandations détaillées
 - /report : rapport complet cross-canal (Google + Meta + LinkedIn)
-- /dashboard : vue unifiee de toutes tes métriques
-- /weekly : revue hebdomadaire complete"
+- /dashboard : vue unifiée de toutes tes métriques
+- /weekly : revue hebdomadaire complète"
 ```
 
 ## Règles
@@ -264,7 +264,7 @@ Prochaines étapes :
 - TOUJOURS afficher les benchmarks pour contextualiser
 - TOUJOURS identifier les mots-clés gaspilleurs (coût > 0, conversions = 0)
 - TOUJOURS identifier la meilleure et la pire campagne
-- NE PAS analyser une campagne lancee depuis moins de 48h (période d'apprentissage)
-- TOUJOURS proposer des actions concretes (pas juste des constats)
+- NE PAS analyser une campagne lancée depuis moins de 48h (période d'apprentissage)
+- TOUJOURS proposer des actions concrètes (pas juste des constats)
 - Si aucune campagne active, proposer /google-campaign
-- Mettre a jour Airtable apres chaque analyse
+- Mettre à jour Airtable après chaque analyse

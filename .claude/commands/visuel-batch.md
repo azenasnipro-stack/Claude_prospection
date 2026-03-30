@@ -3,7 +3,7 @@ description: Générer des visuels publicitaires en lot via OpenRouter. Combinai
 ---
 # Visuel Batch - Génération de visuels en lot
 
-Généré plusieurs visuels publicitaires en une seule commande via OpenRouter.
+Génère plusieurs visuels publicitaires en une seule commande via OpenRouter.
 
 ## Quand activer
 
@@ -13,8 +13,8 @@ Généré plusieurs visuels publicitaires en une seule commande via OpenRouter.
 ## Prérequis
 
 ```
-1. Lire memory/identity/brand.md -> couleurs, style, ton, elements visuels
-   Si vide ou "[A CONFIGURER]" -> "Lance /brief d'abord pour définir ton identité visuelle."
+1. Lire memory/identity/brand.md -> couleurs, style, ton, éléments visuels
+   Si vide ou "[À CONFIGURER]" -> "Lance /brief d'abord pour définir ton identité visuelle."
 
 2. Lire memory/operational/config.md -> Base ID Airtable, Table Visuels ID
 
@@ -32,7 +32,7 @@ Généré plusieurs visuels publicitaires en une seule commande via OpenRouter.
 D'abord, donne-moi le prompt de base :
 
 Option A : Décris ce que tu veux en quelques mots
-           Exemple : 'une personne travaillant sur son laptop dans un cafe lumineux'
+           Exemple : 'une personne travaillant sur son laptop dans un café lumineux'
 
 Option B : Laisse-moi te proposer des idées basées sur ton brief créatif
 
@@ -48,7 +48,7 @@ Si Option B, générer 3-4 suggestions basées sur `brand.md` + `offer.md` + `ic
 
 MODELES (choisis 1 ou plusieurs) :
 a) Gemini Flash (gratuit) - Rapide, polyvalent (recommandé)
-b) Gemini Pro - Qualite max, compositions complexes
+b) Gemini Pro - Qualité max, compositions complexes
 
 FORMATS (choisis 1 ou plusieurs) :
 a) Carre 1080x1080 - Feed Facebook/Instagram
@@ -56,12 +56,12 @@ b) Paysage 1200x628 - Facebook link ads / Google Display
 c) Story 1080x1920 - Stories/Reels Instagram
 
 VARIATIONS :
-Combien de variations par combinaison ? (1 a 5, defaut : 3)
+Combien de variations par combinaison ? (1 à 5, défaut : 3)
 
 Exemple : 1 modèle x 2 formats x 3 variations = 6 visuels"
 ```
 
-Par defaut : Gemini Flash + square + 3 variations.
+Par défaut : Gemini Flash + square + 3 variations.
 
 ### Étape 3 : Enrichissement du prompt
 
@@ -70,14 +70,14 @@ TOUJOURS enrichir le prompt utilisateur avec le brief créatif (brand.md).
 ```
 Prompt enrichi = prompt utilisateur + enrichissement automatique
 
-Enrichissement a ajouter :
+Enrichissement à ajouter :
 - Style : "{style} photography/illustration"
 - Ton : "{ton} aesthetic"
 - Couleurs : "featuring {couleurs} color palette"
-- Qualite : "professional commercial quality, suitable for social media advertising"
+- Qualité : "professional commercial quality, suitable for social media advertising"
 - Format : "aspect ratio [format] at [dimensions]"
-- Elements obligatoires depuis brand.md
-- Negative prompt implicite : exclure les elements "à éviter" du brief
+- Éléments obligatoires depuis brand.md
+- Negative prompt implicite : exclure les éléments "à éviter" du brief
 ```
 
 Pour les variations, ajouter des modificateurs :
@@ -90,22 +90,22 @@ Variation 3 : prompt enrichi + "soft ambient lighting, wide shot"
 ### Étape 4 : Confirmation
 
 ```
-"=== MATRICE DE GENERATION ===
+"=== MATRICE DE GÉNÉRATION ===
 
 [X] modèle(s) x [X] format(s) x [X] variation(s) = [TOTAL] visuels
 
 Modèle : Gemini Flash (gratuit) / Gemini Pro
 
-On généré ? (oui / modifier la matrice)"
+On génère ? (oui / modifier la matrice)"
 ```
 
-REGLE : Si plus de 10 visuels, TOUJOURS demander confirmation explicite.
+RÈGLE : Si plus de 10 visuels, TOUJOURS demander confirmation explicite.
 
 ### Étape 5 : Génération
 
 ```
-1. Determiner la campagne :
-   - Si specifiee par l'utilisateur : utiliser celle-la
+1. Déterminer la campagne :
+   - Si spécifiée par l'utilisateur : utiliser celle-là
    - Sinon : "Sans campagne" ou demander
 
 2. Pour chaque combinaison (modèle x format x variation) :
@@ -115,16 +115,22 @@ REGLE : Si plus de 10 visuels, TOUJOURS demander confirmation explicite.
         -H "Authorization: Bearer $OPENROUTER_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "google/gemini-2.0-flash-exp:free",
-          "messages": [{"rôle": "user", "content": "[prompt enrichi + variation + format]"}],
-          "modalities": ["image", "text"],
-          "response_format": {"type": "image"}
+          "model": "google/gemini-3.1-flash-image-preview",
+          "messages": [{"role": "user", "content": "[prompt enrichi + variation + format]"}],
+          "modalities": ["text", "image"]
         }'
-   c. Extraire l'image base64 de la réponse
-   d. Decoder et sauvegarder localement dans generated/{campagne}/{format}/
+
+      IMPORTANT :
+      - Modèle : "google/gemini-3.1-flash-image-preview" (les anciens modèles ne fonctionnent plus)
+      - Modalities : ["text", "image"] (cet ordre exact)
+      - PAS de "response_format"
+
+   c. Extraire l'image de `message.images[0]["image_url"]["url"]` (data URI base64)
+      Extraire la partie base64 après la virgule, decoder avec base64 -d
+   d. Sauvegarder localement dans generated/{campagne}/{format}/
    e. Nommer : {modèle}_{format}_{variation}_{timestamp}.png
 
-3. Paralleliser : max 4 appels simultanes
+3. Paralléliser : max 4 appels simultanés
 
 4. Afficher la progression :
    "Génération en cours... [X]/[TOTAL]
@@ -132,7 +138,7 @@ REGLE : Si plus de 10 visuels, TOUJOURS demander confirmation explicite.
    - [modèle] [format] var[N] : En cours..."
 ```
 
-### Étape 6 : Sauvegardé Airtable
+### Étape 6 : Sauvegarde Airtable
 
 ```
 Pour chaque visuel généré :
@@ -148,14 +154,28 @@ mcp__airtable__create_record(
   }
 )
 
-Puis uploader le fichier :
-mcp__airtable__upload_attachment(baseId, tableId, recordId, fieldName="Fichier", filePath="chemin/fichier.png")
+Puis attacher le fichier en 2 sous-étapes :
+
+a) Uploader l'image sur un hébergeur public :
+curl -X POST "https://freeimage.host/api/1/upload" \
+  -F "key=6d207e02198a847aa98d0a2a901485a5" \
+  -F "source=@chemin/fichier.png" \
+  -F "format=json"
+-> Récupérer l'URL publique (champ image.url)
+
+b) Attacher au record Airtable via l'URL :
+mcp__airtable__update_records(baseId, tableId, [
+  {"id": recordId, "fields": {"Fichier": [{"url": "URL_PUBLIQUE", "filename": "nom.png"}]}}
+])
+
+NOTE: mcp__airtable__upload_attachment ne fonctionne PAS pour les images > 1Mo.
+Toujours utiliser la méthode URL publique.
 ```
 
-### Étape 7 : Résumé et apercu
+### Étape 7 : Résumé et aperçu
 
 ```
-"=== GENERATION TERMINEE ===
+"=== GÉNÉRATION TERMINÉE ===
 
 [TOTAL] visuels générés
 
@@ -177,18 +197,17 @@ e) Lancer une campagne avec ces visuels (/meta-campaign)"
 
 | Modèle | Model ID | Usage |
 |--------|----------|-------|
-| Gemini Flash | `google/gemini-2.0-flash-exp:free` | Rapide, gratuit, polyvalent |
-| Gemini Pro | `google/gemini-2.5-pro-preview-03-25` | Qualite max, compositions complexes |
+| Gemini Flash | `google/gemini-3.1-flash-image-preview` | Rapide, polyvalent (par défaut) |
 
 ## Règles
 
 - TOUJOURS enrichir CHAQUE prompt avec le brief créatif (brand.md)
-- TOUJOURS inclure le format/dimensions dans le prompt (pas de parametre image_size avec OpenRouter)
+- TOUJOURS inclure le format/dimensions dans le prompt (pas de paramètre image_size avec OpenRouter)
 - TOUJOURS demander confirmation si plus de 10 visuels
 - TOUJOURS sauvegarder localement dans generated/ ET dans Airtable
-- Maximum 4 appels OpenRouter simultanes
-- Maximum 20 visuels par batch (au-dela, découper en plusieurs batches)
+- Maximum 4 appels OpenRouter simultanés
+- Maximum 20 visuels par batch (au-delà, découper en plusieurs batches)
 - Nommer les fichiers : `{modèle}_{format}_{variation}_{timestamp}.png`
 - Utiliser les valeurs EXACTES des singleSelect d'Airtable
 - NE PAS générer sans confirmation de l'utilisateur
-- Varier les modificateurs de prompt entre les variations (eclairage, angle, ambiance)
+- Varier les modificateurs de prompt entre les variations (éclairage, angle, ambiance)

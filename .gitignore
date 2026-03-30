@@ -10,6 +10,8 @@ generated/
 *.json.key
 credentials.json
 service-account.json
+.claude/settings.local.json
+.claude/plans/
 
 # OS
 .DS_Store

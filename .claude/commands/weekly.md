@@ -1,5 +1,5 @@
 ---
-description: Revue hebdomadaire complete. Métriques de la semaine, apprentissages, ajustements, synthèse mémoire. Rituel du lundi.
+description: Revue hebdomadaire complète. Métriques de la semaine, apprentissages, ajustements, synthèse mémoire. Rituel du lundi.
 ---
 # Weekly Review - Revue hebdomadaire
 
@@ -24,14 +24,14 @@ Rituel hebdomadaire : métriques, apprentissages, ajustements, synthèse mémoir
 
 ### Étape 1 : Collecte rapide (7 derniers jours)
 
-Récupérer en parallele :
+Récupérer en parallèle :
 
 ```
-1. Leads : nouveaux, contactes, convertis cette semaine
+1. Leads : nouveaux, contactés, convertis cette semaine
 2. Google Ads : dépense, clics, conversions, ROAS (LAST_7_DAYS)
 3. Meta Ads : dépense, impressions, conversions, ROAS (last_7d)
-4. Visuels : générés, valides cette semaine
-5. Contenu : publies cette semaine
+4. Visuels : générés, validés cette semaine
+5. Contenu : publiés cette semaine
 ```
 
 ### Étape 2 : Rapport de la semaine
@@ -40,35 +40,35 @@ Récupérer en parallele :
 "=== REVUE HEBDOMADAIRE ===
 Semaine du [lundi] au [dimanche]
 
---- METRIQUES CLES ---
+--- MÉTRIQUES CLÉS ---
 
 | Métrique | Cette semaine | Semaine précédente | Tendance |
 |----------|--------------|-------------------|----------|
 | Nouveaux leads | [X] | [X] | [hausse/baisse] |
-| Leads contactes | [X] | [X] | |
+| Leads contactés | [X] | [X] | |
 | Conversions (clients) | [X] | [X] | |
 | Dépense Google Ads | [X] EUR | [X] EUR | |
 | Dépense Meta Ads | [X] EUR | [X] EUR | |
 | ROAS Google | [X]x | [X]x | |
 | ROAS Meta | [X]x | [X]x | |
 | Visuels générés | [X] | [X] | |
-| Contenus publies | [X] | [X] | |
+| Contenus publiés | [X] | [X] | |
 
 --- FAITS MARQUANTS ---
 
-Ce qui a bien marche :
+Ce qui a bien marché :
 - [Fait positif 1]
 - [Fait positif 2]
 
-Ce qui n'a pas marche :
+Ce qui n'a pas marché :
 - [Point d'attention 1]
 - [Point d'attention 2]
 
 --- ALERTES ---
-[Si fréquence Meta > 3] : Rafraichir les créatives
+[Si fréquence Meta > 3] : Rafraîchir les créatives
 [Si ROAS < 1] : Campagne non rentable, ajuster
-[Si leads non traites > 10] : Pipeline bloque, contacter
-[Si aucun contenu publie] : Pipeline contenu inactif"
+[Si leads non traités > 10] : Pipeline bloqué, contacter
+[Si aucun contenu publié] : Pipeline contenu inactif"
 ```
 
 ### Étape 3 : Apprentissages
@@ -99,12 +99,12 @@ Ajouter dans memory/knowledge/lessons.md :
 ### Étape 4 : Ajustements
 
 ```
-"--- AJUSTEMENTS RECOMMANDES ---
+"--- AJUSTEMENTS RECOMMANDÉS ---
 
-Cette semaine, je recommandé :
+Cette semaine, je recommande :
 
 1. [Action prioritaire basée sur les métriques]
-   Pourquoi : [raison basée sur les donnees]
+   Pourquoi : [raison basée sur les données]
    Commande : /[skill]
 
 2. [Action secondaire]
@@ -115,13 +115,13 @@ Cette semaine, je recommandé :
    Pourquoi : [raison]
    Commande : /[skill]
 
-Tu veux executer une de ces actions maintenant ?"
+Tu veux exécuter une de ces actions maintenant ?"
 ```
 
 ### Étape 5 : Synthèse mémoire
 
 ```
-Mettre a jour memory/synthesis/weekly-synthesis.md :
+Mettre à jour memory/synthesis/weekly-synthesis.md :
 
 # Synthèse hebdomadaire
 
@@ -140,10 +140,10 @@ Mettre a jour memory/synthesis/weekly-synthesis.md :
 ### Apprentissages récents
 - [Dernier apprentissage]
 
-### Priorites semaine prochaine
-1. [Priorite 1]
-2. [Priorite 2]
-3. [Priorite 3]
+### Priorités semaine prochaine
+1. [Priorité 1]
+2. [Priorité 2]
+3. [Priorité 3]
 ```
 
 ### Étape 6 : Plan de la semaine
@@ -167,8 +167,8 @@ Bonne semaine !"
 - TOUJOURS comparer avec la semaine précédente (tendances)
 - TOUJOURS demander les apprentissages de l'utilisateur
 - TOUJOURS sauvegarder la synthèse dans weekly-synthesis.md
-- TOUJOURS proposer 2-3 actions concretes pour la semaine suivante
-- NE PAS ecraser weekly-synthesis.md, mettre a jour les sections
+- TOUJOURS proposer 2-3 actions concrètes pour la semaine suivante
+- NE PAS écraser weekly-synthesis.md, mettre à jour les sections
 - Si c'est la première revue, pas de comparaison (indiquer "première revue")
 - Les coûts Google Ads en micros (diviser par 1 000 000)
 - Les montants Meta en centimes (diviser par 100)

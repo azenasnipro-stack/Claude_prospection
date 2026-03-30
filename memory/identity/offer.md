@@ -1,18 +1,18 @@
 # Offre et Proposition de Valeur
 
-> Généré par `/onboarding` ou `/positioning` - [A CONFIGURER]
+> Généré par `/onboarding` - À configurer
 
 ## Offre principale
 
-- **Nom** : [A CONFIGURER]
-- **Description** : [A CONFIGURER]
-- **Prix** : [A CONFIGURER]
-- **Bénéfice principal** : [A CONFIGURER]
+- **Nom** : [À CONFIGURER]
+- **Description** : [À CONFIGURER]
+- **Bénéfice principal** : [À CONFIGURER]
+- **Différenciateur** : [À CONFIGURER]
 
 ## Proposition de valeur
 
-[A CONFIGURER]
+[À CONFIGURER via /onboarding - ta proposition de valeur en 2-3 phrases]
 
-## Differenciateurs
+## Différenciateurs
 
-[A CONFIGURER]
+- [À CONFIGURER]

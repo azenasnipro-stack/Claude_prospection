@@ -1,5 +1,5 @@
 ---
-description: Écrire des textes publicitaires optimisés pour Google Ads et Meta Ads. Respecte les limites de caractères, teste les variantes, intégré le positionnement.
+description: Écrire des textes publicitaires optimisés pour Google Ads et Meta Ads. Respecte les limites de caractères, teste les variantes, intègre le positionnement.
 ---
 # Ad Copy - Textes Publicitaires
 
@@ -15,7 +15,7 @@ description: Écrire des textes publicitaires optimisés pour Google Ads et Meta
 ```
 1. Lire memory/identity/persona.md -> nom, entreprise
 2. Lire memory/identity/offer.md -> positionnement, proposition de valeur
-3. Lire memory/identity/persona.md (section Client Ideal) -> audience cible, douleurs
+3. Lire memory/identity/persona.md (section Client Idéal) -> audience cible, douleurs
 4. Lire memory/identity/brand.md -> ton de la marque
 ```
 
@@ -58,7 +58,7 @@ H1: [Bénéfice principal] (XX car.)
 H2: [Pour qui] (XX car.)
 H3: [Preuve sociale] (XX car.)
 D1: [Développement bénéfice + CTA] (XX car.)
-D2: [Differenciation + urgence] (XX car.)
+D2: [Différenciation + urgence] (XX car.)
 Path: /[mot-clé]/[action]
 
 VARIANTE B (Problème-solution) :

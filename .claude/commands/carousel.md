@@ -15,7 +15,7 @@ Créer des scripts de carrousels LinkedIn slide par slide.
 ```
 1. Lire memory/identity/persona.md -> ton, nom
 2. Lire memory/identity/brand.md -> couleurs, style (si défini)
-3. Lire memory/identity/persona.md (section Client Ideal) -> audience cible
+3. Lire memory/identity/persona.md (section Client Idéal) -> audience cible
 ```
 
 ## Workflow
@@ -28,7 +28,7 @@ Créer des scripts de carrousels LinkedIn slide par slide.
 a) J'ai un sujet précis : [décris]
 b) Transformer un post existant en carrousel
 c) Inspire-moi (idées basées sur ton positionnement)
-d) Tutorial / guide etape par etape
+d) Tutorial / guide étape par étape
 e) Liste de conseils / erreurs"
 ```
 
@@ -59,11 +59,11 @@ SLIDE 2 - CONTEXTE :
 - Problème ou question que l'audience se pose
 - 2-3 lignes max
 
-SLIDES 3 a [N-2] - CONTENU :
+SLIDES 3 à [N-2] - CONTENU :
 - 1 idée par slide
 - Titre de la slide (bold, court)
 - 2-4 lignes d'explication
-- Optionnel : icone ou illustration
+- Optionnel : icône ou illustration
 
 SLIDE [N-1] - RECAP :
 - Résumé des points clés
@@ -80,7 +80,7 @@ SLIDE [N] - CTA :
 ```
 "Voici le script de ton carrousel ([N] slides) :
 
-TEXTE DU POST (a publier avec le carrousel) :
+TEXTE DU POST (à publier avec le carrousel) :
 ---
 [Hook + intro + CTA "Swipe pour découvrir"]
 ---
@@ -105,7 +105,7 @@ e) Générer les visuels (/visuel-batch)"
 
 ### Étape 5 : Stocker et suite
 
-Sauvegarder dans la table Contenu si souhaite.
+Sauvegarder dans la table Contenu si souhaité.
 
 ```
 "Script de carrousel prêt !
@@ -115,7 +115,7 @@ Pour créer les visuels :
 - /brief : définir le style visuel d'abord (si pas fait)
 
 Pour planifier :
-- /content-plan : ajouter au calendrier editorial"
+- /content-plan : ajouter au calendrier éditorial"
 ```
 
 ## Templates de carrousels
@@ -127,11 +127,11 @@ Slides 2-N: Un conseil par slide (numéro + titre + explication)
 Slide N: Récap + CTA
 ```
 
-### Avant/Apres
+### Avant/Après
 ```
-Slide 1: "[Sujet] : Avant vs Apres"
+Slide 1: "[Sujet] : Avant vs Après"
 Slides paires: "AVANT : [mauvaise pratique]"
-Slides impaires: "APRES : [bonne pratique]"
+Slides impaires: "APRÈS : [bonne pratique]"
 Slide N: CTA
 ```
 
@@ -147,6 +147,6 @@ Slide N: Récap + CTA
 - TOUJOURS commencer par un hook visuel fort (slide 1)
 - MAX 30 mots par slide (c'est un VISUEL, pas un article)
 - TOUJOURS inclure le texte du post LinkedIn qui accompagne le carrousel
-- 1 IDEE par slide (pas de slide surchargée)
+- 1 IDÉE par slide (pas de slide surchargée)
 - TOUJOURS terminer par un CTA
 - Les couleurs et le style doivent respecter brand.md

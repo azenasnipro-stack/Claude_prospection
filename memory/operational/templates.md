@@ -4,4 +4,4 @@
 
 ## Templates actifs
 
-Aucun template configure. Utilise `/onboarding` ou `/sequence` pour en créer.
+Aucun template configuré. Utilise `/onboarding` ou `/sequence` pour en créer.

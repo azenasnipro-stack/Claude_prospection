@@ -1,5 +1,5 @@
 ---
-description: Transformer un contenu existant en plusieurs formats. Post LinkedIn vers carrousel, email, ad copy, thread, script video.
+description: Transformer un contenu existant en plusieurs formats. Post LinkedIn vers carrousel, email, ad copy, thread.
 ---
 # Repurpose - Multi-Format
 
@@ -20,7 +20,7 @@ Transformer un contenu existant en plusieurs formats.
 a) Un post LinkedIn existant (colle-le ou donne le titre)
 b) Un article ou un texte long
 c) Un contenu du CRM (je vais chercher dans ta table Contenu)
-d) Une idée brute (je la developpe d'abord)"
+d) Une idée brute (je la développe d'abord)"
 ```
 
 ### Étape 2 : Formats de sortie
@@ -31,9 +31,8 @@ d) Une idée brute (je la developpe d'abord)"
 a) Carrousel LinkedIn (8-12 slides)
 b) Email pour ma liste
 c) Ad copy (Google Ads + Meta Ads)
-d) Thread LinkedIn (serie de commentaires)
-e) Script video court (60-90 secondes)
-f) Tout ! (je généré tous les formats)
+d) Thread LinkedIn (série de commentaires)
+e) Tout ! (je génère tous les formats)
 
 Tu peux en choisir plusieurs."
 ```
@@ -53,8 +52,8 @@ Pour chaque format choisi :
 **Post -> Email :**
 ```
 1. Garder le hook comme sujet d'email
-2. Developper le corps avec plus de contexte
-3. Ajouter un CTA direct (repondre, cliquer, s'inscrire)
+2. Développer le corps avec plus de contexte
+3. Ajouter un CTA direct (répondre, cliquer, s'inscrire)
 4. Ton plus intime que LinkedIn
 ```
 
@@ -66,19 +65,10 @@ Pour chaque format choisi :
 4. Plusieurs variantes pour A/B test
 ```
 
-**Post -> Script video :**
-```
-1. Hook (5 sec) : phrase d'accroche
-2. Problème (10 sec) : pourquoi c'est important
-3. Solution (30 sec) : les points clés
-4. CTA (10 sec) : ce que le viewer doit faire
-Total : 60-90 secondes
-```
-
 ### Étape 4 : Livrer
 
 ```
-"Voici ton contenu transforme en [N] formats :
+"Voici ton contenu transformé en [N] formats :
 
 === CARROUSEL ([X] slides) ===
 [Script slide par slide]
@@ -90,9 +80,6 @@ Sujet : [sujet]
 === AD COPY ===
 Google : [headline] | [description]
 Meta : [primary text] | [headline] | [description]
-
-=== SCRIPT VIDEO (90 sec) ===
-[Script avec timecodes]
 
 Tu veux :
 a) Sauvegarder tout dans le CRM
@@ -106,5 +93,5 @@ d) Lancer la campagne pub avec l'ad copy (/google-campaign ou /meta-campaign)"
 - TOUJOURS adapter le ton au format (LinkedIn = pro, email = intime, ad = direct)
 - TOUJOURS raccourcir pour les ads (respecter les limites de caractères)
 - NE PAS juste copier-coller entre formats - ADAPTER
-- TOUJOURS garder le message central identique a travers les formats
+- TOUJOURS garder le message central identique à travers les formats
 - Proposer de sauvegarder chaque format dans la table Contenu

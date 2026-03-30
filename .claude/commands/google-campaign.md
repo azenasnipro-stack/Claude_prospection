@@ -18,7 +18,7 @@ Créer ou modifier une campagne Google Ads.
 
 2. Lire memory/operational/ads-config.md -> Customer ID
 3. Lire memory/identity/offer.md -> offre, prix
-4. Lire memory/identity/persona.md (section Client Ideal) -> audience
+4. Lire memory/identity/persona.md (section Client Idéal) -> audience
 ```
 
 ## Workflow
@@ -32,13 +32,13 @@ Question 1 : Quel est l'objectif ?
 a) Générer des leads (formulaires, appels, demos)
 b) Vendre un produit/service (e-commerce, page de vente)
 c) Trafic vers le site web
-d) Notoriete de marque
+d) Notoriété de marque
 
 Question 2 : Quel budget quotidien ?
 (Recommandé pour démarrer : 10-30 EUR/jour)
 
-Question 3 : Quelle zone geographique ?
-(Pays, regions, villes spécifiques)
+Question 3 : Quelle zone géographique ?
+(Pays, régions, villes spécifiques)
 
 Question 4 : URL de destination (landing page) ?"
 ```
@@ -48,18 +48,18 @@ Question 4 : URL de destination (landing page) ?"
 ```
 "Voici la structure que je te propose :
 
-CAMPAGNE : [Nom base sur l'offre]
+CAMPAGNE : [Nom basé sur l'offre]
 - Type : Search
 - Budget : [X] EUR/jour
-- Zone : [geographie]
+- Zone : [géographie]
 - Stratégie d'enchères : Maximize Conversions (si tracking installé)
                          ou Maximize Clicks (pour commencer)
 
-GROUPE D'ANNONCES 1 : [Theme principal]
+GROUPE D'ANNONCES 1 : [Thème principal]
 - Mots-clés : [5-10 mots-clés]
-- Match type : Phrase match (equilibre volume/precision)
+- Match type : Phrase match (équilibre volume/précision)
 
-GROUPE D'ANNONCES 2 : [Theme secondaire] (optionnel)
+GROUPE D'ANNONCES 2 : [Thème secondaire] (optionnel)
 - Mots-clés : [5-10 mots-clés]
 
 ANNONCES : 3 variantes par groupe (pour A/B test)
@@ -74,14 +74,14 @@ Si pas de keywords, proposer `/google-keywords` d'abord.
 Sinon, structurer les mots-clés :
 
 ```
-MOTS-CLES DU GROUPE 1 :
-| Mot-clé | Match type | Volume estime | Concurrence |
+MOTS-CLÉS DU GROUPE 1 :
+| Mot-clé | Match type | Volume estimé | Concurrence |
 |---------|-----------|--------------|-------------|
-| "mot-clé 1" | Phrase | Eleve | Moyenne |
+| "mot-clé 1" | Phrase | Élevé | Moyenne |
 | "mot-clé 2" | Phrase | Moyen | Faible |
 ...
 
-MOTS-CLES NEGATIFS (a exclure) :
+MOTS-CLÉS NÉGATIFS (à exclure) :
 - gratuit
 - emploi
 - formation
@@ -115,27 +115,27 @@ D2: [90 car.]
 "Voici le résumé complet de ta campagne :
 
 CAMPAGNE : [nom]
-- Budget : [X] EUR/jour ([X] EUR/mois estime)
-- Zone : [geographie]
+- Budget : [X] EUR/jour ([X] EUR/mois estimé)
+- Zone : [géographie]
 - Enchères : [stratégie]
 - Groupes : [nombre]
 - Mots-clés : [nombre total]
 - Annonces : [nombre]
 - URL : [landing page]
 
-COUT ESTIME :
+COÛT ESTIMÉ :
 - Budget mensuel : ~[X] EUR
-- CPC moyen estime : [X] EUR
-- Clics estimes/mois : ~[X]
+- CPC moyen estimé : [X] EUR
+- Clics estimés/mois : ~[X]
 
 Tu confirmes la création ?"
 ```
 
 ### Étape 6 : Créer via GAQL
 
-Utiliser `mcp__google-ads__execute_gaql_query` pour créer les elements.
+Utiliser `mcp__google-ads__execute_gaql_query` pour créer les éléments.
 
-Note : la création de campagnes via GAQL est complexe. Si le MCP ne supporte pas la création directe, fournir les instructions pour créer manuellement dans l'interface Google Ads avec tous les paramètres prepares.
+Note : la création de campagnes via GAQL est complexe. Si le MCP ne supporte pas la création directe, fournir les instructions pour créer manuellement dans l'interface Google Ads avec tous les paramètres préparés.
 
 ### Étape 7 : Logger dans Airtable
 
@@ -147,8 +147,8 @@ mcp__airtable__create_record(
     "Plateforme": "Google Ads",
     "Statut": "Active",
     "Budget": budget_mensuel,
-    "Date debut": date_du_jour,
-    "Notes": resume_complet
+    "Date début": date_du_jour,
+    "Notes": résumé_complet
   }
 )
 ```
@@ -159,7 +159,7 @@ mcp__airtable__create_record(
 "Campagne créée !
 
 Les premières 48h sont une période d'apprentissage.
-Ne touche a rien pendant 3-5 jours pour laisser Google optimiser.
+Ne touche à rien pendant 3-5 jours pour laisser Google optimiser.
 
 Prochaines étapes :
 - /google-perf : vérifier les performances dans 3-5 jours
@@ -169,10 +169,10 @@ Prochaines étapes :
 
 ## Règles
 
-- TOUJOURS afficher le budget MENSUEL estime (pas juste quotidien)
+- TOUJOURS afficher le budget MENSUEL estimé (pas juste quotidien)
 - TOUJOURS inclure des mots-clés négatifs
 - TOUJOURS créer minimum 3 annonces par groupe (A/B test)
 - TOUJOURS rappeler la période d'apprentissage (3-5 jours)
 - Les coûts sont en micros dans l'API (diviser par 1 000 000)
-- NE PAS toucher a une campagne dans les 48h suivant le lancement
+- NE PAS toucher à une campagne dans les 48h suivant le lancement
 - TOUJOURS logger la campagne dans Airtable

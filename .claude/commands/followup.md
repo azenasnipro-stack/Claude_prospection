@@ -1,9 +1,9 @@
 ---
-description: Relances intelligentes basées sur le statut des leads, l'historique des échanges, et les sequences actives. Généré le bon message au bon moment.
+description: Relances intelligentes basées sur le statut des leads, l'historique des échanges, et les sequences actives. Génère le bon message au bon moment.
 ---
 # Follow-up Intelligent
 
-Généré des relances personnalisées basées sur le contexte de chaque lead.
+Génère des relances personnalisées basées sur le contexte de chaque lead.
 
 ## Quand activer
 
@@ -20,14 +20,14 @@ Généré des relances personnalisées basées sur le contexte de chaque lead.
 
 ## Workflow
 
-### Étape 1 : Identifier les leads a relancer
+### Étape 1 : Identifier les leads à relancer
 
-Récupérer les leads qui necessitent une relance :
+Récupérer les leads qui nécessitent une relance :
 
 ```
-Criteres de relance :
+Critères de relance :
 1. Statut = "Contacté" ET Dernier contact > 3 jours
-2. Statut = "Repondu" ET Dernier contact > 5 jours
+2. Statut = "Répondu" ET Dernier contact > 5 jours
 3. Statut = "RDV" ET Dernier contact > 7 jours
 ```
 
@@ -35,26 +35,26 @@ Criteres de relance :
 mcp__airtable__list_records(
   baseId, tableId,
   filterByFormula=AND(
-    OR({Statut} = "Contacté", {Statut} = "Repondu", {Statut} = "RDV"),
+    OR({Statut} = "Contacté", {Statut} = "Répondu", {Statut} = "RDV"),
     IS_BEFORE({Dernier contact}, DATEADD(TODAY(), -3, 'days'))
   ),
   sort=[{field: "Score ICP", direction: "desc"}]
 )
 ```
 
-### Étape 2 : Afficher les leads a relancer
+### Étape 2 : Afficher les leads à relancer
 
 ```
-"J'ai identifie [X] leads a relancer :
+"J'ai identifié [X] leads à relancer :
 
-PRIORITE HAUTE (Repondus/RDV, > 5 jours) :
-| Nom | Statut | Dernier contact | Score | Action suggeree |
+PRIORITÉ HAUTE (Répondus/RDV, > 5 jours) :
+| Nom | Statut | Dernier contact | Score | Action suggérée |
 |-----|--------|----------------|-------|-----------------|
-| ... | Repondu | il y a 7j | 85 | Relance valeur |
+| ... | Répondu | il y a 7j | 85 | Relance valeur |
 | ... | RDV | il y a 6j | 78 | Proposition RDV |
 
-PRIORITE NORMALE (Contactes, > 3 jours) :
-| Nom | Statut | Dernier contact | Score | Action suggeree |
+PRIORITÉ NORMALE (Contactés, > 3 jours) :
+| Nom | Statut | Dernier contact | Score | Action suggérée |
 |-----|--------|----------------|-------|-----------------|
 | ... | Contacté | il y a 5j | 72 | Relance douce |
 | ... | Contacté | il y a 4j | 65 | Relance question |
@@ -75,35 +75,38 @@ Adapter le message selon le statut et l'historique :
 
 [Référence au message précédent - 1 phrase].
 
-[Nouvel angle/question differente du premier message].
+[Nouvel angle/question différente du premier message].
 
-[CTA leger]"
+[CTA léger]"
 
 ~40-60 mots max
 ```
 
-**Lead "Repondu" (a repondu positivement) :**
+**Lead "Répondu" (a répondu positivement) :**
 ```
 "Salut {prenom},
 
-[Référence a sa réponse positive].
+[Référence à sa réponse positive].
 
-[Prochaine etape concrete : démo, call, lien].
+[Prochaine étape concrète : démo, call, lien].
 
 [CTA direct mais pas pressant]"
 
 ~30-50 mots max
 ```
 
-**Lead "RDV" (rendez-vous planifie ou intérêt fort) :**
+**Lead "RDV" (rendez-vous planifié ou intérêt fort) :**
 ```
 "Salut {prenom},
 
-[Référence au dernier echange].
+[Référence au dernier échange].
 
-[Proposition de valeur rappelee].
+[Proposition de valeur rappelée].
 
-[CTA tres concret : 'Tu es dispo mardi ou jeudi pour 15 min ?']"
+[CTA très concret avec lien Cal.com si configuré :
+ 'Voici mon lien pour bloquer 15 min : https://cal.com/$CAL_USERNAME/$CAL_EVENT_SLUG'
+ OU si Cal.com non configuré :
+ 'Tu es dispo mardi ou jeudi pour 15 min ?']"
 
 ~30-40 mots max
 ```
@@ -126,14 +129,14 @@ LEAD 2 : {nom} ...
 Tu valides ? Tu veux modifier un message ?"
 ```
 
-### Étape 5 : Stocker et mettre a jour le CRM
+### Étape 5 : Stocker et mettre à jour le CRM
 
 ```
 Pour chaque lead relance :
   mcp__airtable__update_records(
     fields: {
       "Dernier contact": date_du_jour,
-      "Notes": notes_existantes + "\n[date] Relance envoyee : [résumé du message]"
+      "Notes": notes_existantes + "\n[date] Relance envoyée : [résumé du message]"
     }
   )
 ```
@@ -141,18 +144,18 @@ Pour chaque lead relance :
 ### Étape 6 : Rapport
 
 ```
-"[X] relances générées et stockees !
+"[X] relances générées et stockées !
 
 Résumé :
-- [N] relances prioritaires (Repondus/RDV)
-- [N] relances standard (Contactes)
+- [N] relances prioritaires (Répondus/RDV)
+- [N] relances standard (Contactés)
 
 Les messages sont dans les Notes de chaque lead.
 Copie-les directement dans LinkedIn ou envoie-les via /cold-email.
 
 Prochaines étapes :
-- /crm : voir les leads mis a jour
-- /sequence : créer une sequence automatique
+- /crm : voir les leads mis à jour
+- /sequence : créer une séquence automatique
 - /report : voir les stats de conversion"
 ```
 
@@ -161,18 +164,27 @@ Prochaines étapes :
 | Situation | Ton | Contenu | CTA |
 |-----------|-----|---------|-----|
 | Pas de réponse (J+3) | Doux | Nouvelle question | Question ouverte |
-| Pas de réponse (J+7) | Valeur | Partage contenu/insight | "Ça pourrait t'interesser" |
-| Pas de réponse (J+14) | Leger | Dernier essai | "Si c'est pas le moment, pas de souci" |
-| Réponse positive sans suite | Direct | Prochaine etape | Proposition de call |
-| Réponse "plus tard" | Patient | Valeur ajoutee | "Je reviens vers toi dans X semaines" |
+| Pas de réponse (J+7) | Valeur | Partage contenu/insight | "Ça pourrait t'intéresser" |
+| Pas de réponse (J+14) | Léger | Dernier essai | "Si c'est pas le moment, pas de souci" |
+| Réponse positive sans suite | Direct | Prochaine étape | Proposition de call |
+| Réponse "plus tard" | Patient | Valeur ajoutée | "Je reviens vers toi dans X semaines" |
 | Réponse négative polie | Respectueux | Remerciement | Laisser la porte ouverte |
+
+## Cal.com (si configuré)
+
+Si `CAL_API_KEY` et `CAL_USERNAME` sont définis dans les variables d'environnement :
+- Utiliser le lien `https://cal.com/$CAL_USERNAME/$CAL_EVENT_SLUG` dans les CTA de type RDV
+- Pour les leads "RDV" et "Répondu" avec réponse positive : toujours inclure le lien de booking
+- Pour les leads "Contacté" : ne PAS inclure le lien (trop tôt, rester sur une question ouverte)
+
+Si Cal.com non configuré : continuer avec les propositions manuelles de dates.
 
 ## Règles
 
 - JAMAIS relancer avant 3 jours (patience)
 - TOUJOURS varier l'angle entre les relances
 - TOUJOURS apporter de la valeur (pas juste "tu as vu mon message ?")
-- MAXIMUM 4 relances au total (apres = spam)
-- Si réponse négative -> marquer "Perdu" et ARRETER
+- MAXIMUM 4 relances au total (après = spam)
+- Si réponse négative -> marquer "Perdu" et ARRÊTER
 - TOUJOURS logger la relance dans les Notes du CRM
-- Adapter le ton au statut (plus direct pour les RDV, plus doux pour les Contactes)
+- Adapter le ton au statut (plus direct pour les RDV, plus doux pour les Contactés)

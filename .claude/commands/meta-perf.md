@@ -33,7 +33,7 @@ b) 14 derniers jours (recommandé)
 c) 30 derniers jours
 d) Ce mois-ci
 e) Mois dernier
-f) Personnalise (donne-moi les dates)"
+f) Personnalisé (donne-moi les dates)"
 ```
 
 ### Étape 2 : Vue d'ensemble du compte
@@ -59,7 +59,7 @@ Période : [dates]
 |----------|--------|
 | Dépense totale | [X] EUR |
 | Impressions | [X] |
-| Portee (Reach) | [X] personnes |
+| Portée (Reach) | [X] personnes |
 | Fréquence | [X] (fois vues par personne) |
 | Clics | [X] |
 | CTR | [X]% |
@@ -71,7 +71,7 @@ Période : [dates]
 
 ALERTE FREQUENCE :
 - Si fréquence > 3 : 'Attention, ton audience voit ta pub trop souvent.
-  Risque de fatigue publicitaire. Pense a rafraichir les créatives.'"
+  Risque de fatigue publicitaire. Pense à rafraîchir les créatives.'"
 ```
 
 ### Étape 3 : Performance par campagne
@@ -94,7 +94,7 @@ Afficher :
 | [camp 2] | [X] EUR | [X] | [X] | [X]% | [X] EUR | [X] | [X]x |
 
 MEILLEURE CAMPAGNE : [nom] (meilleur ROAS ou coût/conversion)
-A SURVEILLER : [nom] (fréquence haute ou CTR en baisse)"
+À SURVEILLER : [nom] (fréquence haute ou CTR en baisse)"
 ```
 
 ### Étape 4 : Performance par ad set (audience)
@@ -115,11 +115,11 @@ Campagne : [nom]
 | Audience | Dépense | Reach | CTR | CPC | Conv. | Coût/Conv. |
 |----------|---------|-------|-----|-----|-------|------------|
 | Lookalike 1% | [X] EUR | [X] | [X]% | [X] EUR | [X] | [X] EUR |
-| Interets | [X] EUR | [X] | [X]% | [X] EUR | [X] | [X] EUR |
+| Intérêts | [X] EUR | [X] | [X]% | [X] EUR | [X] | [X] EUR |
 | Broad | [X] EUR | [X] | [X]% | [X] EUR | [X] | [X] EUR |
 
 MEILLEURE AUDIENCE : [nom] -> Augmenter le budget
-AUDIENCE A COUPER : [nom] -> ROAS insuffisant"
+AUDIENCE À COUPER : [nom] -> ROAS insuffisant"
 ```
 
 ### Étape 5 : Performance par annonce (créative)
@@ -141,12 +141,11 @@ Ad Set : [nom]
 |---------|--------|---------|-----|-----|-------|-----------|
 | [ad 1] | Image | [X] EUR | [X]% | [X] EUR | [X] | [X]% |
 | [ad 2] | Carousel | [X] EUR | [X]% | [X] EUR | [X] | [X]% |
-| [ad 3] | Video | [X] EUR | [X]% | [X] EUR | [X] | [X]% |
 
 MEILLEURE CREATIVE : [nom] (meilleur CTR + coût/conversion)
-A REMPLACER : [nom] (CTR < 1% ou aucune conversion)
+À REMPLACER : [nom] (CTR < 1% ou aucune conversion)
 
-Note : Le 'hook rate' (video) = % de personnes qui regardent > 3 sec"
+"
 ```
 
 ### Étape 6 : Diagnostic et recommandations
@@ -154,7 +153,7 @@ Note : Le 'hook rate' (video) = % de personnes qui regardent > 3 sec"
 ```
 "=== DIAGNOSTIC META ADS ===
 
-SANTE GLOBALE : [Bonne / Moyenne / A améliorer]
+SANTÉ GLOBALE : [Bonne / Moyenne / À améliorer]
 
 POINTS FORTS :
 - [Ce qui marche]
@@ -162,7 +161,7 @@ POINTS FORTS :
 POINTS D'ATTENTION :
 - [Ce qui ne marche pas]
 
-ACTIONS RECOMMANDEES :
+ACTIONS RECOMMANDÉES :
 1. [Action prioritaire]
 2. [Action secondaire]
 3. [Action tertiaire]
@@ -173,14 +172,14 @@ BENCHMARKS META ADS :
 | CTR (lien) | [X]% | 1-2% |
 | CPC | [X] EUR | 0.50-2 EUR |
 | CPM | [X] EUR | 5-15 EUR |
-| Fréquence | [X] | < 3 (ideal) |
+| Fréquence | [X] | < 3 (idéal) |
 | ROAS | [X]x | > 2x (rentable) |
 | Taux conv. | [X]% | 1-3% |
 
 SIGNAUX D'ALERTE :
-- Fréquence > 3 : fatigue publicitaire -> rafraichir les créatives
-- CPM en hausse : audience saturee -> élargir ou changer l'audience
-- CTR en baisse : créative fatiguee -> tester de nouvelles variantes
+- Fréquence > 3 : fatigue publicitaire -> rafraîchir les créatives
+- CPM en hausse : audience saturée -> élargir ou changer l'audience
+- CTR en baisse : créative fatiguée -> tester de nouvelles variantes
 - CPC > 3 EUR : ciblage trop large ou créative pas assez engageante
 
 Tu veux optimiser ? Voici les options :
@@ -191,7 +190,7 @@ Tu veux optimiser ? Voici les options :
 
 ### Étape 7 : Logger dans Airtable
 
-Mettre a jour la table Campagnes Ads avec les métriques actuelles.
+Mettre à jour la table Campagnes Ads avec les métriques actuelles.
 
 ### Étape 8 : Suite
 
@@ -202,8 +201,8 @@ Prochaines étapes :
 - /meta-creative-test : A/B tester de nouvelles créatives
 - /meta-targeting : ajuster tes audiences
 - /report : rapport complet cross-canal
-- /dashboard : vue unifiee de toutes tes métriques
-- /weekly : revue hebdomadaire complete"
+- /dashboard : vue unifiée de toutes tes métriques
+- /weekly : revue hebdomadaire complète"
 ```
 
 ## Règles
@@ -213,8 +212,8 @@ Prochaines étapes :
 - TOUJOURS identifier la meilleure et la pire audience
 - TOUJOURS identifier la meilleure et la pire créative
 - NE PAS analyser une campagne en learning phase (< 48h)
-- TOUJOURS proposer des actions concretes
+- TOUJOURS proposer des actions concrètes
 - Si fréquence > 3, ALERTER sur la fatigue publicitaire
 - Si CPM augmente de > 30%, ALERTER sur la saturation
-- Mettre a jour Airtable apres chaque analyse
+- Mettre à jour Airtable après chaque analyse
 - Les montants de l'API sont en centimes (diviser par 100)

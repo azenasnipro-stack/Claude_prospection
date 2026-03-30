@@ -38,6 +38,20 @@
     "canva": {
       "type": "url",
       "url": "https://mcp.canva.com/sse"
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      }
+    },
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/apify-mcp"],
+      "env": {
+        "APIFY_API_KEY": "${APIFY_API_KEY}"
+      }
     }
   }
 }

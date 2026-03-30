@@ -3,7 +3,7 @@ description: Génération de messages d'approche personnalisés pour la prospect
 ---
 # Icebreaker Generator
 
-Généré des messages d'approche personnalisés pour chaque lead.
+Génère des messages d'approche personnalisés pour chaque lead.
 
 ## Quand activer
 
@@ -16,13 +16,13 @@ TOUJOURS vérifier AVANT de commencer :
 
 ```
 1. Lire memory/operational/config.md -> section Template Icebreaker
-   - Si contient "[A CONFIGURER]" -> "Ton template n'est pas configure. Lance /onboarding d'abord."
+   - Si contient "[À CONFIGURER]" -> "Ton template n'est pas configuré. Lance /onboarding d'abord."
    - Sinon : extraire le template, les questions, les règles de ton
 
 2. Lire memory/identity/persona.md
    - Extraire : nom, entreprise, offre, lien, ton de communication
 
-3. Lire memory/identity/persona.md (section Client Ideal)
+3. Lire memory/identity/persona.md (section Client Idéal)
    - Extraire : titres cibles, secteurs (pour adapter les questions)
 
 4. Lire memory/operational/config.md
@@ -31,7 +31,7 @@ TOUJOURS vérifier AVANT de commencer :
 
 ## Workflow
 
-### Étape 1 : Selectionner les leads
+### Étape 1 : Sélectionner les leads
 
 ```
 "Pour quels leads tu veux générer des icebreakers ?
@@ -63,11 +63,11 @@ Si on a l'entreprise :
 
 Si on a le LinkedIn URL :
   - mcp__linkedin__get_person_profile(url=linkedin_url)
-  - Extraire headline, bio, experience recente
+  - Extraire headline, bio, experience récente
 
 En cas d'erreur auth :
   - mcp__linkedin__close_session() puis retenter
-  - Si echec : générer sans enrichissement (pas bloquant)
+  - Si échec : générer sans enrichissement (pas bloquant)
 ```
 
 ### Étape 3 : Générer un exemple pour validation
@@ -92,14 +92,14 @@ d) Modifie le template entier"
 
 ### Étape 4 : Génération en masse
 
-Apres validation :
+Après validation :
 
 ```
 Pour chaque lead :
   1. Lire le template depuis config.md section Template Icebreaker
   2. Remplacer {prenom} par le prenom du lead
   3. Générer le {contexte} personnalisé :
-     - Mentionner un element SPECIFIQUE du profil (pas de phrase générique)
+     - Mentionner un élément SPECIFIQUE du profil (pas de phrase générique)
      - Utiliser le ton défini dans persona.md
      - 1-2 phrases max
   4. Choisir la {question} la plus pertinente :
@@ -128,12 +128,12 @@ Pour chaque lead :
 
 Max 10 records par appel.
 
-### Étape 6 : Recapitulatif
+### Étape 6 : Récapitulatif
 
 ```
 "J'ai généré [X] icebreakers !
 
-| # | Lead | Question utilisee | Longueur |
+| # | Lead | Question utilisée | Longueur |
 |---|------|-------------------|----------|
 | 1 | ...  | ...               | ~X mots  |
 | 2 | ...  | ...               | ~X mots  |
@@ -150,13 +150,13 @@ Prochaines étapes :
 ## Règles de génération
 
 ### Le CONTEXTE
-- TOUJOURS mentionner un element SPECIFIQUE du profil
-- Privilegier dans cet ordre :
-  1. Post recent de l'entreprise ("j'ai vu que [entreprise] vient de [action]")
+- TOUJOURS mentionner un élément SPECIFIQUE du profil
+- Privilégier dans cet ordre :
+  1. Post récent de l'entreprise ("j'ai vu que [entreprise] vient de [action]")
   2. Poste + entreprise ("je vois que tu diriges [entreprise]")
   3. Localisation ("en tant qu'entrepreneur a [ville]")
   4. Secteur ("dans le secteur [secteur]")
-- EVITER : "ton parcours est impressionnant", "j'ai vu ton profil", phrases bateaux
+- ÉVITER : "ton parcours est impressionnant", "j'ai vu ton profil", phrases bateaux
 
 ### La QUESTION
 - VARIER les questions entre les leads
@@ -176,5 +176,5 @@ Prochaines étapes :
 
 ### VALIDATION
 - JAMAIS générer en masse sans validation sur un exemple
-- Si modifications demandees, les appliquer a TOUS les messages suivants
+- Si modifications demandées, les appliquer a TOUS les messages suivants
 - Proposer de re-générer si insatisfait

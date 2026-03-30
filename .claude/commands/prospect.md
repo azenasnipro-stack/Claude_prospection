@@ -15,12 +15,12 @@ Recherche des leads qualifiés sur LinkedIn et insertion dans le CRM.
 TOUJOURS vérifier AVANT de commencer :
 
 ```
-1. Lire memory/identity/persona.md (section Client Ideal)
-   - Si contient "[A CONFIGURER]" -> "Ton ICP n'est pas encore défini. Lance /onboarding d'abord."
+1. Lire memory/identity/persona.md (section Client Idéal)
+   - Si contient "[À CONFIGURER]" -> "Ton ICP n'est pas encore défini. Lance /onboarding d'abord."
    - Sinon : extraire titres, secteurs, localisation, critères d'exclusion
 
 2. Lire memory/operational/config.md
-   - Si contient "[A CONFIGURER]" -> "Ton CRM n'est pas encore configure. Lance /onboarding d'abord."
+   - Si contient "[À CONFIGURER]" -> "Ton CRM n'est pas encore configuré. Lance /onboarding d'abord."
    - Sinon : extraire Base ID, Table Contacts ID, options des champs
 ```
 
@@ -41,22 +41,22 @@ Ou on utilise tout ton ICP ?"
 
 ### Étape 2 : Générer les variantes de mots-clés
 
-Lire les mots-clés depuis `memory/identity/persona.md (section Client Ideal)` section "Mots-clés de recherche LinkedIn".
+Lire les mots-clés depuis `memory/identity/persona.md (section Client Idéal)` section "Mots-clés de recherche LinkedIn".
 Si pas assez de variantes, en générer automatiquement :
 
 ```
-Strategies de variation :
+Stratégies de variation :
 - Titre exact : "CEO"
 - Titre + qualificatif : "CEO founder"
 - Titre en anglais complet : "Chief Executive Officer"
 - Titre + secteur : "CEO tech digital"
-- Titre + specialite : "CEO consulting"
+- Titre + spécialité : "CEO consulting"
 - Titre alternatif : "managing director"
 - Titre en francais : "directeur général"
 - Titre + taille : "CEO startup"
 ```
 
-### Étape 3 : Executer les recherches
+### Étape 3 : Exécuter les recherches
 
 ```
 Pour chaque variante de mots-clés :
@@ -66,7 +66,7 @@ Pour chaque variante de mots-clés :
      - Localisation correspond
      - Titre de poste correspond (ou proche)
      - Pas dans les critères d'exclusion de icp.md
-  4. Ajouter a la liste des leads trouves
+  4. Ajouter a la liste des leads trouvés
   5. Dedupliquer par nom complet
 ```
 
@@ -77,11 +77,11 @@ Pour chaque variante de mots-clés :
 3. Si ça persiste 2 fois : informer l'utilisateur de vérifier son cookie li_at
 ```
 
-**Limiter a 5-6 recherches par session** pour eviter les limitations LinkedIn.
+**Limiter a 5-6 recherches par session** pour éviter les limitations LinkedIn.
 
 ### Étape 4 : Scoring rapide
 
-Pour chaque lead, calculer un score ICP (0-100) :
+Pour chaque lead, calculér un score ICP (0-100) :
 
 ```
 Score ICP = somme des critères :
@@ -112,9 +112,9 @@ Score ICP = somme des critères :
 Tu veux que je les inséré dans ton CRM Airtable ?"
 ```
 
-### Étape 6 : Inserer dans le CRM
+### Étape 6 : Insérer dans le CRM
 
-Apres validation de l'utilisateur :
+Après validation de l'utilisateur :
 
 ```
 1. Lire config.md pour le Base ID et Table Contacts ID
@@ -125,24 +125,24 @@ Apres validation de l'utilisateur :
    - Titre de poste (exact depuis LinkedIn)
    - Entreprise
    - Localisation
-   - Secteur (deduire si possible)
+   - Secteur (déduire si possible)
    - LinkedIn URL (si disponible)
    - Source = "LinkedIn"
    - Statut = "Nouveau"
-   - Score ICP = score calcule
+   - Score ICP = score calculé
    - Date d'ajout = date du jour (YYYY-MM-DD)
-   - Notes : variante de recherche utilisee
-4. Inserer via mcp__airtable__create_record (max 8 en parallele)
+   - Notes : variante de recherche utilisée
+4. Insérer via mcp__airtable__create_record (max 8 en parallèle)
 5. Rapporter le résultat
 ```
 
 ### Étape 7 : Proposer la suite
 
 ```
-"[X] leads inseres dans ton CRM ! ([Y] doublons ignores)
+"[X] leads insérés dans ton CRM ! ([Y] doublons ignorés)
 
 Prochaines étapes :
-- /enrich : enrichir les profils avec plus de donnees LinkedIn
+- /enrich : enrichir les profils avec plus de données LinkedIn
 - /score : affiner le scoring de tes leads
 - /icebreaker : générer des messages d'approche personnalisés
 - /prospect : chercher encore plus de leads
@@ -151,7 +151,7 @@ Prochaines étapes :
 
 ## Règles
 
-- TOUJOURS dedupliquer avant insertion (vérifier par nom dans Airtable)
+- TOUJOURS dédupliquer avant insertion (vérifier par nom dans Airtable)
 - TOUJOURS utiliser les options EXACTES des singleSelect depuis config.md
 - TOUJOURS afficher les résultats et demander validation avant insertion
 - TOUJOURS mettre la date au format YYYY-MM-DD

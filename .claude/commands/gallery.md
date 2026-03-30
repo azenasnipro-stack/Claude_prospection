@@ -8,7 +8,7 @@ Voir, filtrer, valider/rejeter et exporter les visuels générés.
 ## Quand activer
 
 - L'utilisateur tape `/gallery`
-- L'utilisateur veut voir ou gerer ses visuels
+- L'utilisateur veut voir ou gérer ses visuels
 
 ## Prérequis
 
@@ -18,7 +18,7 @@ Voir, filtrer, valider/rejeter et exporter les visuels générés.
 
 2. Vérifier qu'il y a des visuels dans Airtable :
    mcp__airtable__list_records(baseId, tableId, maxRecords=1)
-   Si vide -> "Aucun visuel trouve. Lance /visuel ou /visuel-batch pour en générer."
+   Si vide -> "Aucun visuel trouvé. Lance /visuel ou /visuel-batch pour en générer."
 ```
 
 ## Workflow
@@ -31,8 +31,8 @@ Voir, filtrer, valider/rejeter et exporter les visuels générés.
 Comment tu veux filtrer ?
 a) Tous les visuels
 b) Par campagne
-c) Par statut (Généré / Valide / Rejete / Exporte)
-d) Par modèle (flux-2-pro / recraft-v4 / ideogram-v3 / nano-banana-pro / nano-banana-2)
+c) Par statut (Généré / Validé / Rejeté / Exporté)
+d) Par modèle (Gemini Flash / Gemini Pro)
 e) Par format (square / landscape / story)
 f) Les plus récents (10 derniers)"
 ```
@@ -40,11 +40,11 @@ f) Les plus récents (10 derniers)"
 ### Étape 2 : Affichage en tableau
 
 ```
-Récupérer les visuels filtres :
+Récupérer les visuels filtrés :
 mcp__airtable__search_records(baseId, tableId, filterByFormula, sort)
 
 "=== GALERIE VISUELS ===
-Filtre : [filtre applique] | [X] visuels trouves
+Filtre : [filtre appliqué] | [X] visuels trouvés
 
 | # | Nom | Campagne | Modèle | Format | Statut | Date |
 |---|-----|----------|--------|--------|--------|------|
@@ -53,15 +53,15 @@ Filtre : [filtre applique] | [X] visuels trouves
 | ... |
 
 Que veux-tu faire ?
-a) Voir un visuel en detail (donne le numéro)
+a) Voir un visuel en détail (donne le numéro)
 b) Valider des visuels (ex: 1,3,5)
 c) Rejeter des visuels (ex: 2,4)
-d) Exporter les visuels valides
+d) Exporter les visuels validés
 e) Changer le filtre
 f) Actions en masse"
 ```
 
-### Étape 3 : Vue detail
+### Étape 3 : Vue détail
 
 Quand l'utilisateur choisit un visuel :
 
@@ -78,7 +78,7 @@ Statut : [statut]
 Coût : $[coût]
 Date : [date]
 
-Prompt utilise :
+Prompt utilisé :
 ---
 [prompt complet]
 ---
@@ -86,9 +86,9 @@ Prompt utilise :
 Actions :
 a) Valider ce visuel
 b) Rejeter ce visuel
-c) Regenerer (même prompt, nouveau résultat)
+c) Régénérer (même prompt, nouveau résultat)
 d) Modifier le prompt et régénérer
-e) Retour a la galerie"
+e) Retour à la galerie"
 ```
 
 ### Étape 4 : Validation / Rejet
@@ -96,26 +96,26 @@ e) Retour a la galerie"
 **Validation :**
 ```
 mcp__airtable__update_records(baseId, tableId, [
-  { id: recordId, fields: { "Statut": "Valide" } }
+  { id: recordId, fields: { "Statut": "Validé" } }
 ])
 
-"Visuel [nom] valide !"
+"Visuel [nom] validé !"
 ```
 
 **Rejet :**
 ```
 mcp__airtable__update_records(baseId, tableId, [
-  { id: recordId, fields: { "Statut": "Rejete" } }
+  { id: recordId, fields: { "Statut": "Rejeté" } }
 ])
 
-"Visuel [nom] rejete."
+"Visuel [nom] rejeté."
 ```
 
 **En masse :**
 ```
 "Tu veux valider les visuels 1, 3, 5 ?
 
-Visuels a valider :
+Visuels à valider :
 - #1 : [nom] ([modèle], [format])
 - #3 : [nom] ([modèle], [format])
 - #5 : [nom] ([modèle], [format])
@@ -124,20 +124,20 @@ Confirme ? (oui / non)"
 
 Si oui :
 mcp__airtable__update_records(baseId, tableId, [
-  { id: id1, fields: { "Statut": "Valide" } },
-  { id: id3, fields: { "Statut": "Valide" } },
-  { id: id5, fields: { "Statut": "Valide" } }
+  { id: id1, fields: { "Statut": "Validé" } },
+  { id: id3, fields: { "Statut": "Validé" } },
+  { id: id5, fields: { "Statut": "Validé" } }
 ])
 
-"3 visuels valides !"
+"3 visuels validés !"
 ```
 
 ### Étape 5 : Export
 
 ```
-"Exporter les visuels valides :
+"Exporter les visuels validés :
 
-Visuels a exporter :
+Visuels à exporter :
 | # | Nom | Format | Campagne |
 |---|-----|--------|----------|
 | 1 | [nom] | [fmt] | [camp] |
@@ -151,10 +151,10 @@ On exporte ? (oui / non)"
 Si oui :
 1. Créer le dossier export/{campagne}/ si nécessaire
 2. Copier chaque visuel valide depuis generated/ vers export/
-3. Mettre a jour le statut Airtable : "Exporte"
+3. Mettre à jour le statut Airtable : "Exporté"
 
-"[X] visuels exportes dans export/[campagne]/
-Prets a utiliser dans tes campagnes !"
+"[X] visuels exportés dans export/[campagne]/
+Prêts à utiliser dans tes campagnes !"
 ```
 
 ### Étape 6 : Actions en masse
@@ -164,12 +164,12 @@ Prets a utiliser dans tes campagnes !"
 
 a) Valider TOUS les visuels d'une campagne
 b) Rejeter TOUS les visuels d'un modèle
-c) Exporter TOUS les visuels valides
-d) Supprimer les fichiers locaux des visuels rejetes
-e) Regenerer tous les visuels rejetes (même prompts)"
+c) Exporter TOUS les visuels validés
+d) Supprimer les fichiers locaux des visuels rejetés
+e) Régénérer tous les visuels rejetés (même prompts)"
 
 Note : "Supprimer" ne supprime que les fichiers locaux,
-       les enregistrements Airtable sont conserves pour l'historique.
+       les enregistrements Airtable sont conservés pour l'historique.
 ```
 
 ### Étape 7 : Statistiques
@@ -180,16 +180,15 @@ Note : "Supprimer" ne supprime que les fichiers locaux,
 | Statut | Nombre | % |
 |--------|--------|---|
 | Généré | [X] | [X]% |
-| Valide | [X] | [X]% |
-| Rejete | [X] | [X]% |
-| Exporte | [X] | [X]% |
+| Validé | [X] | [X]% |
+| Rejeté | [X] | [X]% |
+| Exporté | [X] | [X]% |
 
 Par modèle :
 | Modèle | Total | Valides | Taux validation |
 |--------|-------|---------|-----------------|
-| flux-2-pro | [X] | [X] | [X]% |
-| recraft-v4 | [X] | [X] | [X]% |
-| ... |
+| Gemini Flash | [X] | [X] | [X]% |
+| Gemini Pro | [X] | [X] | [X]% |
 
 Coût total dépense : $[X]
 Coût par visuel valide : $[X]
@@ -210,11 +209,11 @@ Meilleur modèle (taux validation) : [modèle]"
 
 ## Règles
 
-- TOUJOURS afficher un tableau recapitulatif avant les actions en masse
+- TOUJOURS afficher un tableau récapitulatif avant les actions en masse
 - TOUJOURS demander confirmation pour les actions en masse
-- TOUJOURS mettre a jour le statut dans Airtable apres chaque action
-- TOUJOURS afficher l'image via Read quand on montre un visuel en detail
+- TOUJOURS mettre à jour le statut dans Airtable après chaque action
+- TOUJOURS afficher l'image via Read quand on montre un visuel en détail
 - NE PAS supprimer les enregistrements Airtable (garder l'historique)
-- Les visuels rejetes restent visibles dans la galerie avec leur statut
-- Maximum 10 mises a jour Airtable par appel (limitation API)
-- Utiliser les valeurs EXACTES des singleSelect : Généré / Valide / Rejete / Exporte
+- Les visuels rejetés restent visibles dans la galerie avec leur statut
+- Maximum 10 mises à jour Airtable par appel (limitation API)
+- Utiliser les valeurs EXACTES des singleSelect : Généré / Validé / Rejeté / Exporté

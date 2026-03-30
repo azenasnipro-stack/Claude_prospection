@@ -39,11 +39,11 @@ e) Je veux promouvoir mon offre (soft sell)"
 ```
 "Quel format pour ce post ?
 
-a) Story (recit personnel + leçon) - Engagement fort
-b) Liste (X conseils/erreurs/astuces) - Partage eleve
-c) Contrarian (opinion contre-intuitive) - Debat
-d) How-to (tutoriel etape par etape) - Valeur
-e) Avant/Apres (transformation) - Preuve sociale
+a) Story (récit personnel + leçon) - Engagement fort
+b) Liste (X conseils/erreurs/astuces) - Partage élevé
+c) Contrarian (opinion contre-intuitive) - Débat
+d) How-to (tutoriel étape par étape) - Valeur
+e) Avant/Après (transformation) - Preuve sociale
 f) Question (sondage/debat) - Commentaires"
 ```
 

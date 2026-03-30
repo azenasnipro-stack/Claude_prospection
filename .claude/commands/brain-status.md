@@ -8,8 +8,8 @@ Affiche un tableau de bord complet de l'état de Claude Growth OS.
 ## Quand activer
 
 - L'utilisateur tape `/brain-status`
-- Debut de session pour comprendre l'etat actuel
-- Apres un onboarding pour vérifier que tout est configure
+- Début de session pour comprendre l'état actuel
+- Après un onboarding pour vérifier que tout est configuré
 
 ## Workflow
 
@@ -18,7 +18,7 @@ Affiche un tableau de bord complet de l'état de Claude Growth OS.
 Lire les fichiers suivants :
 - `memory/brain.md` (index principal)
 - `memory/identity/persona.md` (profil utilisateur)
-- `memory/identity/persona.md (section Client Ideal)` (client ideal)
+- `memory/identity/persona.md (section Client Idéal)` (client idéal)
 - `memory/identity/brand.md` (marque)
 - `memory/identity/offer.md` (offre)
 - `memory/operational/config.md` (config technique)
@@ -36,14 +36,17 @@ Tester chaque MCP disponible :
 4. gws / Gmail : tenter mcp__gws__gmail_list ou equivalent (optionnel)
 5. Google Ads : mcp__google-ads__list_accounts() (optionnel)
 6. Meta Ads : tenter un appel basique (optionnel)
+7. Firecrawl : tenter mcp__firecrawl__scrape_url(url="https://example.com") (optionnel)
+8. Apify : tenter mcp__apify__list_actors(search="linkedin") (optionnel)
+9. Cal.com : vérifier $CAL_API_KEY et $CAL_USERNAME (optionnel)
 ```
 
 ### Étape 3 : Lire les métriques CRM
 
-Si Airtable est connecté et la base configuree :
+Si Airtable est connecté et la base configurée :
 
 ```
-1. Compter les leads par statut (Nouveau, Contacté, Repondu, RDV, Client, Perdu)
+1. Compter les leads par statut (Nouveau, Contacté, Répondu, RDV, Client, Perdu)
 2. Lister les campagnes actives
 3. Compter les visuels générés
 4. Lister le contenu planifié
@@ -56,53 +59,56 @@ Utiliser `mcp__airtable__list_records` avec des filtres sur chaque table.
 ```
 "=== CLAUDE GROWTH OS - STATUS ===
 
-IDENTITE :
-- Nom : [nom ou 'A configurer']
-- Entreprise : [entreprise ou 'A configurer']
-- Offre : [offre ou 'A configurer']
+IDENTITÉ :
+- Nom : [nom ou 'À configurer']
+- Entreprise : [entreprise ou 'À configurer']
+- Offre : [offre ou 'À configurer']
 
 CIBLE (ICP) :
-- Titres : [titres ou 'A configurer']
-- Secteurs : [secteurs ou 'A configurer']
-- Localisation : [localisation ou 'A configurer']
+- Titres : [titres ou 'À configurer']
+- Secteurs : [secteurs ou 'À configurer']
+- Localisation : [localisation ou 'À configurer']
 
 MARQUE :
-- Couleurs : [couleurs ou 'A configurer']
-- Style : [style ou 'A configurer']
+- Couleurs : [couleurs ou 'À configurer']
+- Style : [style ou 'À configurer']
 
 CONNEXIONS :
 - LinkedIn : [OK] / [Non connecté]
 - Airtable : [OK] / [Non connecté]
-- OpenRouter : [OK] / [Non configure] (visuels et videos IA)
-- Gmail (gws) : [OK] / [Non configure] (cold email)
-- Google Ads : [OK] / [Non connecté] / [A configurer]
-- Meta Ads : [OK] / [Non connecté] / [A configurer]
+- OpenRouter : [OK] / [Non configuré] (visuels IA)
+- Gmail (gws) : [OK] / [Non configuré] (cold email)
+- Google Ads : [OK] / [Non connecté] / [À configurer]
+- Meta Ads : [OK] / [Non connecté] / [À configurer]
+- Firecrawl : [OK] / [Non connecté] (web scraping avancé)
+- Apify : [OK] / [Non connecté] (scrapers spécialisés)
+- Cal.com : [OK] / [Non configuré] (prise de RDV)
 
 CRM AIRTABLE :
-- Base : [base_id ou 'Non configuree']
-- Leads : [N] total ([n] nouveaux, [n] contactes, [n] intéressés, [n] qualifiés, [n] clients)
+- Base : [base_id ou 'Non configurée']
+- Leads : [N] total ([n] nouveaux, [n] contactés, [n] intéressés, [n] qualifiés, [n] clients)
 - Campagnes : [N] actives
-- Visuels : [N] générés ([n] valides)
-- Contenu : [N] pieces ([n] publiees, [n] planifiees)
+- Visuels : [N] générés ([n] validés)
+- Contenu : [N] pièces ([n] publiées, [n] planifiées)
 
 CAMPAGNES ACTIVES :
 [Liste des campagnes actives avec plateforme, budget, dépense, ROAS]
 ou 'Aucune campagne active'
 
-DERNIERE SESSION :
+DERNIÈRE SESSION :
 [Date et résumé de la dernière session depuis brain.md]
 
-ACTIONS SUGGEREES :
-[Liste d'actions basées sur l'etat actuel]"
+ACTIONS SUGGÉRÉES :
+[Liste d'actions basées sur l'état actuel]"
 ```
 
 ### Étape 5 : Générer les actions suggérées
 
 Logique de suggestion :
 
-| Condition | Action suggeree |
+| Condition | Action suggérée |
 |-----------|----------------|
-| persona.md contient `[A CONFIGURER]` | "Lance `/onboarding` pour configurer ton profil" |
+| persona.md contient `[À CONFIGURER]` | "Lance `/onboarding` pour configurer ton profil" |
 | 0 leads dans le CRM | "Lance `/prospect` pour trouver tes premiers leads" |
 | Leads sans icebreaker | "Lance `/icebreaker` pour générer des messages d'approche" |
 | Google Ads non connecté | "Lance `/google-ads-setup` pour connecter Google Ads" |
@@ -116,7 +122,7 @@ Logique de suggestion :
 ## Règles
 
 - TOUJOURS afficher le dashboard complet, même si des sections sont vides
-- NE PAS bloquer si un MCP optionnel ne repond pas (timeout 5s)
-- TOUJOURS proposer au moins une action suggeree
-- Utiliser des indicateurs visuels clairs : [OK], [A configurer], [Non connecté]
-- Si c'est la première utilisation (tout est `[A CONFIGURER]`), rediriger vers `/onboarding`
+- NE PAS bloquer si un MCP optionnel ne répond pas (timeout 5s)
+- TOUJOURS proposer au moins une action suggérée
+- Utiliser des indicateurs visuels clairs : [OK], [À configurer], [Non connecté]
+- Si c'est la première utilisation (tout est `[À CONFIGURER]`), rediriger vers `/onboarding`

@@ -17,9 +17,11 @@ Système de veille complet qui scanne les meilleures sources internet pour colle
 Aucune configuration requise.
 - WebSearch et WebFetch sont des outils natifs de Claude Code
 - LinkedIn MCP est déjà connecté (optionnel, enrichit la veille)
+- Firecrawl MCP (optionnel) - scraping web avancé, remplace WebFetch quand connecté
+- Apify MCP (optionnel) - scrapers spécialisés pour données structurées
 
 Si l'utilisateur a un ICP/offre configurés :
-- Lire memory/identity/persona.md (section Client Ideal) -> pour contextualiser les opportunités
+- Lire memory/identity/persona.md (section Client Idéal) -> pour contextualiser les opportunités
 - Lire memory/identity/offer.md -> pour identifier les angles pertinents
 ```
 
@@ -97,9 +99,13 @@ Tout ce qui est dans RAPIDE, plus :
 ```
 Tout ce qui est dans APPROFONDIE, plus :
 
-- WebFetch sur les 5-10 meilleurs articles trouvés pour extraire le contenu complet
+- Si Firecrawl connecté : mcp__firecrawl__scrape_url sur les 5-10 meilleurs articles (meilleure extraction que WebFetch)
+- Si Firecrawl non connecté : WebFetch sur les 5-10 meilleurs articles trouvés
 - WebFetch sur les threads Reddit les plus pertinents (top 3)
 - WebFetch sur les posts Substack les plus intéressants
+- Si Apify connecté : mcp__apify__run_actor pour des données structurées :
+  - "apify/google-maps-scraper" si sujet lié à des entreprises locales
+  - "apify/crunchbase-scraper" si sujet lié à des startups/levées de fonds
 - Analyse croisée des sources pour identifier les patterns
 - Recherche de niches : WebSearch("[sujet] underrated OR overlooked OR emerging")
 - Forums spécialisés : WebSearch("site:quora.com OR site:stackoverflow.com [sujet]")

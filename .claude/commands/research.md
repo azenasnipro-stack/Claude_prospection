@@ -1,5 +1,5 @@
 ---
-description: Recherche approfondie d'une entreprise. Profil LinkedIn, posts récents, equipe clé, signaux d'achat. Intelligence commerciale.
+description: Recherche approfondie d'une entreprise. Profil LinkedIn, posts récents, équipe clé, signaux d'achat. Intelligence commerciale.
 ---
 # Research Company - Intelligence commerciale
 
@@ -15,6 +15,7 @@ Recherche approfondie d'une entreprise pour préparer un contact ou analyser un 
 ```
 1. LinkedIn MCP connecté
    Si erreur auth -> mcp__linkedin__close_session() puis retenter
+2. Firecrawl MCP (optionnel) - pour scraper le site web de l'entreprise
 ```
 
 ## Workflow
@@ -27,7 +28,7 @@ Recherche approfondie d'une entreprise pour préparer un contact ou analyser un 
 Donne-moi le nom de l'entreprise (ou l'URL LinkedIn)."
 ```
 
-### Étape 2 : Collecte des donnees
+### Étape 2 : Collecte des données
 
 ```
 1. Profil entreprise :
@@ -38,6 +39,16 @@ Donne-moi le nom de l'entreprise (ou l'URL LinkedIn)."
 
 3. Décision-makers :
    mcp__linkedin__search_people(keywords="[poste cible] [entreprise]")
+
+4. Site web (si Firecrawl connecté) :
+   mcp__firecrawl__scrape_url(url="[site web de l'entreprise]")
+   -> Extraire : page About, page Pricing, page Team, blog récent
+   -> Si site non trouvé via LinkedIn : WebSearch("[entreprise] site officiel")
+
+   mcp__firecrawl__map_url(url="[site web]")
+   -> Lister les pages clés du site pour identifier la structure
+
+   Si Firecrawl non connecté : fallback sur WebFetch(url) pour les pages clés
 ```
 
 ### Étape 3 : Rapport d'intelligence
@@ -48,20 +59,20 @@ Entreprise : [nom]
 
 --- PROFIL ---
 Secteur : [secteur]
-Taille : [nombre employes]
+Taille : [nombre employés]
 Localisation : [siege]
 Site web : [url]
 Description : [résumé en 2-3 lignes]
 
---- ACTIVITE RECENTE ---
+--- ACTIVITE RÉCENTE ---
 Derniers posts LinkedIn :
-1. [date] : [résumé du post] ([X] reactions)
-2. [date] : [résumé du post] ([X] reactions)
-3. [date] : [résumé du post] ([X] reactions)
+1. [date] : [résumé du post] ([X] réactions)
+2. [date] : [résumé du post] ([X] réactions)
+3. [date] : [résumé du post] ([X] réactions)
 
-Themes récurrents : [themes identifies]
+Thèmes récurrents : [thèmes identifies]
 
---- EQUIPE CLE ---
+--- ÉQUIPE CLE ---
 | Nom | Poste | Pertinence |
 |-----|-------|------------|
 | [nom 1] | [poste] | [haute/moyenne] |
@@ -71,8 +82,15 @@ Themes récurrents : [themes identifies]
 --- RECRUTEMENT ---
 Postes ouverts : [X]
 Postes notables :
-- [poste 1] -> [signal : croissance, nouveau departement, etc.]
+- [poste 1] -> [signal : croissance, nouveau département, etc.]
 - [poste 2] -> [signal]
+
+--- SITE WEB (si Firecrawl connecté) ---
+Offre : [résumé de l'offre principale]
+Pricing : [grille tarifaire si disponible]
+Équipe : [membres clés listés sur le site]
+Blog : [derniers articles et thèmes]
+Tech stack : [technologies identifiées]
 
 --- SIGNAUX D'ACHAT ---
 [Si recrutement actif] : Croissance -> besoin potentiel de [ton offre]
@@ -80,8 +98,8 @@ Postes notables :
 [Si changement de direction] : Nouveau [poste] -> possible revision des fournisseurs
 [Si levée de fonds] : Budget disponible pour investir
 
---- ANGLE D'APPROCHE RECOMMANDE ---
-Sujet : [sujet pertinent base sur l'activité recente]
+--- ANGLE D'APPROCHE RECOMMANDÉ ---
+Sujet : [sujet pertinent base sur l'activité récente]
 Hook : [accroche personnalisée]
 Timing : [pourquoi maintenant]"
 ```
@@ -104,5 +122,5 @@ e) Sauvegarder pour plus tard"
 - TOUJOURS identifier les signaux d'achat
 - TOUJOURS proposer un angle d'approche personnalisé
 - En cas d'erreur LinkedIn, close_session et retenter UNE fois
-- NE PAS inventer d'informations non trouvees sur LinkedIn
+- NE PAS inventer d'informations non trouvées sur LinkedIn
 - Indiquer clairement quand une info n'est pas disponible

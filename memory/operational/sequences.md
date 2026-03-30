@@ -1,7 +1,7 @@
-# Sequences
+# Séquences
 
-> Sequences multi-touch (LinkedIn, email, relances)
+> Séquences multi-touch (LinkedIn, email, relances)
 
-## Sequences actives
+## Séquences actives
 
-Aucune sequence configuree. Utilise `/sequence` pour en créer.
+Aucune séquence configurée. Utilise `/sequence` pour en créer.

@@ -1,5 +1,5 @@
 ---
-description: Créer ou modifier une campagne Meta Ads (Facebook/Instagram). Objectif, budget, placement, planning, structure complete.
+description: Créer ou modifier une campagne Meta Ads (Facebook/Instagram). Objectif, budget, placement, planning, structure complète.
 ---
 # Meta Campaign
 
@@ -18,7 +18,7 @@ Créer ou modifier une campagne Meta Ads (Facebook/Instagram).
 
 2. Lire memory/operational/ads-config.md -> Ad Account ID
 3. Lire memory/identity/offer.md -> offre, prix
-4. Lire memory/identity/persona.md (section Client Ideal) -> audience cible
+4. Lire memory/identity/persona.md (section Client Idéal) -> audience cible
 5. Lire memory/identity/brand.md -> identité visuelle
 ```
 
@@ -33,7 +33,7 @@ Question 1 : Quel est l'objectif ?
 a) LEADS - Générer des leads (formulaires, appels)
 b) SALES - Vendre un produit/service (e-commerce)
 c) TRAFFIC - Envoyer du trafic vers ton site
-d) AWARENESS - Faire connaitre ta marque
+d) AWARENESS - Faire connaître ta marque
 e) ENGAGEMENT - Booster l'engagement (likes, commentaires)
 f) APP_PROMOTION - Promouvoir une app
 
@@ -45,9 +45,9 @@ a) Continue (pas de date de fin)
 b) 7 jours (test rapide)
 c) 14 jours (recommandé pour un premier test)
 d) 30 jours
-e) Personnalise
+e) Personnalisé
 
-Question 4 : Ou diffuser ?
+Question 4 : Où diffuser ?
 a) Facebook + Instagram (recommandé)
 b) Facebook uniquement
 c) Instagram uniquement
@@ -59,24 +59,24 @@ d) Audience Network aussi"
 ```
 "Voici la structure que je te propose :
 
-CAMPAGNE : [Nom base sur l'offre]
+CAMPAGNE : [Nom basé sur l'offre]
 - Objectif : [objectif choisi]
-- Budget : [X] EUR/jour ([X] EUR/mois estime)
+- Budget : [X] EUR/jour ([X] EUR/mois estimé)
 - Durée : [dates]
 - Optimisation : [selon objectif]
 
 AD SET 1 : [Audience principale]
 - Audience : [description - voir /meta-targeting]
 - Placements : [automatiques ou spécifiques]
-- Age : [tranche d'age]
-- Localisation : [zone geo]
+- Âge : [tranche d'âge]
+- Localisation : [zone géo]
 
 AD SET 2 : [Audience test] (optionnel)
 - Audience lookalike ou intérêts différents
 - Même budget pour A/B test
 
 ANNONCES : 3-5 variantes par ad set
-- Mix de formats (image, carousel, video)
+- Mix de formats (image, carousel)
 
 Ça te convient ? Tu veux modifier quelque chose ?"
 ```
@@ -90,15 +90,15 @@ Sinon, utiliser les audiences existantes :
 ```
 AUDIENCE DE L'AD SET 1 :
 - Type : [Custom / Lookalike / Interests]
-- Taille estimee : [X] personnes
+- Taille estimée : [X] personnes
 - Localisation : [zone]
-- Age : [min]-[max]
+- Âge : [min]-[max]
 - Genre : [Tous / Homme / Femme]
-- Interets : [liste]
+- Intérêts : [liste]
 - Exclusions : [liste]
 ```
 
-### Étape 4 : Creatives (annonces)
+### Étape 4 : Créatives (annonces)
 
 Vérifier si des visuels existent dans `generated/` ou Airtable table Visuels.
 Vérifier si des textes existent via `/ad-copy`.
@@ -108,13 +108,13 @@ Si rien n'existe :
 ```
 "Tu n'as pas encore de visuels ni de textes pub.
 
-Je te recommandé :
+Je te recommande :
 1. /brief : définir ton identité visuelle
 2. /ad-copy : écrire les textes (primary text, headline, description)
 3. /visuel : générer les visuels publicitaires
 
-Ou je peux générer les textes maintenant et tu ajouteras les visuels apres.
-Que preferes-tu ?"
+Ou je peux générer les textes maintenant et tu ajouteras les visuels après.
+Que préfères-tu ?"
 ```
 
 Si les textes/visuels existent :
@@ -128,7 +128,7 @@ ANNONCE 1 (Image - Bénéfice direct) :
 - CTA : [Learn More / Sign Up / Get Offer / Book Now / Shop Now]
 - URL : [landing page]
 
-ANNONCE 2 (Carousel - Étapes/Benefices) :
+ANNONCE 2 (Carousel - Étapes/Bénéfices) :
 - Cards : [3-5 images]
 - Primary text : "[texte commun]"
 - Card headlines : "[titre 1]", "[titre 2]", "[titre 3]"
@@ -148,22 +148,22 @@ ANNONCE 3 (Image - Social proof) :
 
 CAMPAGNE : [nom]
 - Objectif : [objectif]
-- Budget : [X] EUR/jour ([X] EUR/mois estime)
+- Budget : [X] EUR/jour ([X] EUR/mois estimé)
 - Durée : [dates ou continue]
 - Placements : [Facebook + Instagram / ...]
 
 AD SET 1 : [nom audience]
-- Audience : [description resumee]
+- Audience : [description résumée]
 - Taille : ~[X] personnes
 
 ANNONCES : [nombre] variantes
 - Formats : [image, carousel, ...]
 
-COUT ESTIME :
+COÛT ESTIMÉ :
 - Budget mensuel : ~[X] EUR
-- CPM estime : 5-15 EUR (selon audience)
-- Clics estimes/mois : ~[X]
-- Coût/clic estime : [X] EUR
+- CPM estimé : 5-15 EUR (selon audience)
+- Clics estimés/mois : ~[X]
+- Coût/clic estimé : [X] EUR
 
 Tu confirmes la création ?"
 ```
@@ -203,7 +203,7 @@ mcp__airtable__create_record(
     "Statut": "Active",
     "Budget": budget_mensuel,
     "Date debut": date_du_jour,
-    "Notes": resume_complet
+    "Notes": résumé_complet
   }
 )
 ```
@@ -215,11 +215,11 @@ mcp__airtable__create_record(
 
 Pour l'activer :
 a) Activer maintenant
-b) Garder en pause (je verifierai les visuels d'abord)
+b) Garder en pause (je vérifierai les visuels d'abord)
 
 IMPORTANT :
 - Les premières 24-48h sont la 'learning phase' de Meta
-- Ne touche a RIEN pendant 3-5 jours
+- Ne touche à RIEN pendant 3-5 jours
 - Meta a besoin de ~50 conversions pour optimiser
 
 Prochaines étapes :
@@ -230,12 +230,12 @@ Prochaines étapes :
 
 ## Règles
 
-- TOUJOURS afficher le budget MENSUEL estime
+- TOUJOURS afficher le budget MENSUEL estimé
 - TOUJOURS créer en mode PAUSE d'abord (l'utilisateur active manuellement)
 - TOUJOURS créer minimum 3 variantes d'annonces
 - TOUJOURS rappeler la learning phase (3-5 jours, ~50 conversions)
 - Les budgets sont en CENTIMES dans l'API (multiplier par 100)
 - TOUJOURS logger la campagne dans Airtable
 - TOUJOURS vérifier que les visuels existent avant de créer les annonces
-- NE PAS toucher a une campagne dans les 48h suivant le lancement
+- NE PAS toucher à une campagne dans les 48h suivant le lancement
 - TOUJOURS proposer de créer les visuels/textes si manquants
