@@ -1,28 +1,29 @@
-# GTM Growth Brain - Index Memoire
+# Claude Growth OS - Index Mémoire
 
 > Ce fichier est lu a CHAQUE debut de session. Il donne le contexte rapide.
 
-## Etat du setup
+## État du setup
 
 - [ ] Onboarding complete
-- [ ] Identite configuree (persona.md, icp.md, brand.md, offer.md)
-- [ ] CRM Airtable cree
-- [ ] Google Ads connecte (optionnel)
-- [ ] Meta Ads connecte (optionnel)
-- [ ] Brief creatif defini
-- [ ] OPENROUTER_API_KEY configuree (recommande - visuels et videos IA)
+- [ ] Identité configuree (persona.md, brand.md, offer.md)
+- [ ] CRM Airtable créé
+- [ ] Google Ads connecté (optionnel)
+- [ ] Meta Ads connecté (optionnel)
+- [ ] Brief créatif défini
+- [ ] OPENROUTER_API_KEY configuree (recommandé - visuels et videos IA)
 - [ ] gws configure (optionnel - cold email via Gmail)
 
-## Fichiers memoire actifs
+## Fichiers mémoire actifs
 
-| Fichier | Derniere MAJ | Statut |
+| Fichier | Dernière MAJ | Statut |
 |---------|-------------|--------|
 | identity/persona.md | - | A configurer |
-| identity/icp.md | - | A configurer |
 | identity/brand.md | - | A configurer |
 | identity/offer.md | - | A configurer |
 | operational/config.md | - | A configurer |
 | operational/ads-config.md | - | A configurer |
+| knowledge/frameworks.md | - | Référence |
+| knowledge/lessons.md | - | Vide |
 
 ## Contexte rapide
 
@@ -32,6 +33,6 @@ Aucun contexte pour le moment. Lance `/onboarding` pour commencer.
 
 Aucun apprentissage enregistre.
 
-## Prochaines actions suggerees
+## Prochaines actions suggérées
 
 1. Lancer `/onboarding` pour configurer le projet

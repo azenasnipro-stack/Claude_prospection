@@ -32,7 +32,7 @@ shallow depth of field, authentic and confident expression,
 brand colors [couleurs], editorial photography style
 ```
 
-### Equipe en reunion
+### Equipe en réunion
 ```
 Diverse team of professionals in a bright modern office,
 collaborative meeting around a table with laptops,
@@ -78,7 +78,7 @@ modern tech aesthetic, clean and premium feel
 
 ---
 
-## Categorie 4 : Typographiques (Ideogram recommande)
+## Categorie 4 : Typographiques (Ideogram recommandé)
 
 ### Citation / Stat
 ```
@@ -111,7 +111,7 @@ modern advertising design, minimal
 
 ## Modificateurs de variation
 
-Ajouter ces modificateurs pour creer des variations dans `/visuel-batch` :
+Ajouter ces modificateurs pour créer des variations dans `/visuel-batch` :
 
 ### Eclairage
 - `golden hour warm lighting`
@@ -136,9 +136,9 @@ Ajouter ces modificateurs pour creer des variations dans `/visuel-batch` :
 
 ---
 
-## Recommandations par modele
+## Recommandations par modèle
 
-| Modele | Meilleur pour | Eviter |
+| Modèle | Meilleur pour | Éviter |
 |--------|--------------|--------|
 | flux-2-pro | Photos realistes, lifestyle, produits | Texte dans l'image |
 | recraft-v4 | Design graphique, illustrations, marque | Photos realistes |

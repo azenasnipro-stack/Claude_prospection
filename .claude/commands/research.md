@@ -1,25 +1,25 @@
 ---
-description: Recherche approfondie d'une entreprise. Profil LinkedIn, posts recents, equipe cle, signaux d'achat. Intelligence commerciale.
+description: Recherche approfondie d'une entreprise. Profil LinkedIn, posts récents, equipe clé, signaux d'achat. Intelligence commerciale.
 ---
 # Research Company - Intelligence commerciale
 
-Recherche approfondie d'une entreprise pour preparer un contact ou analyser un prospect.
+Recherche approfondie d'une entreprise pour préparer un contact ou analyser un prospect.
 
 ## Quand activer
 
 - L'utilisateur tape `/research`
-- L'utilisateur veut des informations detaillees sur une entreprise
+- L'utilisateur veut des informations détaillées sur une entreprise
 
-## Pre-requis
+## Prérequis
 
 ```
-1. LinkedIn MCP connecte
+1. LinkedIn MCP connecté
    Si erreur auth -> mcp__linkedin__close_session() puis retenter
 ```
 
 ## Workflow
 
-### Etape 1 : Cible
+### Étape 1 : Cible
 
 ```
 "Quelle entreprise tu veux analyser ?
@@ -27,20 +27,20 @@ Recherche approfondie d'une entreprise pour preparer un contact ou analyser un p
 Donne-moi le nom de l'entreprise (ou l'URL LinkedIn)."
 ```
 
-### Etape 2 : Collecte des donnees
+### Étape 2 : Collecte des donnees
 
 ```
 1. Profil entreprise :
    mcp__linkedin__get_company_profile(company_name, sections="posts,jobs")
 
-2. Posts recents :
+2. Posts récents :
    mcp__linkedin__get_company_posts(company_name)
 
-3. Decision-makers :
+3. Décision-makers :
    mcp__linkedin__search_people(keywords="[poste cible] [entreprise]")
 ```
 
-### Etape 3 : Rapport d'intelligence
+### Étape 3 : Rapport d'intelligence
 
 ```
 "=== RAPPORT D'INTELLIGENCE ===
@@ -51,15 +51,15 @@ Secteur : [secteur]
 Taille : [nombre employes]
 Localisation : [siege]
 Site web : [url]
-Description : [resume en 2-3 lignes]
+Description : [résumé en 2-3 lignes]
 
 --- ACTIVITE RECENTE ---
 Derniers posts LinkedIn :
-1. [date] : [resume du post] ([X] reactions)
-2. [date] : [resume du post] ([X] reactions)
-3. [date] : [resume du post] ([X] reactions)
+1. [date] : [résumé du post] ([X] reactions)
+2. [date] : [résumé du post] ([X] reactions)
+3. [date] : [résumé du post] ([X] reactions)
 
-Themes recurrents : [themes identifies]
+Themes récurrents : [themes identifies]
 
 --- EQUIPE CLE ---
 | Nom | Poste | Pertinence |
@@ -76,33 +76,33 @@ Postes notables :
 
 --- SIGNAUX D'ACHAT ---
 [Si recrutement actif] : Croissance -> besoin potentiel de [ton offre]
-[Si posts sur un sujet lie] : Interet pour [sujet] -> opportunite
+[Si posts sur un sujet lie] : Intérêt pour [sujet] -> opportunité
 [Si changement de direction] : Nouveau [poste] -> possible revision des fournisseurs
-[Si levee de fonds] : Budget disponible pour investir
+[Si levée de fonds] : Budget disponible pour investir
 
 --- ANGLE D'APPROCHE RECOMMANDE ---
-Sujet : [sujet pertinent base sur l'activite recente]
-Hook : [accroche personnalisee]
+Sujet : [sujet pertinent base sur l'activité recente]
+Hook : [accroche personnalisée]
 Timing : [pourquoi maintenant]"
 ```
 
-### Etape 4 : Actions
+### Étape 4 : Actions
 
 ```
 "Que veux-tu faire avec ces infos ?
 
-a) Contacter un decision-maker -> /icebreaker [nom]
+a) Contacter un décision-maker -> /icebreaker [nom]
 b) Ajouter l'entreprise et les contacts au CRM -> /crm
 c) Analyser un concurrent de cette entreprise -> /research
 d) Chercher d'autres entreprises similaires -> /prospect
 e) Sauvegarder pour plus tard"
 ```
 
-## Regles
+## Règles
 
-- TOUJOURS collecter profil + posts + decision-makers
+- TOUJOURS collecter profil + posts + décision-makers
 - TOUJOURS identifier les signaux d'achat
-- TOUJOURS proposer un angle d'approche personnalise
+- TOUJOURS proposer un angle d'approche personnalisé
 - En cas d'erreur LinkedIn, close_session et retenter UNE fois
 - NE PAS inventer d'informations non trouvees sur LinkedIn
 - Indiquer clairement quand une info n'est pas disponible

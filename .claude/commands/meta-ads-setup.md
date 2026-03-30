@@ -1,5 +1,5 @@
 ---
-description: Guide pas a pas pour connecter Meta Ads (Facebook/Instagram) au GTM Growth Brain. Verification du MCP, configuration Pipeboard, premier test.
+description: Guide pas à pas pour connecter Meta Ads (Facebook/Instagram) à Claude Growth OS. Vérification du MCP, configuration Pipeboard, premier test.
 ---
 # Meta Ads Setup
 
@@ -8,20 +8,20 @@ Guide de connexion et configuration de Meta Ads (Facebook/Instagram).
 ## Quand activer
 
 - L'utilisateur tape `/meta-ads-setup`
-- L'utilisateur veut connecter Meta Ads pour la premiere fois
+- L'utilisateur veut connecter Meta Ads pour la première fois
 
 ## Workflow
 
-### Etape 1 : Verifier le MCP
+### Étape 1 : Vérifier le MCP
 
 ```
 Tester un appel Meta Ads (ex: lister les campagnes ou infos compte).
 
-Si OK -> "Meta Ads est connecte ! Je vois ton compte."
+Si OK -> "Meta Ads est connecté ! Je vois ton compte."
 Si erreur -> Passer a l'etape 2
 ```
 
-### Etape 2 : Guide de configuration
+### Étape 2 : Guide de configuration
 
 ```
 "Pour connecter Meta Ads, tu as besoin de 3 choses :
@@ -33,11 +33,11 @@ Si erreur -> Passer a l'etape 2
 
 2. TOKEN D'ACCES META
    -> Va sur https://developers.facebook.com/tools/explorer/
-   -> Genere un token avec les permissions :
+   -> Généré un token avec les permissions :
      - ads_read
      - ads_management
      - business_management
-   -> Pour un token longue duree :
+   -> Pour un token longue durée :
      Echange le token court via l'API Graph
      (un token court expire en 1h, un long en 60 jours)
 
@@ -45,12 +45,12 @@ Si erreur -> Passer a l'etape 2
    -> Va sur https://pipeboard.co
    -> Cree un compte (gratuit pour commencer)
    -> Connecte ton compte Meta
-   -> Copie ta cle API Pipeboard
+   -> Copie ta clé API Pipeboard
 
-Tu as tout ca ? Donne-moi les infos et je configure."
+Tu as tout ça ? Donne-moi les infos et je configure."
 ```
 
-### Etape 3 : Configurer
+### Étape 3 : Configurer
 
 Mettre a jour `memory/operational/ads-config.md` section Meta Ads :
 
@@ -61,74 +61,74 @@ Mettre a jour `memory/operational/ads-config.md` section Meta Ads :
 - Statut : Connecte
 - Date de connexion : [date]
 - Pages Facebook : [liste des pages]
-- Pixel ID : [si installe]
+- Pixel ID : [si installé]
 ```
 
-### Etape 4 : Tester la connexion
+### Étape 4 : Tester la connexion
 
 ```
 1. Lister les campagnes existantes
-   -> Verifier que le compte est accessible
+   -> Vérifier que le compte est accessible
 
-2. Verifier les pages Facebook associees
-   -> Necessaire pour creer des publicites
+2. Vérifier les pages Facebook associees
+   -> Necessaire pour créer des publicites
 
-3. Verifier le Pixel (si installe)
+3. Vérifier le Pixel (si installé)
    -> Necessaire pour le tracking des conversions
 
-4. Afficher le resultat :
+4. Afficher le résultat :
    "Connexion reussie !
 
    Compte : [nom du compte]
    Ad Account ID : [id]
    Pages Facebook : [nombre]
-   Pixel : [installe/pas installe]
+   Pixel : [installé/pas installé]
    Campagnes actives : [nombre]
-   Depense 7 derniers jours : [montant] EUR
+   Dépense 7 derniers jours : [montant] EUR
 
-   Tu es pret a utiliser Meta Ads !"
+   Tu es prêt a utiliser Meta Ads !"
 ```
 
-### Etape 5 : Verifier le Pixel (optionnel)
+### Étape 5 : Vérifier le Pixel (optionnel)
 
 ```
 "Le Pixel Meta est essentiel pour tracker les conversions.
 
-As-tu un Pixel installe sur ton site ?
-a) Oui, il est installe
+As-tu un Pixel installé sur ton site ?
+a) Oui, il est installé
 b) Non, je n'en ai pas
 c) Je ne sais pas
 
 Si non/ne sais pas :
-'Je te recommande d'installer le Pixel Meta avant de lancer des campagnes.
+'Je te recommandé d'installer le Pixel Meta avant de lancer des campagnes.
 Voici comment faire :
 1. Va dans Events Manager (https://business.facebook.com/events_manager)
 2. Cree un nouveau Pixel
 3. Installe le code sur ton site (dans le <head>)
 4. Verifie avec l'extension Chrome 'Meta Pixel Helper'
 
-Sans Pixel, tu peux quand meme lancer des campagnes pour du trafic,
+Sans Pixel, tu peux quand même lancer des campagnes pour du trafic,
 mais tu ne pourras pas mesurer les conversions.'"
 ```
 
-### Etape 6 : Prochaines etapes
+### Étape 6 : Prochaines étapes
 
 ```
-"Meta Ads est connecte !
+"Meta Ads est connecté !
 
 Tu peux maintenant :
-- /meta-campaign : creer ta premiere campagne Facebook/Instagram
-- /meta-targeting : definir tes audiences
+- /meta-campaign : créer ta première campagne Facebook/Instagram
+- /meta-targeting : définir tes audiences
 - /meta-perf : voir les performances de tes campagnes
-- /brief : definir ton identite visuelle pour les publicites"
+- /brief : définir ton identité visuelle pour les publicites"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS guider pas a pas
 - NE JAMAIS stocker les tokens dans un fichier visible
 - Les credentials doivent etre dans .mcp.json ou via Pipeboard
 - TOUJOURS tester la connexion apres configuration
-- TOUJOURS verifier si le Pixel est installe
+- TOUJOURS vérifier si le Pixel est installé
 - Les budgets Meta sont en centimes (multiplier par 100 pour envoyer)
 - Rappeler que les tokens Meta expirent (60 jours max)

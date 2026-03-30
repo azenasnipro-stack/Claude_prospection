@@ -34,6 +34,10 @@
       "command": "npx",
       "args": ["-y", "@anthropic-ai/gws-mcp"],
       "env": {}
+    },
+    "canva": {
+      "type": "url",
+      "url": "https://mcp.canva.com/sse"
     }
   }
 }

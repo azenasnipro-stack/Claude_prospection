@@ -1,43 +1,43 @@
 ---
-description: Enrichir les leads existants avec des donnees LinkedIn detaillees - profil complet, posts recents, infos entreprise. Met a jour le CRM.
+description: Enrichir les leads existants avec des donnees LinkedIn détaillées - profil complet, posts récents, infos entreprise. Met a jour le CRM.
 ---
 # Enrichissement des Leads
 
-Enrichit les leads du CRM avec des donnees LinkedIn detaillees.
+Enrichit les leads du CRM avec des donnees LinkedIn détaillées.
 
 ## Quand activer
 
 - L'utilisateur tape `/enrich`
 - L'utilisateur demande de completer les infos d'un ou plusieurs leads
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/operational/config.md
-   - Extraire Base ID, Table Leads ID
+   - Extraire Base ID, Table Contacts ID
 
-2. Verifier qu'il y a des leads dans le CRM
+2. Vérifier qu'il y a des leads dans le CRM
    - mcp__airtable__list_records(baseId, tableId, maxRecords=5)
    - Si aucun lead -> "Ton CRM est vide. Lance /prospect d'abord."
 ```
 
 ## Workflow
 
-### Etape 1 : Selectionner les leads a enrichir
+### Étape 1 : Selectionner les leads a enrichir
 
 ```
 "Quels leads tu veux enrichir ?
 
-a) Les [X] leads sans donnees detaillees (recommande)
+a) Les [X] leads sans donnees détaillées (recommandé)
 b) Les leads 'Nouveau' uniquement
-c) Un lead specifique (donne-moi le nom)
+c) Un lead spécifique (donne-moi le nom)
 d) Tous les leads (attention : prend du temps)
 
 Note : l'enrichissement scrape le profil LinkedIn complet + les posts de l'entreprise.
-Je recommande de faire 10-15 leads par session."
+Je recommandé de faire 10-15 leads par session."
 ```
 
-### Etape 2 : Recuperer les leads du CRM
+### Étape 2 : Récupérer les leads du CRM
 
 ```
 Selon le choix :
@@ -47,7 +47,7 @@ c) filterByFormula = SEARCH("nom", {Nom complet})
 d) Pas de filtre (limiter a 15)
 ```
 
-### Etape 3 : Enrichir chaque lead
+### Étape 3 : Enrichir chaque lead
 
 Pour chaque lead, dans l'ordre :
 
@@ -57,13 +57,13 @@ Si LinkedIn URL disponible :
   mcp__linkedin__get_person_profile(url=linkedin_url)
 Sinon :
   mcp__linkedin__search_people(keywords="prenom nom entreprise")
-  Prendre le premier resultat pertinent
+  Prendre le premier résultat pertinent
 ```
 
 Extraire :
 - Titre complet et description
 - Localisation precise
-- Secteur d'activite
+- Secteur d'activité
 - Nombre de connexions
 - Headline / bio
 - Experience recente
@@ -82,14 +82,14 @@ Extraire :
 - Localisation siege
 ```
 
-**3c. Posts recents de l'entreprise :**
+**3c. Posts récents de l'entreprise :**
 ```
 mcp__linkedin__get_company_posts(company_name=entreprise)
 
 Extraire :
 - 3-5 derniers posts
 - Themes recurents
-- Annonces recentes (levee de fonds, recrutement, lancement produit)
+- Annonces récentes (levée de fonds, recrutement, lancement produit)
 ```
 
 **En cas d'erreur `authentication_failed` :**
@@ -100,9 +100,9 @@ Extraire :
 4. Si echec persistant : noter le lead comme "non enrichi" et continuer
 ```
 
-### Etape 4 : Generer le resume enrichi
+### Étape 4 : Générer le résumé enrichi
 
-Pour chaque lead, creer un resume structure :
+Pour chaque lead, créer un résumé structure :
 
 ```
 RESUME ENRICHI - [Nom complet]
@@ -110,12 +110,12 @@ RESUME ENRICHI - [Nom complet]
 - Entreprise : [nom] ([taille], [secteur])
 - Localisation : [ville, pays]
 - Bio : [headline LinkedIn]
-- Contexte : [2-3 phrases resume des infos cles]
-- Signaux d'achat : [evenements recents pertinents]
+- Contexte : [2-3 phrases résumé des infos clés]
+- Signaux d'achat : [evenements récents pertinents]
 - Points d'accroche : [3 elements pour personnaliser un message]
 ```
 
-### Etape 5 : Mettre a jour le CRM
+### Étape 5 : Mettre a jour le CRM
 
 ```
 Pour chaque lead enrichi :
@@ -134,10 +134,10 @@ Pour chaque lead enrichi :
   )
 ```
 
-### Etape 6 : Rapport d'enrichissement
+### Étape 6 : Rapport d'enrichissement
 
 ```
-"Enrichissement termine !
+"Enrichissement terminé !
 
 [X] leads enrichis sur [Y] total :
 
@@ -149,17 +149,17 @@ Pour chaque lead enrichi :
 
 [Z] leads non enrichis (profil introuvable ou erreur)
 
-Prochaines etapes :
+Prochaines étapes :
 - /score : recalculer les scores ICP avec les nouvelles donnees
-- /icebreaker : generer des messages personnalises (les points d'accroche sont prets)
+- /icebreaker : générer des messages personnalisés (les points d'accroche sont prêts)
 - /crm : consulter tes leads enrichis"
 ```
 
-## Regles
+## Règles
 
 - LIMITER a 15 leads par session (rate limiting LinkedIn)
 - TOUJOURS faire close_session en cas d'erreur auth
 - NE PAS ecraser les notes existantes (les ajouter en dessous)
-- TOUJOURS afficher les resultats a l'utilisateur
+- TOUJOURS afficher les résultats a l'utilisateur
 - PRIORISER les leads avec score ICP eleve pour l'enrichissement
-- NOTER les signaux d'achat (changement de poste, levee de fonds, recrutement)
+- NOTER les signaux d'achat (changement de poste, levée de fonds, recrutement)

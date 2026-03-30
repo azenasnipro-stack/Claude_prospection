@@ -4,4 +4,4 @@
 
 ## Sequences actives
 
-Aucune sequence configuree. Utilise `/sequence` pour en creer.
+Aucune sequence configuree. Utilise `/sequence` pour en créer.

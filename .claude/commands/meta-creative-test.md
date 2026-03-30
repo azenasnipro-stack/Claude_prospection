@@ -1,76 +1,76 @@
 ---
-description: A/B test de creatives Meta Ads. Generer visuels, deployer les variantes, mesurer les performances, identifier le gagnant.
+description: A/B test de créatives Meta Ads. Générer visuels, deployer les variantes, mesurer les performances, identifier le gagnant.
 ---
 # Meta Creative Test - A/B Test de Creatives
 
-Tester systematiquement differentes creatives pour trouver les gagnantes.
+Tester systematiquement différentes créatives pour trouver les gagnantes.
 
 ## Quand activer
 
 - L'utilisateur tape `/meta-creative-test`
-- L'utilisateur veut tester differentes publicites Meta
+- L'utilisateur veut tester différentes publicites Meta
 
-## Pre-requis
+## Prérequis
 
 ```
-1. Verifier Meta Ads connecte
-   Si erreur -> "Meta Ads n'est pas connecte. Lance /meta-ads-setup d'abord."
+1. Vérifier Meta Ads connecté
+   Si erreur -> "Meta Ads n'est pas connecté. Lance /meta-ads-setup d'abord."
 
 2. Au moins 1 campagne active
-3. Lire memory/identity/brand.md -> identite visuelle
+3. Lire memory/identity/brand.md -> identité visuelle
 4. Lire memory/identity/offer.md -> proposition de valeur
 ```
 
 ## Workflow
 
-### Etape 1 : Strategie de test
+### Étape 1 : Stratégie de test
 
 ```
-"On va tester des creatives pour trouver ce qui fonctionne le mieux.
+"On va tester des créatives pour trouver ce qui fonctionne le mieux.
 
 Qu'est-ce que tu veux tester ?
-a) VISUELS : meme texte, differentes images
-b) TEXTES : meme image, differents textes
+a) VISUELS : même texte, différentes images
+b) TEXTES : même image, différents textes
 c) FORMATS : image vs carousel vs video
-d) ANGLES : differents messages (benefice vs probleme vs social proof)
-e) TOUT : test complet (je genere les variantes)"
+d) ANGLES : différents messages (bénéfice vs problème vs social proof)
+e) TOUT : test complet (je généré les variantes)"
 ```
 
-### Etape 2 : Definir les variantes
+### Étape 2 : Définir les variantes
 
 **TEST VISUELS :**
 ```
-"Je vais generer 3-5 variantes visuelles. Meme texte, images differentes.
+"Je vais générer 3-5 variantes visuelles. Même texte, images différentes.
 
 VARIANTE A : [Style photorealiste - situation professionnelle]
 VARIANTE B : [Style graphique - couleurs vives + texte overlay]
 VARIANTE C : [Style minimaliste - fond uni + element central]
 VARIANTE D : [Style lifestyle - utilisation du produit/service]
-VARIANTE E : [Style social proof - avec temoignage/chiffre]
+VARIANTE E : [Style social proof - avec témoignage/chiffre]
 
-Modele recommande : Gemini Flash (gratuit via OpenRouter)
+Modèle recommandé : Gemini Flash (gratuit via OpenRouter)
 
-On genere ?"
+On généré ?"
 ```
 
 **TEST TEXTES :**
 ```
-"3-5 variantes de texte. Meme visuel, messages differents.
+"3-5 variantes de texte. Même visuel, messages différents.
 
-VARIANTE A (Benefice direct) :
-Primary: "[Benefice principal en 1 phrase]"
-Headline: "[Resultat concret]"
+VARIANTE A (Bénéfice direct) :
+Primary: "[Bénéfice principal en 1 phrase]"
+Headline: "[Résultat concret]"
 
-VARIANTE B (Probleme-solution) :
+VARIANTE B (Problème-solution) :
 Primary: "[Question sur la douleur + solution]"
 Headline: "[Comment resoudre]"
 
 VARIANTE C (Social proof) :
-Primary: "[Chiffre ou temoignage + resultat]"
+Primary: "[Chiffre ou témoignage + résultat]"
 Headline: "[Credibilite]"
 
 VARIANTE D (Urgence/FOMO) :
-Primary: "[Offre limitee ou rarete]"
+Primary: "[Offre limitée ou rarete]"
 Headline: "[CTA avec deadline]"
 
 VARIANTE E (Story) :
@@ -81,37 +81,37 @@ Headline: "[Transformation]"
 
 **TEST FORMATS :**
 ```
-"Tester le meme message dans differents formats :
+"Tester le même message dans différents formats :
 
 VARIANTE A : Image statique (1080x1080)
 VARIANTE B : Carousel (3-5 slides)
 VARIANTE C : Video courte (si disponible)
 
-Chaque format avec le meme texte publicitaire."
+Chaque format avec le même texte publicitaire."
 ```
 
-### Etape 3 : Generer les creatives
+### Étape 3 : Générer les créatives
 
 Pour les visuels, utiliser `/visuel-batch` :
 
 ```
 Pour chaque variante visuelle :
-1. Generer le prompt enrichi (basee sur brand.md + brief)
+1. Générer le prompt enrichi (basée sur brand.md + brief)
 2. Appeler OpenRouter via curl (Gemini Flash gratuit)
 3. Sauvegarder dans generated/[campagne]/
 4. Logger dans Airtable table Visuels
 
-"Visuels generes :
+"Visuels générés :
 - Variante A : [apercu] -> generated/[campagne]/test-A.png
 - Variante B : [apercu] -> generated/[campagne]/test-B.png
 - Variante C : [apercu] -> generated/[campagne]/test-C.png
 
-Cout : Gratuit (Gemini Flash)
+Coût : Gratuit (Gemini Flash)
 
 Tu valides ces visuels pour le test ?"
 ```
 
-### Etape 4 : Deployer le test
+### Étape 4 : Deployer le test
 
 ```
 Structure du test :
@@ -126,29 +126,29 @@ ANNONCES :
 - Creative Test C : [description] -> ACTIVE
 
 IMPORTANT :
-- Meme audience pour toutes les variantes (sinon le test est biaise)
+- Même audience pour toutes les variantes (sinon le test est biaise)
 - Budget egal pour chaque variante
 - Minimum 3-5 jours de test
-- Minimum 1000 impressions par variante pour des resultats significatifs
+- Minimum 1000 impressions par variante pour des résultats significatifs
 
 Deploiement :
-1. Creer les ad creatives via mcp__meta-ads__create_ad_creative()
-2. Creer les ads via mcp__meta-ads__create_ad()
-3. Toutes dans le meme ad set
+1. Créer les ad créatives via mcp__meta-ads__create_ad_creative()
+2. Créer les ads via mcp__meta-ads__create_ad()
+3. Toutes dans le même ad set
 
 "Test deploye ! Ne touche a rien pendant 5 jours minimum."
 ```
 
-### Etape 5 : Analyser les resultats (apres 5+ jours)
+### Étape 5 : Analyser les résultats (apres 5+ jours)
 
 ```
 mcp__meta-ads__get_ad_insights() pour chaque variante
 
 "=== RESULTATS DU TEST CREATIVE ===
 
-Periode : [dates] | Duree : [X] jours
+Période : [dates] | Durée : [X] jours
 
-| Variante | Impressions | CTR | CPC | Conv. | Cout/Conv. | ROAS |
+| Variante | Impressions | CTR | CPC | Conv. | Coût/Conv. | ROAS |
 |----------|------------|-----|-----|-------|------------|------|
 | A [desc] | [X] | [X]% | [X] EUR | [X] | [X] EUR | [X]x |
 | B [desc] | [X] | [X]% | [X] EUR | [X] | [X] EUR | [X]x |
@@ -156,7 +156,7 @@ Periode : [dates] | Duree : [X] jours
 
 GAGNANT : Variante [X]
 - Meilleur CTR : +[X]% vs moyenne
-- Meilleur cout/conversion : [X] EUR
+- Meilleur coût/conversion : [X] EUR
 - Confiance : [Haute / Moyenne / A confirmer]
 
 PERDANT : Variante [X]
@@ -168,14 +168,14 @@ APPRENTISSAGE :
 - [Sauvegarder dans memory/knowledge/lessons.md]"
 ```
 
-### Etape 6 : Actions post-test
+### Étape 6 : Actions post-test
 
 ```
 "Recommandations :
 
 1. GARDER : Variante [X] (gagnante) -> augmenter le budget
 2. PAUSER : Variante [X] (perdante) -> arreter
-3. ITERER : Creer 2-3 nouvelles variantes inspirees du gagnant
+3. ITÉRER : Créer 2-3 nouvelles variantes inspirées du gagnant
 
 Nouveau test possible :
 - Garder le visuel gagnant, tester de nouveaux textes
@@ -185,7 +185,7 @@ Nouveau test possible :
 Tu veux lancer un nouveau cycle de test ?"
 ```
 
-### Etape 7 : Logger
+### Étape 7 : Logger
 
 ```
 1. Mettre a jour Airtable (table Visuels) :
@@ -199,19 +199,19 @@ Tu veux lancer un nouveau cycle de test ?"
    - Apprentissage : [insight]"
 ```
 
-### Etape 8 : Suite
+### Étape 8 : Suite
 
 ```
-"Test termine !
+"Test terminé !
 
-Prochaines etapes :
-- /visuel : generer de nouvelles variantes basees sur le gagnant
+Prochaines étapes :
+- /visuel : générer de nouvelles variantes basées sur le gagnant
 - /meta-perf : analyser l'impact sur les performances globales
 - /report : rapport complet
 - /meta-creative-test : lancer un nouveau cycle de test"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS tester UNE variable a la fois (visuels OU textes OU formats)
 - TOUJOURS utiliser la MEME audience pour toutes les variantes
@@ -220,6 +220,6 @@ Prochaines etapes :
 - TOUJOURS mettre a jour le statut des visuels dans Airtable
 - NE PAS modifier un test en cours
 - NE PAS tirer de conclusions avec moins de 500 impressions/variante
-- TOUJOURS confirmer la generation des visuels avant de generer
-- TOUJOURS demander validation des visuels avant deploiement
+- TOUJOURS confirmer la génération des visuels avant de générer
+- TOUJOURS demander validation des visuels avant déploiement
 - Maximum 5 variantes par test (au-dela, le budget est trop dilue)

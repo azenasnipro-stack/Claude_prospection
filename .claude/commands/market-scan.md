@@ -1,26 +1,26 @@
 ---
-description: Scanner un segment de marche pour identifier tendances, acteurs cles, et opportunites. Veille concurrentielle.
+description: Scanner un segment de marche pour identifier tendances, acteurs clés, et opportunités. Veille concurrentielle.
 ---
 # Market Scan - Analyse de marche
 
-Scanner un segment de marche pour tendances, acteurs cles, et opportunites.
+Scanner un segment de marche pour tendances, acteurs clés, et opportunités.
 
 ## Quand activer
 
 - L'utilisateur tape `/market-scan`
 - L'utilisateur veut comprendre un segment de marche
 
-## Pre-requis
+## Prérequis
 
 ```
-1. LinkedIn MCP connecte
-2. Lire memory/identity/icp.md -> pour contextualiser l'analyse
-3. Lire memory/knowledge/competitors.md -> concurrents deja identifies
+1. LinkedIn MCP connecté
+2. Lire memory/identity/persona.md (section Client Ideal) -> pour contextualiser l'analyse
+3. Lire memory/knowledge/competitors.md -> concurrents déjà identifies
 ```
 
 ## Workflow
 
-### Etape 1 : Definir le scan
+### Étape 1 : Définir le scan
 
 ```
 "Quel marche tu veux scanner ?
@@ -28,16 +28,16 @@ Scanner un segment de marche pour tendances, acteurs cles, et opportunites.
 1. Donne-moi le secteur/segment (ex: 'SaaS B2B France', 'coaching entrepreneur')
 2. Zone geographique ? (ex: France, Europe, monde)
 3. Qu'est-ce que tu cherches ?
-   a) Acteurs cles du marche
+   a) Acteurs clés du marche
    b) Tendances et sujets chauds
    c) Opportunites (niches sous-exploitees)
    d) Tout (scan complet)"
 ```
 
-### Etape 2 : Recherche multi-angles
+### Étape 2 : Recherche multi-angles
 
 ```
-1. Recherche d'entreprises cles :
+1. Recherche d'entreprises clés :
    mcp__linkedin__search_people(keywords="founder [secteur]")
    mcp__linkedin__search_people(keywords="CEO [secteur] [zone]")
    mcp__linkedin__search_people(keywords="[secteur] startup")
@@ -47,10 +47,10 @@ Scanner un segment de marche pour tendances, acteurs cles, et opportunites.
    mcp__linkedin__get_company_posts(company_name)
 
 3. Recherche de tendances :
-   Analyser les posts recents des leaders pour identifier les themes recurrents
+   Analyser les posts récents des leaders pour identifier les themes récurrents
 ```
 
-### Etape 3 : Rapport de marche
+### Étape 3 : Rapport de marche
 
 ```
 "=== SCAN MARCHE : [secteur] ===
@@ -82,7 +82,7 @@ Zone : [geographie] | Date : [date]
 --- OPPORTUNITES ---
 
 1. [Opportunite 1] : [niche sous-exploitee ou besoin non couvert]
-   Pourquoi : [justification basee sur les donnees]
+   Pourquoi : [justification basée sur les donnees]
 
 2. [Opportunite 2] : [description]
    Pourquoi : [justification]
@@ -94,46 +94,46 @@ Zone : [geographie] | Date : [date]
 
 --- POSITIONNEMENT RECOMMANDE ---
 
-Base sur ce scan et ton ICP ([resume ICP]) :
+Base sur ce scan et ton ICP ([résumé ICP]) :
 - Differentiation possible : [comment se demarquer]
-- Message cle : [proposition de valeur recommandee]
-- Angle inexploite : [opportunite de positionnement]"
+- Message clé : [proposition de valeur recommandee]
+- Angle inexploite : [opportunité de positionnement]"
 ```
 
-### Etape 4 : Sauvegarder
+### Étape 4 : Sauvegarder
 
 ```
 Sauvegarder dans memory/knowledge/market-insights.md :
 
 ## Scan [secteur] - [date]
-- Acteurs cles : [liste]
+- Acteurs clés : [liste]
 - Tendances : [liste]
 - Opportunites : [liste]
-- Positionnement recommande : [resume]
+- Positionnement recommandé : [résumé]
 
 Mettre a jour memory/knowledge/competitors.md si nouveaux concurrents identifies.
 ```
 
-### Etape 5 : Suite
+### Étape 5 : Suite
 
 ```
-"Scan termine !
+"Scan terminé !
 
-Prochaines etapes :
+Prochaines étapes :
 - /audit : analyser un concurrent en profondeur
 - /positioning : affiner ton positionnement
-- /research : analyser une entreprise specifique
+- /research : analyser une entreprise spécifique
 - /prospect : prospecter dans ce marche
-- /signals : detecter des signaux d'achat"
+- /signals : détecter des signaux d'achat"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS analyser minimum 5 entreprises
-- TOUJOURS identifier les tendances a partir des posts recents
-- TOUJOURS proposer des opportunites actionnables
+- TOUJOURS identifier les tendances a partir des posts récents
+- TOUJOURS proposer des opportunités actionnables
 - TOUJOURS sauvegarder dans market-insights.md et competitors.md
-- Varier les mots-cles LinkedIn (founder, CEO, head of, directeur)
+- Varier les mots-clés LinkedIn (founder, CEO, head of, directeur)
 - En cas d'erreur LinkedIn, close_session et retenter
 - NE PAS inventer d'informations - indiquer clairement les limites des donnees
 - Maximum 10 recherches LinkedIn par scan (rate limiting)

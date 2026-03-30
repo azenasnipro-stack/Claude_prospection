@@ -8,7 +8,7 @@ Sequences email pre-faites pour `/cold-email`.
 
 ### Email 1 - Premier contact (J0)
 ```
-Objet : [Resultat chiffre] pour [type d'entreprise]
+Objet : [Résultat chiffre] pour [type d'entreprise]
 Preheader : [Prenom], [1 phrase accrocheuse]
 
 Bonjour [Prenom],
@@ -16,11 +16,11 @@ Bonjour [Prenom],
 [1 phrase de contexte : pourquoi tu le contactes specifiquement]
 
 En travaillant avec des [profils similaires], on a aide [X] entreprises
-a [resultat concret avec chiffre].
+a [résultat concret avec chiffre].
 
-[1 phrase sur comment ca marche, simplement]
+[1 phrase sur comment ça marche, simplement]
 
-Ca vaudrait le coup d'en discuter 15 min ?
+Ça vaudrait le coup d'en discuter 15 min ?
 
 [Ton prenom]
 [Titre]
@@ -33,7 +33,7 @@ Objet : Re: [Objet du premier email]
 
 [Prenom],
 
-Je ne sais pas si tu as eu le temps de voir mon email precedent.
+Je ne sais pas si tu as eu le temps de voir mon email précédent.
 
 En attendant, voici [une ressource gratuite / un cas client / un article]
 qui pourrait t'etre utile : [lien]
@@ -52,7 +52,7 @@ Objet : Re: [Objet du premier email]
 
 Je ne vais pas t'embeter plus longtemps.
 
-Si [sujet/probleme] devient une priorite, tu sais ou me trouver.
+Si [sujet/problème] devient une priorité, tu sais ou me trouver.
 
 Bonne continuation,
 [Ton prenom]
@@ -71,7 +71,7 @@ Preheader : [Prenom], 30 secondes de ton temps
 
 [Prenom],
 
-Question directe : [question liee a un probleme que tu resous] ?
+Question directe : [question liee a un problème que tu resous] ?
 
 Si oui, j'ai quelque chose qui pourrait t'aider.
 Si non, desolee pour le derangement :)
@@ -87,8 +87,8 @@ Objet : Re: Question rapide sur [sujet]
 
 Pour te donner du contexte sur ma question -
 
-[Client similaire] nous a contactes parce que [probleme].
-En [duree], ils ont obtenu [resultat chiffre].
+[Client similaire] nous a contactes parce que [problème].
+En [durée], ils ont obtenu [résultat chiffre].
 
 15 min pour voir si on peut faire pareil pour toi ?
 
@@ -101,9 +101,9 @@ Objet : Dernier message
 
 [Prenom],
 
-Pas de reponse = pas le bon moment, je comprends.
+Pas de réponse = pas le bon moment, je comprends.
 
-Si [sujet] revient dans tes priorites, reponds juste "interesse"
+Si [sujet] revient dans tes priorités, reponds juste "intéressé"
 et je te renvoie les details.
 
 A bientot peut-etre,
@@ -116,17 +116,17 @@ A bientot peut-etre,
 
 ### Email 1 (J0)
 ```
-Objet : Comment [entreprise connue] a [resultat]
+Objet : Comment [entreprise connue] a [résultat]
 Preheader : Et comment tu peux faire pareil
 
 [Prenom],
 
-[Entreprise connue] avait [probleme commun].
-En [duree], ils ont [resultat avec chiffre].
+[Entreprise connue] avait [problème commun].
+En [durée], ils ont [résultat avec chiffre].
 
 Comment ? [Explication en 2-3 phrases simples]
 
-On fait la meme chose pour des [profils comme le sien].
+On fait la même chose pour des [profils comme le sien].
 
 Dispo pour un echange de 15 min ?
 
@@ -136,7 +136,7 @@ Dispo pour un echange de 15 min ?
 
 ### Email 2 (J+5)
 ```
-Objet : Re: Comment [entreprise connue] a [resultat]
+Objet : Re: Comment [entreprise connue] a [résultat]
 
 [Prenom],
 
@@ -145,26 +145,26 @@ Un autre exemple rapide :
 "[Temoignage client - 1 a 2 phrases]"
 - [Prenom client], [Poste] chez [Entreprise]
 
-Si tu veux le meme resultat, bloque 15 min ici : [lien]
+Si tu veux le même résultat, bloque 15 min ici : [lien]
 
 [Ton prenom]
 ```
 
 ---
 
-## Elements cles
+## Éléments clés
 
 ### Objets qui performent
 - Chiffres concrets : "37% de leads en plus"
 - Questions : "Tu utilises [outil] ?"
 - Prenom : "[Prenom], question rapide"
-- Curiosite : "Une idee pour [son entreprise]"
+- Curiosite : "Une idée pour [son entreprise]"
 - Re: (pour les follow-ups)
 
-### A eviter dans les objets
+### À éviter dans les objets
 - Majuscules : "OFFRE EXCLUSIVE"
-- Spam words : "gratuit", "offre limitee", "urgent"
-- Trop long : max 50 caracteres
+- Spam words : "gratuit", "offre limitée", "urgent"
+- Trop long : max 50 caractères
 
 ### Structure d'un bon cold email
 1. **Accroche** (1 ligne) : pourquoi tu le contactes
@@ -172,7 +172,7 @@ Si tu veux le meme resultat, bloque 15 min ici : [lien]
 3. **Preuve** (1 ligne) : pourquoi te croire
 4. **CTA** (1 ligne) : une seule action claire
 
-### Regles
+### Règles
 - **Max 150 mots** par email (80-120 ideal)
 - **1 seul CTA** par email
 - **Pas de piece jointe** dans le premier email

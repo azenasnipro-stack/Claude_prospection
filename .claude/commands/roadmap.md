@@ -1,38 +1,38 @@
 ---
-description: Generer un plan Go-To-Market sur 90 jours base sur l'ICP, les ressources disponibles, et les objectifs de l'utilisateur.
+description: Générer un plan Go-To-Market sur 90 jours base sur l'ICP, les ressources disponibles, et les objectifs de l'utilisateur.
 ---
-# GTM Roadmap - Plan 90 Jours
+# Growth Roadmap - Plan 90 Jours
 
-Genere un plan Go-To-Market actionnable sur 90 jours.
+Généré un plan Go-To-Market actionnable sur 90 jours.
 
 ## Quand activer
 
-- L'utilisateur tape `/gtm-roadmap`
+- L'utilisateur tape `/roadmap`
 - L'utilisateur demande un plan marketing ou un plan d'action
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/identity/persona.md -> profil utilisateur
-2. Lire memory/identity/icp.md -> client ideal
+2. Lire memory/identity/persona.md (section Client Ideal) -> client ideal
 3. Lire memory/identity/offer.md -> offre et prix
-4. Lire memory/operational/config.md -> MCPs connectes
+4. Lire memory/operational/config.md -> MCPs connectés
 5. Lire memory/operational/campaigns-log.md -> historique (optionnel)
 ```
 
 ## Workflow
 
-### Etape 1 : Comprendre le contexte
+### Étape 1 : Comprendre le contexte
 
 ```
-"Pour creer ton plan GTM 90 jours, j'ai besoin de quelques infos :
+"Pour créer ton plan Growth 90 jours, j'ai besoin de quelques infos :
 
 Question 1 : Quel est ton objectif principal pour les 90 prochains jours ?
-a) Generer mes premiers clients (je demarre)
-b) Augmenter mon nombre de leads qualifies
-c) Lancer mes premieres campagnes publicitaires (Google/Meta)
-d) Scaler ce qui marche deja
-e) Autre (decris)"
+a) Générer mes premiers clients (je demarre)
+b) Augmenter mon nombre de leads qualifiés
+c) Lancer mes premières campagnes publicitaires (Google/Meta)
+d) Scaler ce qui marche déjà
+e) Autre (décris)"
 ```
 
 ```
@@ -51,12 +51,12 @@ c) 5-10h
 d) > 10h (temps plein)"
 ```
 
-### Etape 2 : Generer le plan
+### Étape 2 : Générer le plan
 
-Selon les reponses, generer un plan structure :
+Selon les réponses, générer un plan structure :
 
 ```
-PLAN GTM 90 JOURS - [Nom/Entreprise]
+PLAN Growth 90 JOURS - [Nom/Entreprise]
 Objectif : [objectif]
 Budget : [budget]/mois
 Temps : [temps]/semaine
@@ -65,50 +65,50 @@ Temps : [temps]/semaine
 
 Semaine 1 : Setup
 - [ ] Configurer le CRM (/onboarding)
-- [ ] Definir l'ICP (/icp)
-- [ ] Creer le template icebreaker
-- [ ] Premiere session de prospection (/prospect)
+- [ ] Définir l'ICP (/icp)
+- [ ] Créer le template icebreaker
+- [ ] Première session de prospection (/prospect)
 
 Semaine 2 : Premiers contacts
 - [ ] 2 sessions de prospection (objectif : 80 leads)
 - [ ] Enrichir les top 30 leads (/enrich)
-- [ ] Generer les icebreakers (/icebreaker)
+- [ ] Générer les icebreakers (/icebreaker)
 - [ ] Envoyer les 30 premiers messages
 
 Semaine 3 : Contenu + Relances
 - [ ] Publier 2 posts LinkedIn (/post)
 - [ ] Relancer les leads contactes (/followup)
 - [ ] Nouvelle session de prospection
-- [ ] Analyser les premiers resultats
+- [ ] Analyser les premiers résultats
 
 Semaine 4 : Optimisation
 - [ ] Revue du mois (/weekly)
-- [ ] Ajuster l'ICP selon les resultats
+- [ ] Ajuster l'ICP selon les résultats
 - [ ] Raffiner le template icebreaker
-- [ ] Definir les metriques cles
+- [ ] Définir les métriques clés
 
 === MOIS 2 : ACCELERATION (Semaines 5-8) ===
 
 [Si budget > 0 :]
 Semaine 5 : Lancement Ads
-- [ ] Creer le brief creatif (/brief)
-- [ ] Generer les premiers visuels (/visuel)
+- [ ] Créer le brief créatif (/brief)
+- [ ] Générer les premiers visuels (/visuel)
 - [ ] Configurer Google Ads (/google-ads-setup)
-- [ ] Lancer une premiere campagne test (/google-campaign)
+- [ ] Lancer une première campagne test (/google-campaign)
 
 [Continuer selon contexte...]
 
 === MOIS 3 : SCALE (Semaines 9-12) ===
 
-[Adapter selon les resultats du mois 2...]
+[Adapter selon les résultats du mois 2...]
 
 === METRIQUES CLES ===
 
-| Metrique | Mois 1 | Mois 2 | Mois 3 |
+| Métrique | Mois 1 | Mois 2 | Mois 3 |
 |----------|--------|--------|--------|
-| Leads generes | 150 | 300 | 500 |
+| Leads générés | 150 | 300 | 500 |
 | Leads contactes | 80 | 200 | 350 |
-| Taux de reponse | 15% | 20% | 25% |
+| Taux de réponse | 15% | 20% | 25% |
 | RDV obtenus | 5 | 15 | 30 |
 | Clients signes | 1-2 | 3-5 | 5-10 |
 [Adapter selon offre et prix]
@@ -117,40 +117,40 @@ Semaine 5 : Lancement Ads
 
 Chaque vendredi :
 1. /weekly : revue de la semaine
-2. /dashboard : check des metriques
-3. /memory-save : sauvegarder les lecons
+2. /dashboard : check des métriques
+3. /memory-save : sauvegarder les leçons
 ```
 
-### Etape 3 : Valider et sauvegarder
+### Étape 3 : Valider et sauvegarder
 
 ```
-"Voici ton plan GTM 90 jours. Tu veux :
+"Voici ton plan Growth 90 jours. Tu veux :
 a) Valider tel quel
 b) Ajuster les objectifs
 c) Ajouter/retirer des actions
 d) Changer le rythme"
 ```
 
-Sauvegarder dans `memory/knowledge/frameworks.md` section "Plan GTM Actif".
+Sauvegarder dans `memory/knowledge/frameworks.md` section "Plan Growth Actif".
 
-### Etape 4 : Prochaines etapes
+### Étape 4 : Prochaines étapes
 
 ```
-"Plan sauvegarde ! Pour commencer :
+"Plan sauvegardé ! Pour commencer :
 
-Cette semaine, tes 3 priorites :
+Cette semaine, tes 3 priorités :
 1. [Action 1] -> /[commande]
 2. [Action 2] -> /[commande]
 3. [Action 3] -> /[commande]
 
-Lance la premiere quand tu es pret !"
+Lance la première quand tu es prêt !"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS adapter le plan au budget et au temps disponible
 - TOUJOURS commencer par l'organique avant les ads
-- TOUJOURS inclure des metriques mesurables
+- TOUJOURS inclure des métriques mesurables
 - NE PAS surcharger (max 4-5 actions par semaine pour < 5h/semaine)
 - TOUJOURS inclure le rituel hebdomadaire (/weekly)
-- Les objectifs doivent etre REALISTES (pas 1000 leads la premiere semaine)
+- Les objectifs doivent etre REALISTES (pas 1000 leads la première semaine)

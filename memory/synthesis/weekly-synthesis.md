@@ -1,7 +1,7 @@
-# Synthese Hebdomadaire
+# Synthèse Hebdomadaire
 
-> Generee automatiquement par `/weekly`
+> Générée automatiquement par `/weekly`
 
-## Derniere synthese
+## Dernière synthèse
 
-Aucune synthese generee. Lance `/weekly` pour la premiere.
+Aucune synthèse générée. Lance `/weekly` pour la première.

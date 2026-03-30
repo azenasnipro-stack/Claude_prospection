@@ -1,6 +1,6 @@
 # Frameworks et Methodologies
 
-> Frameworks GTM, marketing, et growth utilises
+> Frameworks marketing et growth utilisés
 
 ## Frameworks actifs
 

@@ -1,5 +1,5 @@
 ---
-description: Analyser les performances des campagnes Meta Ads. CPM, CPC, CTR, ROAS, frequence, breakdown par audience et creative.
+description: Analyser les performances des campagnes Meta Ads. CPM, CPC, CTR, ROAS, fréquence, breakdown par audience et créative.
 ---
 # Meta Performance - Analyse Meta Ads
 
@@ -10,11 +10,11 @@ Analyser les performances des campagnes Meta Ads (Facebook/Instagram).
 - L'utilisateur tape `/meta-perf`
 - L'utilisateur demande les performances de ses campagnes Meta
 
-## Pre-requis
+## Prérequis
 
 ```
-1. Verifier Meta Ads connecte
-   Si erreur -> "Meta Ads n'est pas connecte. Lance /meta-ads-setup d'abord."
+1. Vérifier Meta Ads connecté
+   Si erreur -> "Meta Ads n'est pas connecté. Lance /meta-ads-setup d'abord."
 
 2. Lire memory/operational/ads-config.md -> Ad Account ID
 3. Lire memory/operational/campaigns-log.md -> campagnes actives
@@ -22,21 +22,21 @@ Analyser les performances des campagnes Meta Ads (Facebook/Instagram).
 
 ## Workflow
 
-### Etape 1 : Periode d'analyse
+### Étape 1 : Période d'analyse
 
 ```
 "On va analyser tes performances Meta Ads.
 
-Quelle periode ?
+Quelle période ?
 a) 7 derniers jours
-b) 14 derniers jours (recommande)
+b) 14 derniers jours (recommandé)
 c) 30 derniers jours
 d) Ce mois-ci
 e) Mois dernier
 f) Personnalise (donne-moi les dates)"
 ```
 
-### Etape 2 : Vue d'ensemble du compte
+### Étape 2 : Vue d'ensemble du compte
 
 ```
 mcp__meta-ads__get_account_insights(
@@ -53,28 +53,28 @@ Afficher :
 
 ```
 "=== VUE D'ENSEMBLE META ADS ===
-Periode : [dates]
+Période : [dates]
 
-| Metrique | Valeur |
+| Métrique | Valeur |
 |----------|--------|
-| Depense totale | [X] EUR |
+| Dépense totale | [X] EUR |
 | Impressions | [X] |
 | Portee (Reach) | [X] personnes |
-| Frequence | [X] (fois vues par personne) |
+| Fréquence | [X] (fois vues par personne) |
 | Clics | [X] |
 | CTR | [X]% |
 | CPC | [X] EUR |
 | CPM | [X] EUR |
 | Conversions | [X] |
-| Cout/conversion | [X] EUR |
+| Coût/conversion | [X] EUR |
 | ROAS | [X]x |
 
 ALERTE FREQUENCE :
-- Si frequence > 3 : 'Attention, ton audience voit ta pub trop souvent.
-  Risque de fatigue publicitaire. Pense a rafraichir les creatives.'"
+- Si fréquence > 3 : 'Attention, ton audience voit ta pub trop souvent.
+  Risque de fatigue publicitaire. Pense a rafraichir les créatives.'"
 ```
 
-### Etape 3 : Performance par campagne
+### Étape 3 : Performance par campagne
 
 ```
 mcp__meta-ads__list_campaigns(ad_account_id, fields, filtering)
@@ -88,16 +88,16 @@ Afficher :
 ```
 "=== PERFORMANCE PAR CAMPAGNE ===
 
-| Campagne | Depense | Impressions | Clics | CTR | CPC | Conv. | ROAS |
+| Campagne | Dépense | Impressions | Clics | CTR | CPC | Conv. | ROAS |
 |----------|---------|------------|-------|-----|-----|-------|------|
 | [camp 1] | [X] EUR | [X] | [X] | [X]% | [X] EUR | [X] | [X]x |
 | [camp 2] | [X] EUR | [X] | [X] | [X]% | [X] EUR | [X] | [X]x |
 
-MEILLEURE CAMPAGNE : [nom] (meilleur ROAS ou cout/conversion)
-A SURVEILLER : [nom] (frequence haute ou CTR en baisse)"
+MEILLEURE CAMPAGNE : [nom] (meilleur ROAS ou coût/conversion)
+A SURVEILLER : [nom] (fréquence haute ou CTR en baisse)"
 ```
 
-### Etape 4 : Performance par ad set (audience)
+### Étape 4 : Performance par ad set (audience)
 
 ```
 Pour chaque campagne :
@@ -112,7 +112,7 @@ Afficher :
 
 Campagne : [nom]
 
-| Audience | Depense | Reach | CTR | CPC | Conv. | Cout/Conv. |
+| Audience | Dépense | Reach | CTR | CPC | Conv. | Coût/Conv. |
 |----------|---------|-------|-----|-----|-------|------------|
 | Lookalike 1% | [X] EUR | [X] | [X]% | [X] EUR | [X] | [X] EUR |
 | Interets | [X] EUR | [X] | [X]% | [X] EUR | [X] | [X] EUR |
@@ -122,7 +122,7 @@ MEILLEURE AUDIENCE : [nom] -> Augmenter le budget
 AUDIENCE A COUPER : [nom] -> ROAS insuffisant"
 ```
 
-### Etape 5 : Performance par annonce (creative)
+### Étape 5 : Performance par annonce (créative)
 
 ```
 Pour chaque ad set :
@@ -137,24 +137,24 @@ Afficher :
 
 Ad Set : [nom]
 
-| Annonce | Format | Depense | CTR | CPC | Conv. | Hook rate |
+| Annonce | Format | Dépense | CTR | CPC | Conv. | Hook rate |
 |---------|--------|---------|-----|-----|-------|-----------|
 | [ad 1] | Image | [X] EUR | [X]% | [X] EUR | [X] | [X]% |
 | [ad 2] | Carousel | [X] EUR | [X]% | [X] EUR | [X] | [X]% |
 | [ad 3] | Video | [X] EUR | [X]% | [X] EUR | [X] | [X]% |
 
-MEILLEURE CREATIVE : [nom] (meilleur CTR + cout/conversion)
+MEILLEURE CREATIVE : [nom] (meilleur CTR + coût/conversion)
 A REMPLACER : [nom] (CTR < 1% ou aucune conversion)
 
 Note : Le 'hook rate' (video) = % de personnes qui regardent > 3 sec"
 ```
 
-### Etape 6 : Diagnostic et recommandations
+### Étape 6 : Diagnostic et recommandations
 
 ```
 "=== DIAGNOSTIC META ADS ===
 
-SANTE GLOBALE : [Bonne / Moyenne / A ameliorer]
+SANTE GLOBALE : [Bonne / Moyenne / A améliorer]
 
 POINTS FORTS :
 - [Ce qui marche]
@@ -168,53 +168,53 @@ ACTIONS RECOMMANDEES :
 3. [Action tertiaire]
 
 BENCHMARKS META ADS :
-| Metrique | Ton resultat | Benchmark moyen |
+| Métrique | Ton résultat | Benchmark moyen |
 |----------|-------------|-----------------|
 | CTR (lien) | [X]% | 1-2% |
 | CPC | [X] EUR | 0.50-2 EUR |
 | CPM | [X] EUR | 5-15 EUR |
-| Frequence | [X] | < 3 (ideal) |
+| Fréquence | [X] | < 3 (ideal) |
 | ROAS | [X]x | > 2x (rentable) |
 | Taux conv. | [X]% | 1-3% |
 
 SIGNAUX D'ALERTE :
-- Frequence > 3 : fatigue publicitaire -> rafraichir les creatives
-- CPM en hausse : audience saturee -> elargir ou changer l'audience
-- CTR en baisse : creative fatiguee -> tester de nouvelles variantes
-- CPC > 3 EUR : ciblage trop large ou creative pas assez engageante
+- Fréquence > 3 : fatigue publicitaire -> rafraichir les créatives
+- CPM en hausse : audience saturee -> élargir ou changer l'audience
+- CTR en baisse : créative fatiguee -> tester de nouvelles variantes
+- CPC > 3 EUR : ciblage trop large ou créative pas assez engageante
 
 Tu veux optimiser ? Voici les options :
-- /meta-creative-test : tester de nouvelles creatives
+- /meta-creative-test : tester de nouvelles créatives
 - /meta-targeting : ajuster les audiences
-- /visuel : generer de nouveaux visuels"
+- /visuel : générer de nouveaux visuels"
 ```
 
-### Etape 7 : Logger dans Airtable
+### Étape 7 : Logger dans Airtable
 
-Mettre a jour la table Campagnes Ads avec les metriques actuelles.
+Mettre a jour la table Campagnes Ads avec les métriques actuelles.
 
-### Etape 8 : Suite
+### Étape 8 : Suite
 
 ```
-"Analyse terminee !
+"Analyse terminée !
 
-Prochaines etapes :
-- /meta-creative-test : A/B tester de nouvelles creatives
+Prochaines étapes :
+- /meta-creative-test : A/B tester de nouvelles créatives
 - /meta-targeting : ajuster tes audiences
 - /report : rapport complet cross-canal
-- /dashboard : vue unifiee de toutes tes metriques
+- /dashboard : vue unifiee de toutes tes métriques
 - /weekly : revue hebdomadaire complete"
 ```
 
-## Regles
+## Règles
 
-- TOUJOURS afficher la frequence (indicateur cle de fatigue)
+- TOUJOURS afficher la fréquence (indicateur clé de fatigue)
 - TOUJOURS comparer aux benchmarks pour contextualiser
 - TOUJOURS identifier la meilleure et la pire audience
-- TOUJOURS identifier la meilleure et la pire creative
+- TOUJOURS identifier la meilleure et la pire créative
 - NE PAS analyser une campagne en learning phase (< 48h)
 - TOUJOURS proposer des actions concretes
-- Si frequence > 3, ALERTER sur la fatigue publicitaire
+- Si fréquence > 3, ALERTER sur la fatigue publicitaire
 - Si CPM augmente de > 30%, ALERTER sur la saturation
 - Mettre a jour Airtable apres chaque analyse
 - Les montants de l'API sont en centimes (diviser par 100)

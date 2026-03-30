@@ -1,49 +1,49 @@
 ---
-description: Creer des scripts de carrousels LinkedIn slide par slide. Hooks visuels, structure narrative, CTA final.
+description: Créer des scripts de carrousels LinkedIn slide par slide. Hooks visuels, structure narrative, CTA final.
 ---
 # Carrousel LinkedIn
 
-Creer des scripts de carrousels LinkedIn slide par slide.
+Créer des scripts de carrousels LinkedIn slide par slide.
 
 ## Quand activer
 
 - L'utilisateur tape `/carousel`
-- L'utilisateur demande de creer un carrousel
+- L'utilisateur demande de créer un carrousel
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/identity/persona.md -> ton, nom
-2. Lire memory/identity/brand.md -> couleurs, style (si defini)
-3. Lire memory/identity/icp.md -> audience cible
+2. Lire memory/identity/brand.md -> couleurs, style (si défini)
+3. Lire memory/identity/persona.md (section Client Ideal) -> audience cible
 ```
 
 ## Workflow
 
-### Etape 1 : Definir le sujet
+### Étape 1 : Définir le sujet
 
 ```
 "Sur quoi tu veux faire ton carrousel ?
 
-a) J'ai un sujet precis : [decris]
+a) J'ai un sujet précis : [décris]
 b) Transformer un post existant en carrousel
-c) Inspire-moi (idees basees sur ton positionnement)
+c) Inspire-moi (idées basées sur ton positionnement)
 d) Tutorial / guide etape par etape
 e) Liste de conseils / erreurs"
 ```
 
-### Etape 2 : Definir la structure
+### Étape 2 : Définir la structure
 
 ```
 "Combien de slides ?
 
-Recommande : 8-12 slides (le sweet spot LinkedIn)
+Recommandé : 8-12 slides (le sweet spot LinkedIn)
 a) Court (5-7 slides) - Un message percutant
 b) Medium (8-10 slides) - Standard, bon engagement
-c) Long (11-15 slides) - Guide complet, fort en sauvegarde"
+c) Long (11-15 slides) - Guide complet, fort en sauvegardé"
 ```
 
-### Etape 3 : Generer le script slide par slide
+### Étape 3 : Générer le script slide par slide
 
 **Structure type :**
 
@@ -56,17 +56,17 @@ SLIDE 1 - COVER (hook visuel) :
 
 SLIDE 2 - CONTEXTE :
 - Pourquoi ce sujet est important
-- Probleme ou question que l'audience se pose
+- Problème ou question que l'audience se pose
 - 2-3 lignes max
 
 SLIDES 3 a [N-2] - CONTENU :
-- 1 idee par slide
+- 1 idée par slide
 - Titre de la slide (bold, court)
 - 2-4 lignes d'explication
 - Optionnel : icone ou illustration
 
 SLIDE [N-1] - RECAP :
-- Resume des points cles
+- Résumé des points clés
 - Check-list ou takeaways
 
 SLIDE [N] - CTA :
@@ -75,14 +75,14 @@ SLIDE [N] - CTA :
 - Ton nom + titre
 ```
 
-### Etape 4 : Afficher le script complet
+### Étape 4 : Afficher le script complet
 
 ```
 "Voici le script de ton carrousel ([N] slides) :
 
 TEXTE DU POST (a publier avec le carrousel) :
 ---
-[Hook + intro + CTA "Swipe pour decouvrir"]
+[Hook + intro + CTA "Swipe pour découvrir"]
 ---
 
 SLIDE 1/[N] - [Titre]
@@ -100,19 +100,19 @@ a) Valider le script
 b) Modifier une slide
 c) Ajouter/retirer des slides
 d) Changer le ton
-e) Generer les visuels (/visuel-batch)"
+e) Générer les visuels (/visuel-batch)"
 ```
 
-### Etape 5 : Stocker et suite
+### Étape 5 : Stocker et suite
 
 Sauvegarder dans la table Contenu si souhaite.
 
 ```
-"Script de carrousel pret !
+"Script de carrousel prêt !
 
-Pour creer les visuels :
-- /visuel-batch : generer les [N] slides en visuels
-- /brief : definir le style visuel d'abord (si pas fait)
+Pour créer les visuels :
+- /visuel-batch : générer les [N] slides en visuels
+- /brief : définir le style visuel d'abord (si pas fait)
 
 Pour planifier :
 - /content-plan : ajouter au calendrier editorial"
@@ -122,9 +122,9 @@ Pour planifier :
 
 ### Liste de X conseils
 ```
-Slide 1: "[X] [conseils/erreurs/secrets] pour [resultat]"
-Slides 2-N: Un conseil par slide (numero + titre + explication)
-Slide N: Recap + CTA
+Slide 1: "[X] [conseils/erreurs/secrets] pour [résultat]"
+Slides 2-N: Un conseil par slide (numéro + titre + explication)
+Slide N: Récap + CTA
 ```
 
 ### Avant/Apres
@@ -137,16 +137,16 @@ Slide N: CTA
 
 ### Step-by-step
 ```
-Slide 1: "Comment [resultat] en [N] etapes"
-Slides 2-N: "Etape [X] : [titre]" + explication
-Slide N: Recap + CTA
+Slide 1: "Comment [résultat] en [N] étapes"
+Slides 2-N: "Étape [X] : [titre]" + explication
+Slide N: Récap + CTA
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS commencer par un hook visuel fort (slide 1)
 - MAX 30 mots par slide (c'est un VISUEL, pas un article)
 - TOUJOURS inclure le texte du post LinkedIn qui accompagne le carrousel
-- 1 IDEE par slide (pas de slide surchargee)
+- 1 IDEE par slide (pas de slide surchargée)
 - TOUJOURS terminer par un CTA
 - Les couleurs et le style doivent respecter brand.md

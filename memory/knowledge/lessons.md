@@ -1,7 +1,7 @@
-# Lecons Apprises
+# Leçons Apprises
 
-> Ce qui marche, ce qui ne marche pas, decisions importantes
+> Ce qui marche, ce qui ne marche pas, décisions importantes
 
-## Lecons
+## Leçons
 
-Aucune lecon enregistree. Utilise `/memory-save` pour en ajouter.
+Aucune leçon enregistree. Utilise `/memory-save` pour en ajouter.

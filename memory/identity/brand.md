@@ -1,6 +1,6 @@
-# Identite de Marque
+# Identité de Marque
 
-> Genere par `/onboarding` ou `/brief` - [A CONFIGURER]
+> Généré par `/onboarding` ou `/brief` - [A CONFIGURER]
 
 ## Style visuel
 
@@ -8,8 +8,8 @@
 - **Style** : [A CONFIGURER]
 - **Ton** : [A CONFIGURER]
 
-## Brief creatif (pour generation de visuels)
+## Brief créatif (pour génération de visuels)
 
-- **Elements obligatoires** : [A CONFIGURER]
-- **Elements a eviter** : [A CONFIGURER]
+- **Éléments obligatoires** : [A CONFIGURER]
+- **Éléments à éviter** : [A CONFIGURER]
 - **Inspiration** : [A CONFIGURER]

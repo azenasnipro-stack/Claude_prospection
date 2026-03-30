@@ -1,7 +1,7 @@
 # Revue Trimestrielle
 
-> Synthese des 3 derniers mois
+> Synthèse des 3 derniers mois
 
-## Derniere revue
+## Dernière revue
 
-Aucune revue trimestrielle generee.
+Aucune revue trimestrielle générée.

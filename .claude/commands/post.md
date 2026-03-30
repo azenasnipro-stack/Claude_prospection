@@ -1,45 +1,45 @@
 ---
-description: Ecrire des posts LinkedIn optimises avec hooks percutants, storytelling, et CTA strategique. Adapte au ton et au positionnement de l'utilisateur.
+description: Écrire des posts LinkedIn optimisés avec hooks percutants, storytelling, et CTA stratégique. Adapte au ton et au positionnement de l'utilisateur.
 ---
 # Post LinkedIn
 
-Ecrire des posts LinkedIn optimises pour l'engagement.
+Écrire des posts LinkedIn optimisés pour l'engagement.
 
 ## Quand activer
 
 - L'utilisateur tape `/post`
-- L'utilisateur demande d'ecrire un post LinkedIn
+- L'utilisateur demande d'écrire un post LinkedIn
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/identity/persona.md -> ton, nom, entreprise
-2. Lire memory/identity/offer.md -> positionnement (si defini)
-3. Lire memory/identity/icp.md -> audience cible
+2. Lire memory/identity/offer.md -> positionnement (si défini)
+3. Lire memory/identity/persona.md (section Client Ideal) -> audience cible
 ```
 
 ## Workflow
 
-### Etape 1 : Definir le sujet
+### Étape 1 : Définir le sujet
 
 ```
-"Sur quoi tu veux ecrire ?
+"Sur quoi tu veux écrire ?
 
-a) J'ai un sujet precis : [decris]
-b) Inspire-moi ! (je te propose des idees basees sur ton positionnement)
+a) J'ai un sujet précis : [décris]
+b) Inspire-moi ! (je te propose des idées basées sur ton positionnement)
 c) Je veux reagir a une actualite / tendance
-d) Je veux partager un apprentissage / une lecon
+d) Je veux partager un apprentissage / une leçon
 e) Je veux promouvoir mon offre (soft sell)"
 ```
 
-**Si b)** : Proposer 5 idees basees sur les piliers de valeur (offer.md) et l'ICP.
+**Si b)** : Proposer 5 idées basées sur les piliers de valeur (offer.md) et l'ICP.
 
-### Etape 2 : Choisir le format
+### Étape 2 : Choisir le format
 
 ```
 "Quel format pour ce post ?
 
-a) Story (recit personnel + lecon) - Engagement fort
+a) Story (recit personnel + leçon) - Engagement fort
 b) Liste (X conseils/erreurs/astuces) - Partage eleve
 c) Contrarian (opinion contre-intuitive) - Debat
 d) How-to (tutoriel etape par etape) - Valeur
@@ -47,28 +47,28 @@ e) Avant/Apres (transformation) - Preuve sociale
 f) Question (sondage/debat) - Commentaires"
 ```
 
-### Etape 3 : Generer le post
+### Étape 3 : Générer le post
 
 **Structure obligatoire :**
 
 ```
-HOOK (2-3 premieres lignes) :
+HOOK (2-3 premières lignes) :
 - Doit ARRETER le scroll
 - Pas de "Aujourd'hui je vais vous parler de..."
 - Techniques : chiffre choc, question, contradiction, confession
 
 CORPS (5-15 lignes) :
-- Une idee par paragraphe
+- Une idée par paragraphe
 - Phrases courtes (max 15 mots)
 - Espacement : sauter une ligne entre chaque paragraphe
 - Utiliser des listes si format liste
 
 CONCLUSION + CTA (2-3 lignes) :
-- Resumer la lecon
+- Resumer la leçon
 - CTA : question ouverte, partage, lien (1 seul)
 ```
 
-**Exemple de generation :**
+**Exemple de génération :**
 ```
 "Voici ton post :
 
@@ -81,7 +81,7 @@ CONCLUSION + CTA (2-3 lignes) :
 
 ---
 
-Longueur : ~[X] mots / ~[X] caracteres
+Longueur : ~[X] mots / ~[X] caractères
 Format : [story/liste/contrarian/how-to/avant-apres/question]
 
 Tu veux :
@@ -89,19 +89,19 @@ a) Publier tel quel
 b) Modifier le hook
 c) Raccourcir / allonger
 d) Changer le ton
-e) Generer une variante differente"
+e) Générer une variante differente"
 ```
 
-### Etape 4 : Optimiser
+### Étape 4 : Optimiser
 
-Verifier les regles d'optimisation LinkedIn :
-- Hook dans les 2 premieres lignes (avant le "voir plus")
+Vérifier les règles d'optimisation LinkedIn :
+- Hook dans les 2 premières lignes (avant le "voir plus")
 - Pas de lien dans le post (mettre en commentaire)
 - Hashtags : 3-5 max, pertinents, en fin de post
 - Meilleur moment de publication : mardi-jeudi, 8h-10h ou 17h-18h
 - Pas d'emojis excessifs
 
-### Etape 5 : Stocker (optionnel)
+### Étape 5 : Stocker (optionnel)
 
 Si l'utilisateur veut sauvegarder dans le CRM :
 ```
@@ -118,16 +118,16 @@ mcp__airtable__create_record(
 )
 ```
 
-## Regles de style
+## Règles de style
 
 ### HOOKS qui marchent
 - "J'ai perdu [X] en faisant [Y]."
 - "[Chiffre choc] et pourtant [contradiction]."
 - "Arrete de [croyance commune]."
 - "La verite sur [sujet] que personne ne dit."
-- "Il y a 6 mois, j'etais [situation]. Aujourd'hui, [resultat]."
+- "Il y a 6 mois, j'etais [situation]. Aujourd'hui, [résultat]."
 
-### A EVITER
+### À ÉVITER
 - "Bonjour a tous !" / "Chers collegues"
 - Paragraphes de plus de 3 lignes
 - Plus de 1 CTA par post
@@ -137,5 +137,5 @@ mcp__airtable__create_record(
 
 ### TON
 - Respecter le ton de persona.md
-- Ecrire comme on parle (pas comme un communique de presse)
+- Écrire comme on parle (pas comme un communique de presse)
 - Authenticite > perfection

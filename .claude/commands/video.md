@@ -1,45 +1,45 @@
 ---
-description: Generer une video publicitaire via OpenRouter (Veo 3.1). Prompt enrichi avec le brief creatif, sauvegarde locale et Airtable.
+description: Générer une video publicitaire via OpenRouter (Veo 3.1). Prompt enrichi avec le brief créatif, sauvegardé locale et Airtable.
 ---
 # Video Generate - Generateur de videos publicitaires
 
-Genere une video publicitaire courte via OpenRouter (Veo 3.1, alpha).
+Généré une video publicitaire courte via OpenRouter (Veo 3.1, alpha).
 
 ## Quand activer
 
 - L'utilisateur tape `/video`
-- L'utilisateur demande de generer/creer une video publicitaire
+- L'utilisateur demande de générer/créer une video publicitaire
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/identity/brand.md -> couleurs, style, ton
-   Si vide ou "[A CONFIGURER]" -> "Lance /brief d'abord pour definir ton identite visuelle."
+   Si vide ou "[A CONFIGURER]" -> "Lance /brief d'abord pour définir ton identité visuelle."
 
 2. Lire memory/operational/config.md -> Base ID Airtable, Table Visuels ID
 
-3. Verifier OPENROUTER_API_KEY : echo $OPENROUTER_API_KEY
-   Si vide -> "Configure ta cle API : export OPENROUTER_API_KEY='ta-cle' (https://openrouter.ai/keys)"
+3. Vérifier OPENROUTER_API_KEY : echo $OPENROUTER_API_KEY
+   Si vide -> "Configure ta clé API : export OPENROUTER_API_KEY='ta-clé' (https://openrouter.ai/keys)"
 ```
 
 ## Workflow
 
-### Etape 1 : Choix du concept
+### Étape 1 : Choix du concept
 
 ```
-"Quel type de video tu veux generer ?
+"Quel type de video tu veux générer ?
 
 a) Publicite produit/service (courte, percutante)
 b) Teaser pour un post LinkedIn ou une campagne
 c) Story/Reel Instagram
-d) Autre (decris ce que tu veux)
+d) Autre (décris ce que tu veux)
 
 Donne-moi une description en quelques phrases de ce que tu imagines."
 ```
 
-### Etape 2 : Enrichissement du prompt
+### Étape 2 : Enrichissement du prompt
 
-TOUJOURS enrichir le prompt utilisateur avec le brief creatif (brand.md).
+TOUJOURS enrichir le prompt utilisateur avec le brief créatif (brand.md).
 
 ```
 Prompt enrichi = prompt utilisateur + enrichissement automatique
@@ -49,7 +49,7 @@ Enrichissement a ajouter :
 - Ton : "{ton} mood"
 - Couleurs : "featuring {couleurs} color palette"
 - Qualite : "professional commercial quality, cinematic lighting"
-- Duree : "short video clip, 5-10 seconds"
+- Durée : "short video clip, 5-10 seconds"
 - Elements obligatoires depuis brand.md
 
 Exemple :
@@ -68,13 +68,13 @@ Montrer le prompt enrichi :
 [prompt enrichi]
 ---
 
-Modele : Veo 3.1 (alpha)
-Note : La generation video est en alpha. Le resultat peut varier.
+Modèle : Veo 3.1 (alpha)
+Note : La génération video est en alpha. Le résultat peut varier.
 
-On genere ? (oui / modifier)"
+On généré ? (oui / modifier)"
 ```
 
-### Etape 3 : Generation
+### Étape 3 : Génération
 
 ```
 1. Appeler OpenRouter :
@@ -83,11 +83,11 @@ On genere ? (oui / modifier)"
      -H "Content-Type: application/json" \
      -d '{
        "model": "google/veo-3.1",
-       "messages": [{"role": "user", "content": "[prompt enrichi]"}],
+       "messages": [{"rôle": "user", "content": "[prompt enrichi]"}],
        "modalities": ["video", "text"]
      }'
 
-2. Extraire la video de la reponse
+2. Extraire la video de la réponse
 
 3. Sauvegarder localement :
    - Dossier : generated/videos/
@@ -101,33 +101,33 @@ On genere ? (oui / modifier)"
        "Type": "Video",
        "Prompt": prompt_enrichi,
        "Format": format_choisi,
-       "Statut": "Genere",
-       "Date creation": date_jour
+       "Statut": "Généré",
+       "Date création": date_jour
      }
    )
 ```
 
-### Etape 4 : Apercu et decision
+### Étape 4 : Apercu et décision
 
 ```
-"Video generee !
+"Video générée !
 
 Fichier : generated/videos/[nom].mp4
 
 Qu'est-ce que tu veux faire ?
 a) Valider (statut -> Valide)
-b) Rejeter et regenerer (meme prompt)
-c) Modifier le prompt et regenerer
+b) Rejeter et régénérer (même prompt)
+c) Modifier le prompt et régénérer
 d) Utiliser dans une campagne Meta (/meta-campaign)
-e) Generer un visuel statique du meme concept (/visuel)"
+e) Générer un visuel statique du même concept (/visuel)"
 ```
 
-## Regles
+## Règles
 
-- TOUJOURS enrichir le prompt avec le brief creatif (brand.md)
-- TOUJOURS prevenir que la generation video est en alpha
+- TOUJOURS enrichir le prompt avec le brief créatif (brand.md)
+- TOUJOURS prevenir que la génération video est en alpha
 - TOUJOURS sauvegarder localement dans generated/videos/ ET dans Airtable
-- TOUJOURS montrer le chemin du fichier apres generation
-- NE PAS generer sans confirmation de l'utilisateur
-- NE PAS promettre de resultat precis (alpha = qualite variable)
+- TOUJOURS montrer le chemin du fichier apres génération
+- NE PAS générer sans confirmation de l'utilisateur
+- NE PAS promettre de résultat précis (alpha = qualite variable)
 - Utiliser les valeurs EXACTES des singleSelect d'Airtable (Type: "Video")

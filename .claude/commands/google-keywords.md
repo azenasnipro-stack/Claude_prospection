@@ -1,42 +1,42 @@
 ---
-description: Recherche et analyse de mots-cles Google Ads. Volume, concurrence, CPC estime, suggestions de groupes d'annonces.
+description: Recherche et analyse de mots-clés Google Ads. Volume, concurrence, CPC estime, suggestions de groupes d'annonces.
 ---
-# Google Keywords - Recherche de mots-cles
+# Google Keywords - Recherche de mots-clés
 
-Recherche et analyse de mots-cles pour Google Ads.
+Recherche et analyse de mots-clés pour Google Ads.
 
 ## Quand activer
 
 - L'utilisateur tape `/google-keywords`
-- L'utilisateur demande de trouver des mots-cles Google
+- L'utilisateur demande de trouver des mots-clés Google
 
-## Pre-requis
+## Prérequis
 
 ```
-1. Verifier Google Ads connecte
-2. Lire memory/identity/offer.md -> offre, benefices
-3. Lire memory/identity/icp.md -> problemes du client ideal
+1. Vérifier Google Ads connecté
+2. Lire memory/identity/offer.md -> offre, bénéfices
+3. Lire memory/identity/persona.md (section Client Ideal) -> problèmes du client ideal
 ```
 
 ## Workflow
 
-### Etape 1 : Comprendre l'intention
+### Étape 1 : Comprendre l'intention
 
 ```
 "Qu'est-ce que tu vends/proposes et a qui ?
 
-Question 1 : Decris ton offre en 1 phrase
+Question 1 : Décris ton offre en 1 phrase
 Question 2 : Quels mots un client utiliserait pour te trouver sur Google ?
              (Donne 3-5 exemples)
 Question 3 : Quelle zone geographique cibler ?"
 ```
 
-### Etape 2 : Generer les mots-cles
+### Étape 2 : Générer les mots-clés
 
-A partir des mots-cles seeds, generer des variantes :
+A partir des mots-clés seeds, générer des variantes :
 
 ```
-Categories de mots-cles :
+Categories de mots-clés :
 
 1. INTENTION D'ACHAT (haute valeur) :
    - "[service] + [ville]"
@@ -46,9 +46,9 @@ Categories de mots-cles :
    - "[service] devis"
 
 2. PROBLEME (conscience du besoin) :
-   - "comment [resoudre probleme]"
-   - "[probleme] solution"
-   - "pourquoi [symptome du probleme]"
+   - "comment [resoudre problème]"
+   - "[problème] solution"
+   - "pourquoi [symptome du problème]"
 
 3. COMPARAISON (evaluation) :
    - "[service] vs [alternative]"
@@ -60,10 +60,10 @@ Categories de mots-cles :
    - "[nom produit]"
 ```
 
-### Etape 3 : Analyser avec GAQL
+### Étape 3 : Analyser avec GAQL
 
 ```
-Requete GAQL pour les metriques de mots-cles :
+Requete GAQL pour les métriques de mots-clés :
 
 SELECT
   keyword_plan_keyword.text,
@@ -75,28 +75,28 @@ SELECT
 FROM keyword_plan_keyword
 ```
 
-Si les metriques ne sont pas disponibles via le MCP, estimer basees sur l'experience :
+Si les métriques ne sont pas disponibles via le MCP, estimer basées sur l'experience :
 
 ```
-| Mot-cle | Volume estime | Concurrence | CPC estime | Intention |
+| Mot-clé | Volume estime | Concurrence | CPC estime | Intention |
 |---------|--------------|-------------|------------|-----------|
-| [mot-cle 1] | Eleve | Forte | 2-5 EUR | Achat |
-| [mot-cle 2] | Moyen | Moyenne | 1-3 EUR | Probleme |
-| [mot-cle 3] | Faible | Faible | 0.5-1 EUR | Info |
+| [mot-clé 1] | Eleve | Forte | 2-5 EUR | Achat |
+| [mot-clé 2] | Moyen | Moyenne | 1-3 EUR | Problème |
+| [mot-clé 3] | Faible | Faible | 0.5-1 EUR | Info |
 ```
 
-### Etape 4 : Regrouper en ad groups
+### Étape 4 : Regrouper en ad groups
 
 ```
-"Voici ta liste de mots-cles organisee :
+"Voici ta liste de mots-clés organisee :
 
 GROUPE 1 : [Theme - Intention haute]
-Mots-cles : [5-8 mots-cles]
+Mots-clés : [5-8 mots-clés]
 Volume total estime : [X]/mois
 CPC moyen : [X] EUR
 
-GROUPE 2 : [Theme - Probleme]
-Mots-cles : [5-8 mots-cles]
+GROUPE 2 : [Theme - Problème]
+Mots-clés : [5-8 mots-clés]
 Volume total estime : [X]/mois
 CPC moyen : [X] EUR
 
@@ -104,31 +104,31 @@ MOTS-CLES NEGATIFS SUGGERES :
 - gratuit, free
 - emploi, job, recrutement
 - formation, cours
-- [specifiques au secteur]
+- [spécifiques au secteur]
 
 BUDGET RECOMMANDE :
 - Pour tester : [X] EUR/jour (couvre le groupe 1)
 - Pour scaler : [X] EUR/jour (tous les groupes)
 
-Tu veux utiliser ces mots-cles pour creer une campagne ?"
+Tu veux utiliser ces mots-clés pour créer une campagne ?"
 ```
 
-### Etape 5 : Suite
+### Étape 5 : Suite
 
 ```
-"Mots-cles prets !
+"Mots-clés prêts !
 
-- /google-campaign : creer la campagne avec ces mots-cles
-- /ad-copy : ecrire les annonces pour chaque groupe
+- /google-campaign : créer la campagne avec ces mots-clés
+- /ad-copy : écrire les annonces pour chaque groupe
 - /google-perf : analyser les performances apres le lancement"
 ```
 
-## Regles
+## Règles
 
-- TOUJOURS organiser par groupes thematiques (pas un seul gros groupe)
-- TOUJOURS inclure des mots-cles negatifs
-- TOUJOURS estimer le budget necessaire
-- PRIVILEGIER les mots-cles d'intention d'achat pour commencer
-- MATCH TYPE recommande : Phrase match (equilibre volume/precision)
-- NE PAS depasser 15-20 mots-cles par groupe d'annonces
+- TOUJOURS organiser par groupes thématiques (pas un seul gros groupe)
+- TOUJOURS inclure des mots-clés négatifs
+- TOUJOURS estimer le budget nécessaire
+- PRIVILEGIER les mots-clés d'intention d'achat pour commencer
+- MATCH TYPE recommandé : Phrase match (equilibre volume/precision)
+- NE PAS dépasser 15-20 mots-clés par groupe d'annonces
 - Les CPC sont en micros dans l'API (diviser par 1 000 000)

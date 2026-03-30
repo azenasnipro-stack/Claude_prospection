@@ -12,7 +12,7 @@ Analyse approfondie d'un concurrent via LinkedIn.
 
 ## Workflow
 
-### Etape 1 : Identifier le concurrent
+### Étape 1 : Identifier le concurrent
 
 ```
 "Quel concurrent tu veux analyser ?
@@ -23,7 +23,7 @@ b) Son URL LinkedIn (si tu l'as)
 c) Son site web (optionnel)"
 ```
 
-### Etape 2 : Scraper les donnees
+### Étape 2 : Scraper les donnees
 
 ```
 1. Profil personnel :
@@ -34,11 +34,11 @@ c) Son site web (optionnel)"
 2. Profil entreprise :
    mcp__linkedin__get_company_profile(company_name=entreprise)
 
-3. Posts recents :
+3. Posts récents :
    mcp__linkedin__get_company_posts(company_name=entreprise)
 ```
 
-### Etape 3 : Analyser et structurer
+### Étape 3 : Analyser et structurer
 
 ```
 "=== AUDIT CONCURRENT : [Nom] ===
@@ -50,9 +50,9 @@ PROFIL :
 - Localisation : [ville/pays]
 
 POSITIONNEMENT :
-- Proposition de valeur : [deduite du profil/bio]
+- Proposition de valeur : [déduite du profil/bio]
 - Cible apparente : [qui ils ciblent]
-- Ton/style : [professionnel, decontracte, technique...]
+- Ton/style : [professionnel, décontracté, technique...]
 
 OFFRE (si visible) :
 - Produit/service principal : [description]
@@ -60,11 +60,11 @@ OFFRE (si visible) :
 - CTA principal : [ce qu'ils proposent]
 
 CONTENU LINKEDIN :
-- Frequence : ~[X] posts/semaine
+- Fréquence : ~[X] posts/semaine
 - Types : [posts texte, carrousels, videos, articles...]
-- Themes recurrents : [liste des themes]
+- Themes récurrents : [liste des themes]
 - Engagement moyen : [likes, commentaires]
-- Post le plus performant : [description + metriques]
+- Post le plus performant : [description + métriques]
 
 FORCES :
 1. [Force 1]
@@ -78,30 +78,30 @@ FAIBLESSES / OPPORTUNITES :
 
 ENSEIGNEMENTS POUR TOI :
 1. [Ce que tu peux apprendre/copier]
-2. [Comment te differencier]
+2. [Comment te différencier]
 3. [Opportunite a saisir]"
 ```
 
-### Etape 4 : Sauvegarder
+### Étape 4 : Sauvegarder
 
-Ecrire dans `memory/knowledge/competitors.md` :
+Écrire dans `memory/knowledge/competitors.md` :
 
 ```markdown
 ## [Nom du concurrent] - Audit du [date]
 
-**Positionnement :** [resume]
-**Cible :** [resume]
+**Positionnement :** [résumé]
+**Cible :** [résumé]
 **Forces :** [liste]
 **Faiblesses :** [liste]
-**Differenciation vs nous :** [comment se differencier]
+**Differenciation vs nous :** [comment se différencier]
 ```
 
-### Etape 5 : Actions suggerees
+### Étape 5 : Actions suggérées
 
 ```
-"Audit sauvegarde !
+"Audit sauvegardé !
 
-Basee sur cette analyse, je te recommande :
+Basee sur cette analyse, je te recommandé :
 1. [Action concrete 1] -> /[commande]
 2. [Action concrete 2] -> /[commande]
 3. [Action concrete 3] -> /[commande]
@@ -109,11 +109,11 @@ Basee sur cette analyse, je te recommande :
 Tu veux analyser un autre concurrent ou passer a l'action ?"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS rester factuel (pas de jugement subjectif)
 - TOUJOURS inclure des enseignements actionnables
 - NE PAS copier le concurrent - s'en inspirer pour se DIFFERENCIER
 - TOUJOURS sauvegarder l'analyse dans competitors.md
 - Si le profil est introuvable, informer l'utilisateur clairement
-- Limiter a 1-2 audits par session (consomme des recherches LinkedIn)
+- Limiter a 1-2 audits par session (consommé des recherches LinkedIn)

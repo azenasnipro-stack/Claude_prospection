@@ -12,7 +12,7 @@ Transformer un contenu existant en plusieurs formats.
 
 ## Workflow
 
-### Etape 1 : Source du contenu
+### Étape 1 : Source du contenu
 
 ```
 "Quel contenu tu veux transformer ?
@@ -20,10 +20,10 @@ Transformer un contenu existant en plusieurs formats.
 a) Un post LinkedIn existant (colle-le ou donne le titre)
 b) Un article ou un texte long
 c) Un contenu du CRM (je vais chercher dans ta table Contenu)
-d) Une idee brute (je la developpe d'abord)"
+d) Une idée brute (je la developpe d'abord)"
 ```
 
-### Etape 2 : Formats de sortie
+### Étape 2 : Formats de sortie
 
 ```
 "En quoi tu veux le transformer ?
@@ -33,20 +33,20 @@ b) Email pour ma liste
 c) Ad copy (Google Ads + Meta Ads)
 d) Thread LinkedIn (serie de commentaires)
 e) Script video court (60-90 secondes)
-f) Tout ! (je genere tous les formats)
+f) Tout ! (je généré tous les formats)
 
 Tu peux en choisir plusieurs."
 ```
 
-### Etape 3 : Transformer
+### Étape 3 : Transformer
 
 Pour chaque format choisi :
 
 **Post -> Carrousel :**
 ```
-1. Extraire les points cles du post
+1. Extraire les points clés du post
 2. 1 point = 1 slide
-3. Ajouter cover (hook) et CTA (derniere slide)
+3. Ajouter cover (hook) et CTA (dernière slide)
 4. Adapter le wording (plus court, plus visuel)
 ```
 
@@ -60,7 +60,7 @@ Pour chaque format choisi :
 
 **Post -> Ad Copy :**
 ```
-1. Extraire le benefice principal
+1. Extraire le bénéfice principal
 2. Version Google Ads : Headline (30 car.) + Description (90 car.)
 3. Version Meta Ads : Primary text (125 car.) + Headline (40 car.) + Description (30 car.)
 4. Plusieurs variantes pour A/B test
@@ -69,13 +69,13 @@ Pour chaque format choisi :
 **Post -> Script video :**
 ```
 1. Hook (5 sec) : phrase d'accroche
-2. Probleme (10 sec) : pourquoi c'est important
-3. Solution (30 sec) : les points cles
+2. Problème (10 sec) : pourquoi c'est important
+3. Solution (30 sec) : les points clés
 4. CTA (10 sec) : ce que le viewer doit faire
 Total : 60-90 secondes
 ```
 
-### Etape 4 : Livrer
+### Étape 4 : Livrer
 
 ```
 "Voici ton contenu transforme en [N] formats :
@@ -96,15 +96,15 @@ Meta : [primary text] | [headline] | [description]
 
 Tu veux :
 a) Sauvegarder tout dans le CRM
-b) Modifier un format specifique
-c) Generer les visuels pour le carrousel (/visuel-batch)
+b) Modifier un format spécifique
+c) Générer les visuels pour le carrousel (/visuel-batch)
 d) Lancer la campagne pub avec l'ad copy (/google-campaign ou /meta-campaign)"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS adapter le ton au format (LinkedIn = pro, email = intime, ad = direct)
-- TOUJOURS raccourcir pour les ads (respecter les limites de caracteres)
+- TOUJOURS raccourcir pour les ads (respecter les limites de caractères)
 - NE PAS juste copier-coller entre formats - ADAPTER
 - TOUJOURS garder le message central identique a travers les formats
 - Proposer de sauvegarder chaque format dans la table Contenu

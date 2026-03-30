@@ -1,6 +1,6 @@
 # Configuration Ads
 
-> Genere par `/onboarding` ou `/google-ads-setup` / `/meta-ads-setup` - [A CONFIGURER]
+> Généré par `/onboarding` ou `/google-ads-setup` / `/meta-ads-setup` - [A CONFIGURER]
 
 ## Google Ads
 
@@ -21,7 +21,7 @@
 
 - **API Key** : Stockee en variable d'environnement OPENROUTER_API_KEY
 - **Endpoint** : openrouter.ai/api/v1/chat/completions
-- **Modele image par defaut** : google/gemini-2.0-flash-exp:free (gratuit)
-- **Modele image pro** : google/gemini-2.5-pro-preview-03-25
-- **Modele video** : google/veo-3.1 (alpha)
+- **Modèle image par defaut** : google/gemini-2.0-flash-exp:free (gratuit)
+- **Modèle image pro** : google/gemini-2.5-pro-preview-03-25
+- **Modèle video** : google/veo-3.1 (alpha)
 - **Format par defaut** : square

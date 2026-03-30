@@ -1,9 +1,9 @@
 ---
-description: Scorer et prioriser les leads du CRM selon leur fit avec l'ICP. Recalcule les scores avec les donnees enrichies et classe par priorite.
+description: Scorer et prioriser les leads du CRM selon leur fit avec l'ICP. Recalcule les scores avec les donnees enrichies et classe par priorité.
 ---
 # Scoring et Priorisation des Leads
 
-Calcule un score ICP pour chaque lead et les classe par priorite.
+Calcule un score ICP pour chaque lead et les classe par priorité.
 
 ## Quand activer
 
@@ -11,31 +11,31 @@ Calcule un score ICP pour chaque lead et les classe par priorite.
 - Apres un enrichissement pour recalculer les scores
 - L'utilisateur demande de prioriser ses leads
 
-## Pre-requis
+## Prérequis
 
 ```
-1. Lire memory/identity/icp.md -> criteres du client ideal
+1. Lire memory/identity/persona.md (section Client Ideal) -> critères du client ideal
 2. Lire memory/operational/config.md -> IDs Airtable
-3. Verifier qu'il y a des leads dans le CRM
+3. Vérifier qu'il y a des leads dans le CRM
 ```
 
 ## Workflow
 
-### Etape 1 : Selectionner les leads a scorer
+### Étape 1 : Selectionner les leads a scorer
 
 ```
 "Quels leads tu veux scorer ?
 
-a) Tous les leads (recommande si c'est la premiere fois)
+a) Tous les leads (recommandé si c'est la première fois)
 b) Les leads sans score
 c) Les leads recemment enrichis
-d) Un segment specifique (donne-moi le filtre)"
+d) Un segment spécifique (donne-moi le filtre)"
 ```
 
-### Etape 2 : Recuperer les leads et l'ICP
+### Étape 2 : Récupérer les leads et l'ICP
 
 ```
-1. Lire memory/identity/icp.md :
+1. Lire memory/identity/persona.md (section Client Ideal) :
    - Titres cibles (poids fort)
    - Secteurs cibles
    - Localisation ciblee
@@ -43,11 +43,11 @@ d) Un segment specifique (donne-moi le filtre)"
    - Description du client ideal
    - Criteres d'exclusion
 
-2. Recuperer les leads depuis Airtable :
+2. Récupérer les leads depuis Airtable :
    mcp__airtable__list_records(baseId, tableId, maxRecords=100)
 ```
 
-### Etape 3 : Calculer le score ICP (0-100)
+### Étape 3 : Calculer le score ICP (0-100)
 
 Pour chaque lead :
 
@@ -56,8 +56,8 @@ GRILLE DE SCORING :
 
 1. Titre de poste (40 points max) :
    - Correspond exactement a un titre ICP : 40
-   - Contient un mot-cle du titre ICP : 25
-   - Titre senior/decision-maker mais different : 15
+   - Contient un mot-clé du titre ICP : 25
+   - Titre senior/décision-maker mais différent : 15
    - Aucune correspondance : 0
 
 2. Secteur (20 points max) :
@@ -68,7 +68,7 @@ GRILLE DE SCORING :
 
 3. Localisation (15 points max) :
    - Zone exacte de l'ICP : 15
-   - Meme pays mais autre zone : 8
+   - Même pays mais autre zone : 8
    - Autre pays mais francophone : 5
    - Hors zone : 0
 
@@ -86,19 +86,19 @@ GRILLE DE SCORING :
    - Aucun signal : 0
 ```
 
-### Etape 4 : Classer par priorite
+### Étape 4 : Classer par priorité
 
 ```
-Categorie A (80-100) : Lead chaud - contacter en priorite
+Categorie A (80-100) : Lead chaud - contacter en priorité
 Categorie B (60-79) : Lead tiede - bon potentiel
 Categorie C (40-59) : Lead froid - a qualifier
 Categorie D (0-39) : Hors cible - a ignorer ou retirer
 ```
 
-### Etape 5 : Afficher les resultats
+### Étape 5 : Afficher les résultats
 
 ```
-"Scoring termine pour [X] leads !
+"Scoring terminé pour [X] leads !
 
 CATEGORIE A - Priorite haute ([N] leads) :
 | Nom | Titre | Entreprise | Score | Raison principale |
@@ -112,16 +112,16 @@ CATEGORIE B - Bon potentiel ([N] leads) :
 | ... | ...   | ...       | 72    | Titre OK, secteur adjacent |
 
 CATEGORIE C - A qualifier ([N] leads) :
-[Resume]
+[Résumé]
 
 CATEGORIE D - Hors cible ([N] leads) :
-[Resume]
+[Résumé]
 
 Score moyen : [X]/100
 Tu veux mettre a jour les scores dans le CRM ?"
 ```
 
-### Etape 6 : Mettre a jour le CRM
+### Étape 6 : Mettre a jour le CRM
 
 ```
 Pour chaque lead :
@@ -138,23 +138,23 @@ Pour chaque lead :
 
 Batch de 10 records max par appel.
 
-### Etape 7 : Proposer la suite
+### Étape 7 : Proposer la suite
 
 ```
 "Scores mis a jour !
 
 Recommandation : commence par les [N] leads de categorie A.
 
-Prochaines etapes :
-- /icebreaker : generer des messages pour les leads categorie A
+Prochaines étapes :
+- /icebreaker : générer des messages pour les leads categorie A
 - /enrich : enrichir les leads categorie C pour affiner leur score
 - /crm : voir tes leads tries par score"
 ```
 
-## Regles
+## Règles
 
-- TOUJOURS baser le scoring sur l'ICP defini dans icp.md
+- TOUJOURS baser le scoring sur l'ICP défini dans icp.md
 - TOUJOURS expliquer pourquoi un lead a un score eleve ou faible
-- NE PAS scorer les leads deja marques "Client" ou "Perdu"
+- NE PAS scorer les leads déjà marques "Client" ou "Perdu"
 - TOUJOURS demander validation avant de mettre a jour le CRM
 - Le score est un GUIDE, pas une verite absolue - le preciser a l'utilisateur

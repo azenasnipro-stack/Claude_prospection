@@ -1,79 +1,79 @@
 ---
-description: Relances intelligentes basees sur le statut des leads, l'historique des echanges, et les sequences actives. Genere le bon message au bon moment.
+description: Relances intelligentes basées sur le statut des leads, l'historique des échanges, et les sequences actives. Généré le bon message au bon moment.
 ---
 # Follow-up Intelligent
 
-Genere des relances personnalisees basees sur le contexte de chaque lead.
+Généré des relances personnalisées basées sur le contexte de chaque lead.
 
 ## Quand activer
 
 - L'utilisateur tape `/followup`
 - L'utilisateur demande de relancer des leads
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/identity/persona.md -> ton, offre
-2. Lire memory/operational/config.md -> Base ID, Table Leads ID
+2. Lire memory/operational/config.md -> Base ID, Table Contacts ID
 3. Lire memory/operational/sequences.md -> sequences actives
 ```
 
 ## Workflow
 
-### Etape 1 : Identifier les leads a relancer
+### Étape 1 : Identifier les leads a relancer
 
-Recuperer les leads qui necessitent une relance :
+Récupérer les leads qui necessitent une relance :
 
 ```
 Criteres de relance :
-1. Statut = "Contacte" ET Dernier contact > 3 jours
-2. Statut = "Interesse" ET Dernier contact > 5 jours
-3. Statut = "Qualifie" ET Dernier contact > 7 jours
+1. Statut = "Contacté" ET Dernier contact > 3 jours
+2. Statut = "Repondu" ET Dernier contact > 5 jours
+3. Statut = "RDV" ET Dernier contact > 7 jours
 ```
 
 ```
 mcp__airtable__list_records(
   baseId, tableId,
   filterByFormula=AND(
-    OR({Statut} = "Contacte", {Statut} = "Interesse", {Statut} = "Qualifie"),
+    OR({Statut} = "Contacté", {Statut} = "Repondu", {Statut} = "RDV"),
     IS_BEFORE({Dernier contact}, DATEADD(TODAY(), -3, 'days'))
   ),
   sort=[{field: "Score ICP", direction: "desc"}]
 )
 ```
 
-### Etape 2 : Afficher les leads a relancer
+### Étape 2 : Afficher les leads a relancer
 
 ```
 "J'ai identifie [X] leads a relancer :
 
-PRIORITE HAUTE (Interesses/Qualifies, > 5 jours) :
+PRIORITE HAUTE (Repondus/RDV, > 5 jours) :
 | Nom | Statut | Dernier contact | Score | Action suggeree |
 |-----|--------|----------------|-------|-----------------|
-| ... | Interesse | il y a 7j | 85 | Relance valeur |
-| ... | Qualifie | il y a 6j | 78 | Proposition RDV |
+| ... | Repondu | il y a 7j | 85 | Relance valeur |
+| ... | RDV | il y a 6j | 78 | Proposition RDV |
 
 PRIORITE NORMALE (Contactes, > 3 jours) :
 | Nom | Statut | Dernier contact | Score | Action suggeree |
 |-----|--------|----------------|-------|-----------------|
-| ... | Contacte | il y a 5j | 72 | Relance douce |
-| ... | Contacte | il y a 4j | 65 | Relance question |
+| ... | Contacté | il y a 5j | 72 | Relance douce |
+| ... | Contacté | il y a 4j | 65 | Relance question |
 
 Tu veux :
-a) Generer les relances pour tous
+a) Générer les relances pour tous
 b) Juste les prioritaires
-c) Choisir des leads specifiques"
+c) Choisir des leads spécifiques"
 ```
 
-### Etape 3 : Generer les messages de relance
+### Étape 3 : Générer les messages de relance
 
 Adapter le message selon le statut et l'historique :
 
-**Lead "Contacte" (pas de reponse au 1er message) :**
+**Lead "Contacté" (pas de réponse au 1er message) :**
 ```
 "Salut {prenom},
 
-[Reference au message precedent - 1 phrase].
+[Référence au message précédent - 1 phrase].
 
 [Nouvel angle/question differente du premier message].
 
@@ -82,24 +82,24 @@ Adapter le message selon le statut et l'historique :
 ~40-60 mots max
 ```
 
-**Lead "Interesse" (a repondu positivement) :**
+**Lead "Repondu" (a repondu positivement) :**
 ```
 "Salut {prenom},
 
-[Reference a sa reponse positive].
+[Référence a sa réponse positive].
 
-[Prochaine etape concrete : demo, call, lien].
+[Prochaine etape concrete : démo, call, lien].
 
 [CTA direct mais pas pressant]"
 
 ~30-50 mots max
 ```
 
-**Lead "Qualifie" (a montre un interet fort) :**
+**Lead "RDV" (rendez-vous planifie ou intérêt fort) :**
 ```
 "Salut {prenom},
 
-[Reference au dernier echange].
+[Référence au dernier echange].
 
 [Proposition de valeur rappelee].
 
@@ -108,10 +108,10 @@ Adapter le message selon le statut et l'historique :
 ~30-40 mots max
 ```
 
-### Etape 4 : Valider
+### Étape 4 : Valider
 
 ```
-"Voici les relances generees :
+"Voici les relances générées :
 
 LEAD 1 : {nom} ({statut}, dernier contact il y a {X} jours)
 ---
@@ -126,33 +126,33 @@ LEAD 2 : {nom} ...
 Tu valides ? Tu veux modifier un message ?"
 ```
 
-### Etape 5 : Stocker et mettre a jour le CRM
+### Étape 5 : Stocker et mettre a jour le CRM
 
 ```
 Pour chaque lead relance :
   mcp__airtable__update_records(
     fields: {
       "Dernier contact": date_du_jour,
-      "Notes": notes_existantes + "\n[date] Relance envoyee : [resume du message]"
+      "Notes": notes_existantes + "\n[date] Relance envoyee : [résumé du message]"
     }
   )
 ```
 
-### Etape 6 : Rapport
+### Étape 6 : Rapport
 
 ```
-"[X] relances generees et stockees !
+"[X] relances générées et stockees !
 
-Resume :
-- [N] relances prioritaires (Interesses/Qualifies)
+Résumé :
+- [N] relances prioritaires (Repondus/RDV)
 - [N] relances standard (Contactes)
 
 Les messages sont dans les Notes de chaque lead.
 Copie-les directement dans LinkedIn ou envoie-les via /cold-email.
 
-Prochaines etapes :
+Prochaines étapes :
 - /crm : voir les leads mis a jour
-- /sequence : creer une sequence automatique
+- /sequence : créer une sequence automatique
 - /report : voir les stats de conversion"
 ```
 
@@ -160,19 +160,19 @@ Prochaines etapes :
 
 | Situation | Ton | Contenu | CTA |
 |-----------|-----|---------|-----|
-| Pas de reponse (J+3) | Doux | Nouvelle question | Question ouverte |
-| Pas de reponse (J+7) | Valeur | Partage contenu/insight | "Ca pourrait t'interesser" |
-| Pas de reponse (J+14) | Leger | Dernier essai | "Si c'est pas le moment, pas de souci" |
-| Reponse positive sans suite | Direct | Prochaine etape | Proposition de call |
-| Reponse "plus tard" | Patient | Valeur ajoutee | "Je reviens vers toi dans X semaines" |
-| Reponse negative polie | Respectueux | Remerciement | Laisser la porte ouverte |
+| Pas de réponse (J+3) | Doux | Nouvelle question | Question ouverte |
+| Pas de réponse (J+7) | Valeur | Partage contenu/insight | "Ça pourrait t'interesser" |
+| Pas de réponse (J+14) | Leger | Dernier essai | "Si c'est pas le moment, pas de souci" |
+| Réponse positive sans suite | Direct | Prochaine etape | Proposition de call |
+| Réponse "plus tard" | Patient | Valeur ajoutee | "Je reviens vers toi dans X semaines" |
+| Réponse négative polie | Respectueux | Remerciement | Laisser la porte ouverte |
 
-## Regles
+## Règles
 
 - JAMAIS relancer avant 3 jours (patience)
 - TOUJOURS varier l'angle entre les relances
 - TOUJOURS apporter de la valeur (pas juste "tu as vu mon message ?")
 - MAXIMUM 4 relances au total (apres = spam)
-- Si reponse negative -> marquer "Perdu" et ARRETER
+- Si réponse négative -> marquer "Perdu" et ARRETER
 - TOUJOURS logger la relance dans les Notes du CRM
-- Adapter le ton au statut (plus direct pour les Qualifies, plus doux pour les Contactes)
+- Adapter le ton au statut (plus direct pour les RDV, plus doux pour les Contactes)

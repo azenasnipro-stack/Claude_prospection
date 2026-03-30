@@ -1,44 +1,48 @@
 # Configuration Technique
 
-> Genere par `/onboarding` - [A CONFIGURER]
+> Généré par `/onboarding` - [A CONFIGURER]
 
 ## Airtable
 
 - **Base ID** : [A CONFIGURER]
-- **Table Leads ID** : [A CONFIGURER]
-- **Table Campagnes Ads ID** : [A CONFIGURER]
+- **Table Contacts ID** : [A CONFIGURER]
+- **Table Campagnes ID** : [A CONFIGURER]
 - **Table Visuels ID** : [A CONFIGURER]
 - **Table Contenu ID** : [A CONFIGURER]
 
+## Champs Table Contacts (16 champs)
+
+Nom complet (primary), Entreprise, Titre de poste, LinkedIn URL, Email, Prenom, Secteur, Localisation, Score ICP, Icebreaker, Source, Statut, Dernier contact, Date ajout, Prochaine action, Notes
+
 ## Options SingleSelect (valeurs exactes)
 
-### Leads - Source
-LinkedIn, Google, Meta, Email, Referral
+### Contacts - Source
+LinkedIn, Google Ads, Meta Ads, Cold Email, Referral, Inbound
 
-### Leads - Statut
-Nouveau, Contacte, Interesse, Qualifie, Client, Perdu
+### Contacts - Statut
+Nouveau, Contacté, Repondu, RDV, Client, Perdu
 
-### Campagnes Ads - Plateforme
+### Campagnes - Plateforme
 Google Ads, Meta Ads
 
-### Campagnes Ads - Statut
-Brouillon, Active, En pause, Terminee
+### Campagnes - Statut
+Active, En pause, Terminée
 
-### Visuels - Modele
-flux-2-pro, recraft-v4, ideogram-v3, nano-banana-pro, nano-banana-2
+### Visuels - Type
+Image, Video
 
 ### Visuels - Format
 square, landscape, story
 
 ### Visuels - Statut
-Genere, Valide, Rejete, Exporte
+Généré, Valide, Rejete
 
 ### Contenu - Type
-Post LinkedIn, Carousel, Email, Ad Copy
+Post LinkedIn, Carousel, Cold Email, Ad Copy
 
 ### Contenu - Statut
-Brouillon, Publie, Planifie
+Brouillon, Planifié, Publie
 
 ## Template Icebreaker
 
-[A CONFIGURER - genere par /onboarding]
+[A CONFIGURER - généré par /onboarding]

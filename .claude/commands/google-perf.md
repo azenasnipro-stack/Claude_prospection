@@ -1,5 +1,5 @@
 ---
-description: Analyser les performances des campagnes Google Ads. CTR, CPC, conversions, ROAS, cout par conversion via GAQL.
+description: Analyser les performances des campagnes Google Ads. CTR, CPC, conversions, ROAS, coût par conversion via GAQL.
 ---
 # Google Performance - Analyse Google Ads
 
@@ -8,13 +8,13 @@ Analyser les performances des campagnes Google Ads via GAQL.
 ## Quand activer
 
 - L'utilisateur tape `/google-perf`
-- L'utilisateur demande les resultats ou performances de ses campagnes Google
+- L'utilisateur demande les résultats ou performances de ses campagnes Google
 
-## Pre-requis
+## Prérequis
 
 ```
-1. Verifier Google Ads connecte : mcp__google-ads__list_accounts()
-   Si erreur -> "Google Ads n'est pas connecte. Lance /google-ads-setup d'abord."
+1. Vérifier Google Ads connecté : mcp__google-ads__list_accounts()
+   Si erreur -> "Google Ads n'est pas connecté. Lance /google-ads-setup d'abord."
 
 2. Lire memory/operational/ads-config.md -> Customer ID
 3. Lire memory/operational/campaigns-log.md -> campagnes actives
@@ -22,15 +22,15 @@ Analyser les performances des campagnes Google Ads via GAQL.
 
 ## Workflow
 
-### Etape 1 : Periode d'analyse
+### Étape 1 : Période d'analyse
 
 ```
 "On va analyser tes performances Google Ads.
 
-Quelle periode tu veux analyser ?
+Quelle période tu veux analyser ?
 a) 7 derniers jours
 b) 14 derniers jours
-c) 30 derniers jours (recommande)
+c) 30 derniers jours (recommandé)
 d) Ce mois-ci
 e) Mois dernier
 f) Personnalise (donne-moi les dates)"
@@ -44,7 +44,7 @@ Mapper vers les segments GAQL :
 - e) `LAST_MONTH`
 - f) `BETWEEN 'YYYY-MM-DD' AND 'YYYY-MM-DD'`
 
-### Etape 2 : Vue d'ensemble du compte
+### Étape 2 : Vue d'ensemble du compte
 
 ```
 Requete GAQL :
@@ -66,25 +66,25 @@ Afficher :
 
 ```
 "=== VUE D'ENSEMBLE GOOGLE ADS ===
-Periode : [dates]
+Période : [dates]
 
-| Metrique | Valeur |
+| Métrique | Valeur |
 |----------|--------|
 | Impressions | [X] |
 | Clics | [X] |
 | CTR | [X]% |
 | CPC moyen | [X] EUR |
-| Cout total | [X] EUR |
+| Coût total | [X] EUR |
 | Conversions | [X] |
-| Cout/conversion | [X] EUR |
+| Coût/conversion | [X] EUR |
 | ROAS | [X]x |
 
-Budget depense : [X] EUR sur [X] EUR prevu ([X]%)"
+Budget dépense : [X] EUR sur [X] EUR prévu ([X]%)"
 ```
 
 **Rappel** : diviser `cost_micros` par 1 000 000 pour obtenir le montant en EUR.
 
-### Etape 3 : Performance par campagne
+### Étape 3 : Performance par campagne
 
 ```
 Requete GAQL :
@@ -111,16 +111,16 @@ Afficher :
 ```
 "=== PERFORMANCE PAR CAMPAGNE ===
 
-| Campagne | Impressions | Clics | CTR | CPC | Cout | Conv. | Cout/Conv. |
+| Campagne | Impressions | Clics | CTR | CPC | Coût | Conv. | Coût/Conv. |
 |----------|------------|-------|-----|-----|------|-------|------------|
 | [camp 1] | [X] | [X] | [X]% | [X] EUR | [X] EUR | [X] | [X] EUR |
 | [camp 2] | [X] | [X] | [X]% | [X] EUR | [X] EUR | [X] | [X] EUR |
 
-MEILLEURE CAMPAGNE : [nom] (meilleur CTR ou meilleur cout/conversion)
-A SURVEILLER : [nom] (CTR < 2% ou cout/conversion trop eleve)"
+MEILLEURE CAMPAGNE : [nom] (meilleur CTR ou meilleur coût/conversion)
+A SURVEILLER : [nom] (CTR < 2% ou coût/conversion trop eleve)"
 ```
 
-### Etape 4 : Performance par groupe d'annonces
+### Étape 4 : Performance par groupe d'annonces
 
 ```
 Requete GAQL :
@@ -141,7 +141,7 @@ AND segments.date DURING [PERIODE]
 ORDER BY metrics.cost_micros DESC
 ```
 
-### Etape 5 : Performance par mot-cle (top 20)
+### Étape 5 : Performance par mot-clé (top 20)
 
 ```
 Requete GAQL :
@@ -169,15 +169,15 @@ Afficher :
 "=== TOP MOTS-CLES ===
 
 TOP PERFORMERS (meilleur CTR + conversions) :
-1. "[mot-cle]" - CTR [X]%, [X] conversions, CPC [X] EUR
-2. "[mot-cle]" - CTR [X]%, [X] conversions, CPC [X] EUR
+1. "[mot-clé]" - CTR [X]%, [X] conversions, CPC [X] EUR
+2. "[mot-clé]" - CTR [X]%, [X] conversions, CPC [X] EUR
 
-GASPILLEURS (cout eleve, pas de conversion) :
-1. "[mot-cle]" - [X] EUR depenses, 0 conversion -> A PAUSER ou ajouter en negatif
-2. "[mot-cle]" - [X] EUR depenses, 0 conversion -> A PAUSER ou ajouter en negatif"
+GASPILLEURS (coût eleve, pas de conversion) :
+1. "[mot-clé]" - [X] EUR dépenses, 0 conversion -> A PAUSER ou ajouter en negatif
+2. "[mot-clé]" - [X] EUR dépenses, 0 conversion -> A PAUSER ou ajouter en negatif"
 ```
 
-### Etape 6 : Performance par annonce
+### Étape 6 : Performance par annonce
 
 ```
 Requete GAQL :
@@ -197,12 +197,12 @@ ORDER BY metrics.impressions DESC
 LIMIT 10
 ```
 
-### Etape 7 : Diagnostic et recommandations
+### Étape 7 : Diagnostic et recommandations
 
 ```
 "=== DIAGNOSTIC ===
 
-SANTE GLOBALE : [Bonne / Moyenne / A ameliorer]
+SANTE GLOBALE : [Bonne / Moyenne / A améliorer]
 
 POINTS FORTS :
 - [Ce qui marche bien]
@@ -216,19 +216,19 @@ ACTIONS RECOMMANDEES :
 3. [Action prioritaire 3]
 
 BENCHMARKS DE REFERENCE :
-| Metrique | Ton resultat | Benchmark moyen |
+| Métrique | Ton résultat | Benchmark moyen |
 |----------|-------------|-----------------|
 | CTR Search | [X]% | 3-5% |
 | CPC | [X] EUR | Depends du secteur |
 | Taux conversion | [X]% | 2-5% |
-| Cout/conversion | [X] EUR | Depends de l'offre |
+| Coût/conversion | [X] EUR | Depends de l'offre |
 
 Tu veux optimiser tes campagnes ? Lance /google-optimize"
 ```
 
-### Etape 8 : Logger dans Airtable
+### Étape 8 : Logger dans Airtable
 
-Si une table Campagnes Ads existe, mettre a jour les metriques :
+Si une table Campagnes Ads existe, mettre a jour les métriques :
 
 ```
 mcp__airtable__update_records(
@@ -238,7 +238,7 @@ mcp__airtable__update_records(
     fields: {
       "Impressions": total_impressions,
       "Clics": total_clics,
-      "Depense": total_cout,
+      "Dépense": total_cout,
       "Conversions": total_conversions,
       "ROAS": roas
     }
@@ -246,25 +246,25 @@ mcp__airtable__update_records(
 )
 ```
 
-### Etape 9 : Suite
+### Étape 9 : Suite
 
 ```
-"Analyse terminee !
+"Analyse terminée !
 
-Prochaines etapes :
-- /google-optimize : obtenir des recommandations detaillees
+Prochaines étapes :
+- /google-optimize : obtenir des recommandations détaillées
 - /report : rapport complet cross-canal (Google + Meta + LinkedIn)
-- /dashboard : vue unifiee de toutes tes metriques
+- /dashboard : vue unifiee de toutes tes métriques
 - /weekly : revue hebdomadaire complete"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS diviser cost_micros par 1 000 000
 - TOUJOURS afficher les benchmarks pour contextualiser
-- TOUJOURS identifier les mots-cles gaspilleurs (cout > 0, conversions = 0)
+- TOUJOURS identifier les mots-clés gaspilleurs (coût > 0, conversions = 0)
 - TOUJOURS identifier la meilleure et la pire campagne
-- NE PAS analyser une campagne lancee depuis moins de 48h (periode d'apprentissage)
+- NE PAS analyser une campagne lancee depuis moins de 48h (période d'apprentissage)
 - TOUJOURS proposer des actions concretes (pas juste des constats)
 - Si aucune campagne active, proposer /google-campaign
 - Mettre a jour Airtable apres chaque analyse

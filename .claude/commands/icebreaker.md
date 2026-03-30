@@ -1,49 +1,49 @@
 ---
-description: Generation de messages d'approche personnalises pour la prospection LinkedIn. Template valide par l'utilisateur, enrichissement contextuel, generation en masse.
+description: Génération de messages d'approche personnalisés pour la prospection LinkedIn. Template valide par l'utilisateur, enrichissement contextuel, génération en masse.
 ---
 # Icebreaker Generator
 
-Genere des messages d'approche personnalises pour chaque lead.
+Généré des messages d'approche personnalisés pour chaque lead.
 
 ## Quand activer
 
 - L'utilisateur tape `/icebreaker`
-- L'utilisateur demande de generer des messages d'approche
+- L'utilisateur demande de générer des messages d'approche
 
-## Pre-requis
+## Prérequis
 
-TOUJOURS verifier AVANT de commencer :
+TOUJOURS vérifier AVANT de commencer :
 
 ```
 1. Lire memory/operational/config.md -> section Template Icebreaker
    - Si contient "[A CONFIGURER]" -> "Ton template n'est pas configure. Lance /onboarding d'abord."
-   - Sinon : extraire le template, les questions, les regles de ton
+   - Sinon : extraire le template, les questions, les règles de ton
 
 2. Lire memory/identity/persona.md
    - Extraire : nom, entreprise, offre, lien, ton de communication
 
-3. Lire memory/identity/icp.md
+3. Lire memory/identity/persona.md (section Client Ideal)
    - Extraire : titres cibles, secteurs (pour adapter les questions)
 
 4. Lire memory/operational/config.md
-   - Extraire : Base ID, Table Leads ID
+   - Extraire : Base ID, Table Contacts ID
 ```
 
 ## Workflow
 
-### Etape 1 : Selectionner les leads
+### Étape 1 : Selectionner les leads
 
 ```
-"Pour quels leads tu veux generer des icebreakers ?
+"Pour quels leads tu veux générer des icebreakers ?
 
 a) Tous les leads sans icebreaker ([X] leads)
 b) Les leads prioritaires sans icebreaker (score > 70)
 c) Les [X] derniers leads ajoutes
-d) Un lead specifique (donne le nom)
+d) Un lead spécifique (donne le nom)
 e) Les leads d'un certain statut / secteur"
 ```
 
-Recuperer via :
+Récupérer via :
 ```
 mcp__airtable__list_records(
   baseId, tableId,
@@ -52,7 +52,7 @@ mcp__airtable__list_records(
 )
 ```
 
-### Etape 2 : Enrichissement contextuel (optionnel)
+### Étape 2 : Enrichissement contextuel (optionnel)
 
 Pour chaque lead, tenter d'enrichir si Notes est vide :
 
@@ -67,30 +67,30 @@ Si on a le LinkedIn URL :
 
 En cas d'erreur auth :
   - mcp__linkedin__close_session() puis retenter
-  - Si echec : generer sans enrichissement (pas bloquant)
+  - Si echec : générer sans enrichissement (pas bloquant)
 ```
 
-### Etape 3 : Generer un exemple pour validation
+### Étape 3 : Générer un exemple pour validation
 
-**REGLE ABSOLUE : TOUJOURS montrer 1-2 exemples AVANT de generer en masse.**
+**REGLE ABSOLUE : TOUJOURS montrer 1-2 exemples AVANT de générer en masse.**
 
 ```
 "Voici un exemple d'icebreaker pour [Nom du lead] ([Titre], [Entreprise]) :
 
 ---
-[Message complet genere selon le template]
+[Message complet généré selon le template]
 ---
 
 Longueur : ~[X] mots
 
-Ca te plait ? Tu veux ajuster ?
-a) C'est parfait, genere pour tous les leads
+Ça te plait ? Tu veux ajuster ?
+a) C'est parfait, généré pour tous les leads
 b) Change le ton (plus familier / plus pro / plus court / plus long)
 c) Change la question
 d) Modifie le template entier"
 ```
 
-### Etape 4 : Generation en masse
+### Étape 4 : Génération en masse
 
 Apres validation :
 
@@ -98,19 +98,19 @@ Apres validation :
 Pour chaque lead :
   1. Lire le template depuis config.md section Template Icebreaker
   2. Remplacer {prenom} par le prenom du lead
-  3. Generer le {contexte} personnalise :
-     - Mentionner un element SPECIFIQUE du profil (pas de phrase generique)
-     - Utiliser le ton defini dans persona.md
+  3. Générer le {contexte} personnalisé :
+     - Mentionner un element SPECIFIQUE du profil (pas de phrase générique)
+     - Utiliser le ton défini dans persona.md
      - 1-2 phrases max
   4. Choisir la {question} la plus pertinente :
      - Selon le titre de poste du lead
      - Selon le secteur du lead
-     - VARIER les questions (pas la meme pour tout le monde)
+     - VARIER les questions (pas la même pour tout le monde)
   5. Ajouter le pitch + CTA + lien depuis persona.md
   6. Assembler le message complet
 ```
 
-### Etape 5 : Stocker dans Airtable
+### Étape 5 : Stocker dans Airtable
 
 ```
 Pour chaque lead :
@@ -120,7 +120,7 @@ Pour chaque lead :
       id: record_id,
       fields: {
         "Icebreaker": message_complet,
-        "Statut": "Contacte"  (optionnel, demander au user)
+        "Statut": "Contacté"  (optionnel, demander au user)
       }
     }]
   )
@@ -128,10 +128,10 @@ Pour chaque lead :
 
 Max 10 records par appel.
 
-### Etape 6 : Recapitulatif
+### Étape 6 : Recapitulatif
 
 ```
-"J'ai genere [X] icebreakers !
+"J'ai généré [X] icebreakers !
 
 | # | Lead | Question utilisee | Longueur |
 |---|------|-------------------|----------|
@@ -141,13 +141,13 @@ Max 10 records par appel.
 
 Tu les retrouves dans la colonne 'Icebreaker' de tes leads sur Airtable.
 
-Prochaines etapes :
-- /sequence : creer des relances automatiques
+Prochaines étapes :
+- /sequence : créer des relances automatiques
 - /crm : voir et filtrer tes leads
 - /prospect : chercher de nouveaux leads"
 ```
 
-## Regles de generation
+## Règles de génération
 
 ### Le CONTEXTE
 - TOUJOURS mentionner un element SPECIFIQUE du profil
@@ -161,20 +161,20 @@ Prochaines etapes :
 ### La QUESTION
 - VARIER les questions entre les leads
 - Adapter au profil :
-  - CEO/Founder -> questions strategie de croissance
+  - CEO/Founder -> questions stratégie de croissance
   - Commercial/BizDev -> questions outils de prospection
-  - Consultant/Coach -> questions generation de clients
+  - Consultant/Coach -> questions génération de clients
   - Marketing -> questions contenu et engagement
   - RH/Recrutement -> questions marque employeur
   - Tech/CTO -> questions automatisation
 
 ### Le TON
 - Respecter le ton choisi dans persona.md
-- "tutoiement familier" : "Salut {prenom}", style decontracte
+- "tutoiement familier" : "Salut {prenom}", style décontracté
 - "vouvoiement professionnel" : "Bonjour {prenom}", style formel
 - "tutoiement professionnel" : "Salut {prenom}", pro mais accessible
 
 ### VALIDATION
-- JAMAIS generer en masse sans validation sur un exemple
+- JAMAIS générer en masse sans validation sur un exemple
 - Si modifications demandees, les appliquer a TOUS les messages suivants
-- Proposer de re-generer si insatisfait
+- Proposer de re-générer si insatisfait

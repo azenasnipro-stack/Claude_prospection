@@ -1,27 +1,27 @@
 ---
-description: Ecrire des textes publicitaires optimises pour Google Ads et Meta Ads. Respecte les limites de caracteres, teste les variantes, integre le positionnement.
+description: Écrire des textes publicitaires optimisés pour Google Ads et Meta Ads. Respecte les limites de caractères, teste les variantes, intégré le positionnement.
 ---
 # Ad Copy - Textes Publicitaires
 
-Ecrire des textes optimises pour Google Ads et Meta Ads.
+Écrire des textes optimisés pour Google Ads et Meta Ads.
 
 ## Quand activer
 
 - L'utilisateur tape `/ad-copy`
-- L'utilisateur demande d'ecrire des textes publicitaires
+- L'utilisateur demande d'écrire des textes publicitaires
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/identity/persona.md -> nom, entreprise
 2. Lire memory/identity/offer.md -> positionnement, proposition de valeur
-3. Lire memory/identity/icp.md -> audience cible, douleurs
+3. Lire memory/identity/persona.md (section Client Ideal) -> audience cible, douleurs
 4. Lire memory/identity/brand.md -> ton de la marque
 ```
 
 ## Workflow
 
-### Etape 1 : Briefing
+### Étape 1 : Briefing
 
 ```
 "Pour quel canal tu veux des textes pub ?
@@ -32,88 +32,88 @@ c) Les deux
 d) LinkedIn Ads
 
 Quel est l'objectif de la campagne ?
-a) Generer des leads (formulaire, demo, call)
+a) Générer des leads (formulaire, démo, call)
 b) Vendre un produit/service
-c) Gagner en visibilite (trafic)
+c) Gagner en visibilité (trafic)
 d) Promouvoir un contenu (webinar, article, ebook)"
 ```
 
-### Etape 2 : Generer les textes
+### Étape 2 : Générer les textes
 
 **GOOGLE ADS (Search) :**
 
 Limites strictes :
-- Headline 1 : 30 caracteres max
-- Headline 2 : 30 caracteres max
-- Headline 3 : 30 caracteres max
-- Description 1 : 90 caracteres max
-- Description 2 : 90 caracteres max
+- Headline 1 : 30 caractères max
+- Headline 2 : 30 caractères max
+- Headline 3 : 30 caractères max
+- Description 1 : 90 caractères max
+- Description 2 : 90 caractères max
 - Display URL path : 15 car. x 2
 
 ```
-Generer 3-5 variantes :
+Générer 3-5 variantes :
 
-VARIANTE A (Benefice direct) :
-H1: [Benefice principal] (XX car.)
+VARIANTE A (Bénéfice direct) :
+H1: [Bénéfice principal] (XX car.)
 H2: [Pour qui] (XX car.)
 H3: [Preuve sociale] (XX car.)
-D1: [Developpement benefice + CTA] (XX car.)
+D1: [Développement bénéfice + CTA] (XX car.)
 D2: [Differenciation + urgence] (XX car.)
-Path: /[mot-cle]/[action]
+Path: /[mot-clé]/[action]
 
-VARIANTE B (Probleme-solution) :
-H1: [Probleme du client] (XX car.)
+VARIANTE B (Problème-solution) :
+H1: [Problème du client] (XX car.)
 H2: [Solution] (XX car.)
 H3: [CTA] (XX car.)
-D1: [Comment ca marche + resultat] (XX car.)
+D1: [Comment ça marche + résultat] (XX car.)
 D2: [Garantie ou offre] (XX car.)
 ```
 
 **META ADS (Facebook/Instagram) :**
 
-Limites recommandees :
-- Primary text : 125 caracteres (visible avant "voir plus")
-- Headline : 40 caracteres
-- Description : 30 caracteres
+Limites recommandées :
+- Primary text : 125 caractères (visible avant "voir plus")
+- Headline : 40 caractères
+- Description : 30 caractères
 - CTA button : choix parmi les options Meta
 
 ```
-Generer 3-5 variantes :
+Générer 3-5 variantes :
 
 VARIANTE A (Story) :
-Primary: "[Accroche personnelle + probleme + solution]" (XX car.)
-Headline: "[Benefice cle]" (XX car.)
+Primary: "[Accroche personnelle + problème + solution]" (XX car.)
+Headline: "[Bénéfice clé]" (XX car.)
 Description: "[Urgence/offre]" (XX car.)
 CTA: [Learn More / Sign Up / Get Offer / Book Now]
 
 VARIANTE B (Social proof) :
-Primary: "[Chiffre/temoignage + resultat]" (XX car.)
+Primary: "[Chiffre/témoignage + résultat]" (XX car.)
 Headline: "[Proposition de valeur]" (XX car.)
 Description: "[Action]" (XX car.)
 CTA: [...]
 ```
 
-### Etape 3 : Afficher et valider
+### Étape 3 : Afficher et valider
 
 ```
 "Voici tes textes pub :
 
 === GOOGLE ADS ===
-[Tableau des variantes avec compteur de caracteres]
+[Tableau des variantes avec compteur de caractères]
 
 === META ADS ===
-[Tableau des variantes avec compteur de caracteres]
+[Tableau des variantes avec compteur de caractères]
 
-Chaque variante respecte les limites de caracteres.
+Chaque variante respecte les limites de caractères.
 
 Tu veux :
 a) Valider et utiliser pour une campagne
 b) Modifier une variante
-c) Generer plus de variantes
+c) Générer plus de variantes
 d) Adapter pour un autre canal"
 ```
 
-### Etape 4 : Sauvegarder
+### Étape 4 : Sauvegarder
 
 Stocker dans la table Contenu :
 ```
@@ -128,41 +128,41 @@ mcp__airtable__create_record(
 )
 ```
 
-### Etape 5 : Suite
+### Étape 5 : Suite
 
 ```
-"Textes prets ! Pour les utiliser :
+"Textes prêts ! Pour les utiliser :
 
-- /google-campaign : creer la campagne Google Ads avec ces textes
-- /meta-campaign : creer la campagne Meta avec ces textes
-- /visuel : generer les visuels qui accompagnent ces textes
-- /brief : definir le brief creatif visuel"
+- /google-campaign : créer la campagne Google Ads avec ces textes
+- /meta-campaign : créer la campagne Meta avec ces textes
+- /visuel : générer les visuels qui accompagnent ces textes
+- /brief : définir le brief créatif visuel"
 ```
 
 ## Formules d'ad copy efficaces
 
-### AIDA (Attention, Interet, Desir, Action)
+### AIDA (Attention, Intérêt, Désir, Action)
 - Attention : hook choc ou question
-- Interet : developpement du probleme
-- Desir : solution + preuve
+- Intérêt : développement du problème
+- Désir : solution + preuve
 - Action : CTA clair
 
 ### PAS (Problem, Agitate, Solution)
 - Problem : identifier la douleur
-- Agitate : amplifier les consequences
-- Solution : presenter l'offre
+- Agitate : amplifier les conséquences
+- Solution : présenter l'offre
 
 ### BAB (Before, After, Bridge)
 - Before : situation actuelle (douleur)
-- After : situation desiree (resultat)
+- After : situation désirée (résultat)
 - Bridge : comment y arriver (ton offre)
 
-## Regles
+## Règles
 
-- TOUJOURS respecter les limites de caracteres (afficher le compteur)
-- TOUJOURS generer au moins 3 variantes pour A/B test
+- TOUJOURS respecter les limites de caractères (afficher le compteur)
+- TOUJOURS générer au moins 3 variantes pour A/B test
 - TOUJOURS inclure un CTA clair dans chaque variante
 - NE PAS utiliser de spam words (gratuit, urgent, incroyable, sans effort)
-- NE PAS faire de fausses promesses ou de claims non verifiables
+- NE PAS faire de fausses promesses ou de claims non vérifiables
 - TOUJOURS adapter le ton au canal (Google = direct, Meta = storytelling)
 - TOUJOURS baser les textes sur le positionnement de offer.md

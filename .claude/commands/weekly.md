@@ -1,40 +1,40 @@
 ---
-description: Revue hebdomadaire complete. Metriques de la semaine, apprentissages, ajustements, synthese memoire. Rituel du lundi.
+description: Revue hebdomadaire complete. Métriques de la semaine, apprentissages, ajustements, synthèse mémoire. Rituel du lundi.
 ---
 # Weekly Review - Revue hebdomadaire
 
-Rituel hebdomadaire : metriques, apprentissages, ajustements, synthese memoire.
+Rituel hebdomadaire : métriques, apprentissages, ajustements, synthèse mémoire.
 
 ## Quand activer
 
 - L'utilisateur tape `/weekly`
-- Lundi matin (rituel recommande)
+- Lundi matin (rituel recommandé)
 - L'utilisateur veut faire le point sur sa semaine
 
-## Pre-requis
+## Prérequis
 
 ```
 1. Lire memory/brain.md -> contexte global
 2. Lire memory/operational/config.md -> IDs Airtable
 3. Lire memory/operational/ads-config.md -> Config ads
-4. Lire memory/synthesis/weekly-synthesis.md -> synthese precedente
+4. Lire memory/synthesis/weekly-synthesis.md -> synthèse précédente
 ```
 
 ## Workflow
 
-### Etape 1 : Collecte rapide (7 derniers jours)
+### Étape 1 : Collecte rapide (7 derniers jours)
 
-Recuperer en parallele :
+Récupérer en parallele :
 
 ```
 1. Leads : nouveaux, contactes, convertis cette semaine
-2. Google Ads : depense, clics, conversions, ROAS (LAST_7_DAYS)
-3. Meta Ads : depense, impressions, conversions, ROAS (last_7d)
-4. Visuels : generes, valides cette semaine
+2. Google Ads : dépense, clics, conversions, ROAS (LAST_7_DAYS)
+3. Meta Ads : dépense, impressions, conversions, ROAS (last_7d)
+4. Visuels : générés, valides cette semaine
 5. Contenu : publies cette semaine
 ```
 
-### Etape 2 : Rapport de la semaine
+### Étape 2 : Rapport de la semaine
 
 ```
 "=== REVUE HEBDOMADAIRE ===
@@ -42,16 +42,16 @@ Semaine du [lundi] au [dimanche]
 
 --- METRIQUES CLES ---
 
-| Metrique | Cette semaine | Semaine precedente | Tendance |
+| Métrique | Cette semaine | Semaine précédente | Tendance |
 |----------|--------------|-------------------|----------|
 | Nouveaux leads | [X] | [X] | [hausse/baisse] |
 | Leads contactes | [X] | [X] | |
 | Conversions (clients) | [X] | [X] | |
-| Depense Google Ads | [X] EUR | [X] EUR | |
-| Depense Meta Ads | [X] EUR | [X] EUR | |
+| Dépense Google Ads | [X] EUR | [X] EUR | |
+| Dépense Meta Ads | [X] EUR | [X] EUR | |
 | ROAS Google | [X]x | [X]x | |
 | ROAS Meta | [X]x | [X]x | |
-| Visuels generes | [X] | [X] | |
+| Visuels générés | [X] | [X] | |
 | Contenus publies | [X] | [X] | |
 
 --- FAITS MARQUANTS ---
@@ -65,23 +65,23 @@ Ce qui n'a pas marche :
 - [Point d'attention 2]
 
 --- ALERTES ---
-[Si frequence Meta > 3] : Rafraichir les creatives
+[Si fréquence Meta > 3] : Rafraichir les créatives
 [Si ROAS < 1] : Campagne non rentable, ajuster
 [Si leads non traites > 10] : Pipeline bloque, contacter
 [Si aucun contenu publie] : Pipeline contenu inactif"
 ```
 
-### Etape 3 : Apprentissages
+### Étape 3 : Apprentissages
 
 ```
 "--- APPRENTISSAGES DE LA SEMAINE ---
 
 Qu'est-ce que tu as appris cette semaine ?
-(Je note tes observations pour les futures decisions)
+(Je note tes observations pour les futures décisions)
 
 Exemples :
 - 'Les visuels minimalistes marchent mieux que les photos'
-- 'L'audience lookalike 1% est meilleure que les interets'
+- 'L'audience lookalike 1% est meilleure que les intérêts'
 - 'Les posts LinkedIn le mardi matin ont plus d'engagement'
 
 Tape tes observations ou 'passer'."
@@ -96,15 +96,15 @@ Ajouter dans memory/knowledge/lessons.md :
 - [Observation 2]
 ```
 
-### Etape 4 : Ajustements
+### Étape 4 : Ajustements
 
 ```
 "--- AJUSTEMENTS RECOMMANDES ---
 
-Cette semaine, je recommande :
+Cette semaine, je recommandé :
 
-1. [Action prioritaire basee sur les metriques]
-   Pourquoi : [raison basee sur les donnees]
+1. [Action prioritaire basée sur les métriques]
+   Pourquoi : [raison basée sur les donnees]
    Commande : /[skill]
 
 2. [Action secondaire]
@@ -118,18 +118,18 @@ Cette semaine, je recommande :
 Tu veux executer une de ces actions maintenant ?"
 ```
 
-### Etape 5 : Synthese memoire
+### Étape 5 : Synthèse mémoire
 
 ```
 Mettre a jour memory/synthesis/weekly-synthesis.md :
 
-# Synthese hebdomadaire
+# Synthèse hebdomadaire
 
-## Derniere revue : [date]
+## Dernière revue : [date]
 
-### Metriques cles
+### Métriques clés
 - Leads pipeline : [X] total ([X] nouveaux cette semaine)
-- Depense ads : [X] EUR/semaine
+- Dépense ads : [X] EUR/semaine
 - ROAS moyen : [X]x
 - Meilleur canal : [canal]
 
@@ -137,7 +137,7 @@ Mettre a jour memory/synthesis/weekly-synthesis.md :
 - [Tendance 1]
 - [Tendance 2]
 
-### Apprentissages recents
+### Apprentissages récents
 - [Dernier apprentissage]
 
 ### Priorites semaine prochaine
@@ -146,7 +146,7 @@ Mettre a jour memory/synthesis/weekly-synthesis.md :
 3. [Priorite 3]
 ```
 
-### Etape 6 : Plan de la semaine
+### Étape 6 : Plan de la semaine
 
 ```
 "--- PLAN SEMAINE PROCHAINE ---
@@ -162,13 +162,13 @@ Rappel : reviens lundi prochain pour ta prochaine revue (/weekly)
 Bonne semaine !"
 ```
 
-## Regles
+## Règles
 
-- TOUJOURS comparer avec la semaine precedente (tendances)
+- TOUJOURS comparer avec la semaine précédente (tendances)
 - TOUJOURS demander les apprentissages de l'utilisateur
-- TOUJOURS sauvegarder la synthese dans weekly-synthesis.md
+- TOUJOURS sauvegarder la synthèse dans weekly-synthesis.md
 - TOUJOURS proposer 2-3 actions concretes pour la semaine suivante
 - NE PAS ecraser weekly-synthesis.md, mettre a jour les sections
-- Si c'est la premiere revue, pas de comparaison (indiquer "premiere revue")
-- Les couts Google Ads en micros (diviser par 1 000 000)
+- Si c'est la première revue, pas de comparaison (indiquer "première revue")
+- Les coûts Google Ads en micros (diviser par 1 000 000)
 - Les montants Meta en centimes (diviser par 100)

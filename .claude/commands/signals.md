@@ -1,32 +1,32 @@
 ---
-description: Detecter les signaux d'achat sur LinkedIn. Changements de poste, levees de fonds, recrutement, posts d'intention. Identifier les prospects chauds.
+description: Détecter les signaux d'achat sur LinkedIn. Changements de poste, levées de fonds, recrutement, posts d'intention. Identifier les prospects chauds.
 ---
-# Signal Detect - Detection de signaux d'achat
+# Signal Detect - Détection de signaux d'achat
 
-Detecter les signaux d'achat sur LinkedIn pour identifier les prospects les plus susceptibles d'acheter maintenant.
+Détecter les signaux d'achat sur LinkedIn pour identifier les prospects les plus susceptibles d'acheter maintenant.
 
 ## Quand activer
 
 - L'utilisateur tape `/signals`
 - L'utilisateur veut identifier des prospects chauds
 
-## Pre-requis
+## Prérequis
 
 ```
-1. LinkedIn MCP connecte
-2. Lire memory/identity/icp.md -> profil client ideal
+1. LinkedIn MCP connecté
+2. Lire memory/identity/persona.md (section Client Ideal) -> profil client ideal
 3. Lire memory/identity/offer.md -> offre (pour matcher les signaux)
 ```
 
 ## Workflow
 
-### Etape 1 : Types de signaux
+### Étape 1 : Types de signaux
 
 ```
-"On va detecter des signaux d'achat sur LinkedIn.
+"On va détecter des signaux d'achat sur LinkedIn.
 
 Quels signaux tu veux chercher ?
-a) CHANGEMENTS DE POSTE : nouvelles prises de fonction (decision-makers)
+a) CHANGEMENTS DE POSTE : nouvelles prises de fonction (décision-makers)
 b) RECRUTEMENT : entreprises qui recrutent (= croissance = budget)
 c) LEVEES DE FONDS : entreprises qui ont leve (= budget disponible)
 d) POSTS D'INTENTION : personnes qui parlent d'un besoin lie a ton offre
@@ -35,7 +35,7 @@ e) TOUS LES SIGNAUX (scan complet)
 Zone geographique ? (defaut : [zone ICP])"
 ```
 
-### Etape 2 : Detection
+### Étape 2 : Détection
 
 **CHANGEMENTS DE POSTE :**
 ```
@@ -44,33 +44,33 @@ mcp__linkedin__search_people(keywords="nouveau poste [titre ICP]")
 mcp__linkedin__search_people(keywords="just started [titre ICP]")
 mcp__linkedin__search_people(keywords="nouvellement nomme [titre ICP]")
 
-Pour chaque resultat pertinent :
+Pour chaque résultat pertinent :
 mcp__linkedin__get_person_profile(username, sections="experience")
-Verifier : date de debut du poste actuel < 90 jours
+Vérifier : date de debut du poste actuel < 90 jours
 ```
 
 **RECRUTEMENT :**
 ```
 Rechercher les postes ouverts lies a l'offre :
-mcp__linkedin__search_jobs(keywords="[mots-cles lies a l'offre]", location="[zone]")
+mcp__linkedin__search_jobs(keywords="[mots-clés lies a l'offre]", location="[zone]")
 
 Pour chaque entreprise qui recrute :
 mcp__linkedin__get_company_profile(company_name, sections="jobs")
-Identifier le decision-maker :
-mcp__linkedin__search_people(keywords="[titre decision-maker] [entreprise]")
+Identifier le décision-maker :
+mcp__linkedin__search_people(keywords="[titre décision-maker] [entreprise]")
 ```
 
 **POSTS D'INTENTION :**
 ```
-Rechercher les personnes qui parlent du probleme que tu resous :
-mcp__linkedin__search_people(keywords="[probleme ICP] [secteur]")
+Rechercher les personnes qui parlent du problème que tu resous :
+mcp__linkedin__search_people(keywords="[problème ICP] [secteur]")
 
 Pour les profils interessants :
 mcp__linkedin__get_person_profile(username)
 Analyser le contexte et la pertinence
 ```
 
-### Etape 3 : Rapport de signaux
+### Étape 3 : Rapport de signaux
 
 ```
 "=== SIGNAUX D'ACHAT DETECTES ===
@@ -85,7 +85,7 @@ Date : [date] | Zone : [geographie]
 Signal : Un nouveau [titre] a souvent besoin de [ton offre] dans ses 90 premiers jours.
 
 --- RECRUTEMENT ACTIF ---
-| Entreprise | Postes ouverts | Signal | Decision-maker |
+| Entreprise | Postes ouverts | Signal | Décision-maker |
 |-----------|---------------|--------|----------------|
 | [entreprise] | [X] postes [type] | Croissance [departement] | [nom, poste] |
 
@@ -94,9 +94,9 @@ Signal : Recruter [X] [postes] = budget et besoin de [ton offre].
 --- POSTS D'INTENTION ---
 | Nom | Entreprise | Sujet du post | Engagement |
 |-----|-----------|--------------|------------|
-| [nom] | [entreprise] | [resume] | [X] reactions |
+| [nom] | [entreprise] | [résumé] | [X] reactions |
 
-Signal : Parle publiquement de [probleme] = conscience du besoin.
+Signal : Parle publiquement de [problème] = conscience du besoin.
 
 --- TOP 5 PROSPECTS CHAUDS ---
 
@@ -112,11 +112,11 @@ SCORING DES SIGNAUX :
 - Changement de poste < 30 jours : +30 points
 - Changement de poste 30-90 jours : +20 points
 - Recrutement actif dans ton domaine : +25 points
-- Post d'intention sur le probleme : +35 points
-- Entreprise en croissance (levee/recrutement) : +15 points"
+- Post d'intention sur le problème : +35 points
+- Entreprise en croissance (levée/recrutement) : +15 points"
 ```
 
-### Etape 4 : Actions
+### Étape 4 : Actions
 
 ```
 "Que veux-tu faire ?
@@ -129,28 +129,28 @@ e) Programmer un scan regulier -> /trigger (alerte signaux hebdo)
 f) Sauvegarder les signaux"
 ```
 
-### Etape 5 : Sauvegarde
+### Étape 5 : Sauvegardé
 
 ```
 Si l'utilisateur veut sauvegarder :
 
-1. Ajouter les prospects au CRM Airtable avec le signal detecte dans les Notes
+1. Ajouter les prospects au CRM Airtable avec le signal détecté dans les Notes
 
 2. Sauvegarder dans memory/knowledge/market-insights.md :
    "## Signaux [date]
-   - [X] changements de poste detectes
+   - [X] changements de poste détectés
    - [X] entreprises en recrutement
    - [X] posts d'intention
    - Top signal : [description]"
 ```
 
-## Regles
+## Règles
 
 - TOUJOURS scorer les signaux pour prioriser
 - TOUJOURS proposer un top 5 des prospects les plus chauds
 - TOUJOURS recommander une action concrete pour chaque prospect
 - En cas d'erreur LinkedIn, close_session et retenter
-- Maximum 10 recherches LinkedIn par session de detection
+- Maximum 10 recherches LinkedIn par session de détection
 - NE PAS inventer de signaux - se baser uniquement sur les donnees LinkedIn
 - Les changements de poste > 90 jours sont des signaux faibles (a indiquer)
 - TOUJOURS contextualiser le signal par rapport a l'offre de l'utilisateur
